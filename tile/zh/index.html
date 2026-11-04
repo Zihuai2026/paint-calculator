@@ -289,29 +289,30 @@ footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 40px; 
 
       <div class="field-row">
         <div class="field">
-          <label for="len">长度 <span class="hint">(ft)</span></label>
-          <input type="number" id="len" min="0" step="0.1" placeholder="如 12" value="12">
+          <label for="len">长度 <span class="hint">(米)</span></label>
+          <input type="number" id="len" min="0" step="0.1" placeholder="如 5" value="5">
         </div>
         <div class="field">
-          <label for="wid">宽度 <span class="hint">(ft)</span></label>
-          <input type="number" id="wid" min="0" step="0.1" placeholder="如 12" value="12">
+          <label for="wid">宽度 <span class="hint">(米)</span></label>
+          <input type="number" id="wid" min="0" step="0.1" placeholder="如 4" value="4">
         </div>
       </div>
 
       <div class="field">
-        <label for="size">瓷砖规格 <span class="hint">(英寸)</span></label>
+        <label for="size">瓷砖规格 <span class="hint">(毫米)</span></label>
         <select id="size">
-          <option value="12x12">12 × 12 in — 每片 1.00 sq ft</option>
-          <option value="12x24" selected>12 × 24 in — 每片 2.00 sq ft</option>
-          <option value="18x18">18 × 18 in — 每片 2.25 sq ft</option>
-          <option value="24x24">24 × 24 in — 每片 4.00 sq ft</option>
-          <option value="6x36">6 × 36 in — 每片 1.50 sq ft（长条砖）</option>
+          <option value="300x300">300 × 300 mm — 每片 0.09 ㎡</option>
+          <option value="300x600">300 × 600 mm — 每片 0.18 ㎡</option>
+          <option value="400x800">400 × 800 mm — 每片 0.32 ㎡</option>
+          <option value="600x600">600 × 600 mm — 每片 0.36 ㎡</option>
+          <option value="800x800" selected>800 × 800 mm — 每片 0.64 ㎡</option>
+          <option value="750x1500">750 × 1500 mm — 每片 1.13 ㎡（大板）</option>
         </select>
       </div>
 
       <div class="field">
         <label for="perbox">每箱片数 <span class="hint">(包装箱上标注)</span></label>
-        <input type="number" id="perbox" min="1" step="1" placeholder="如 8" value="8">
+        <input type="number" id="perbox" min="1" step="1" placeholder="如 3" value="3">
       </div>
 
       <div class="field">
@@ -325,14 +326,14 @@ footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 40px; 
       </div>
 
       <div class="field">
-        <label for="price">每箱价格 <span class="hint">($，可选)</span></label>
-        <input type="number" id="price" min="0" step="0.01" placeholder="如 45.00" value="45.00">
+        <label for="price">每箱价格 <span class="hint">(元，可选)</span></label>
+        <input type="number" id="price" min="0" step="1" placeholder="如 128" value="128">
       </div>
 
       <div class="result-box" style="margin-top:18px">
         <div>需要购买</div>
         <div class="result-num"><span id="tiles">0</span><small> 片</small></div>
-        <div class="result-detail" id="detail">地面面积 — sq ft</div>
+        <div class="result-detail" id="detail">地面面积 — ㎡</div>
         <button class="btn btn-primary" id="btnCopy">📋 一键复制结果</button>
         <button class="btn btn-outline pdf" id="btnPdf">⬇️ 下载材料清单 PDF</button>
       </div>
@@ -393,12 +394,12 @@ footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 40px; 
       <div class="step">
         <span class="num">1</span>
         <h4>量地面面积</h4>
-        <p>长 × 宽（英尺）就是面积。L 形房间拆成两个矩形分别算，再相加。</p>
+        <p>长 × 宽（米）就是面积。L 形房间拆成两个矩形分别算，再相加。</p>
       </div>
       <div class="step">
         <span class="num">2</span>
         <h4>换算单片面积</h4>
-        <p>瓷砖两边尺寸（英寸）相乘，再除以 144，就是单片占多少平方英尺。</p>
+        <p>瓷砖两边尺寸（毫米）相乘，再除以 1,000,000，就是单片占多少平方米。</p>
       </div>
       <div class="step">
         <span class="num">3</span>
@@ -412,7 +413,7 @@ footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 40px; 
       </div>
     </div>
 
-    <h3>常见规格速查（12 × 12 英尺房间，10% 损耗）</h3>
+    <h3>常见规格速查（5 × 4 米房间，10% 损耗）</h3>
     <div class="tbl-wrap">
       <table class="ref">
         <thead>
@@ -425,16 +426,16 @@ footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 40px; 
           </tr>
         </thead>
         <tbody>
-          <tr><td>12 × 12 in</td><td class="c">1.00 sq ft</td><td class="c">159</td><td class="c">10</td><td class="c">16</td></tr>
-          <tr><td>12 × 24 in</td><td class="c">2.00 sq ft</td><td class="c">80</td><td class="c">8</td><td class="c">10</td></tr>
-          <tr><td>18 × 18 in</td><td class="c">2.25 sq ft</td><td class="c">71</td><td class="c">6</td><td class="c">12</td></tr>
-          <tr><td>24 × 24 in</td><td class="c">4.00 sq ft</td><td class="c">40</td><td class="c">4</td><td class="c">10</td></tr>
-          <tr><td>6 × 36 in（长条）</td><td class="c">1.50 sq ft</td><td class="c">106</td><td class="c">8</td><td class="c">14</td></tr>
+          <tr><td>300 × 300 mm</td><td class="c">0.09 ㎡</td><td class="c">245</td><td class="c">15</td><td class="c">17</td></tr>
+          <tr><td>300 × 600 mm</td><td class="c">0.18 ㎡</td><td class="c">123</td><td class="c">8</td><td class="c">16</td></tr>
+          <tr><td>600 × 600 mm</td><td class="c">0.36 ㎡</td><td class="c">62</td><td class="c">4</td><td class="c">16</td></tr>
+          <tr><td>800 × 800 mm</td><td class="c">0.64 ㎡</td><td class="c">35</td><td class="c">3</td><td class="c">12</td></tr>
+          <tr><td>750 × 1500 mm（大板）</td><td class="c">1.13 ㎡</td><td class="c">20</td><td class="c">2</td><td class="c">10</td></tr>
         </tbody>
       </table>
     </div>
     <p style="font-size:12px;color:var(--text-sub)">
-      以 144 sq ft 地面 + 10% 损耗估算。不同品牌每箱片数与覆盖面积略有差异，以包装箱标注为准。
+      以 20 ㎡ 地面 + 10% 损耗估算。不同品牌每箱片数与覆盖面积略有差异，以包装箱标注为准。
     </p>
 
     <h3>常见问题</h3>
@@ -508,8 +509,8 @@ footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 40px; 
 <script>
 /* ============================================================
    计算逻辑：
-   1) 地面面积 = 长 × 宽（sq ft）
-   2) 单片面积 = (砖宽 × 砖高) ÷ 144
+   1) 地面面积 = 长 × 宽（㎡）
+   2) 单片面积 = (砖宽mm × 砖高mm) ÷ 1,000,000
    3) 含损耗面积 = 面积 × (1 + 损耗%)
    4) 片数 = 向上取整(含损耗面积 ÷ 单片面积)
    5) 箱数 = 向上取整(片数 ÷ 每箱片数)
@@ -531,7 +532,7 @@ const svg      = $("plan");
 // 解析 "12x24" 形式的规格选择
 function getTileSize() {
   const parts = inputSize.value.split("x");
-  return { w: parseInt(parts[0], 10) || 12, h: parseInt(parts[1], 10) || 12 };
+  return { w: parseInt(parts[0], 10) || 800, h: parseInt(parts[1], 10) || 800 };
 }
 
 function calc() {
@@ -542,20 +543,20 @@ function calc() {
   const price = Math.max(0, parseFloat(inputPrice.value) || 0);
   const size = getTileSize();
 
-  const tileSqFt = (size.w * size.h) / 144;             // 单片面积
+  const tileM2 = (size.w * size.h) / 1000000;          // 单片面积（㎡）
   const area = L * W;                                    // 纯地面面积
   const areaWithWaste = area * (1 + waste / 100);        // 含损耗
-  const tiles = areaWithWaste > 0 ? Math.ceil(areaWithWaste / tileSqFt) : 0;
+  const tiles = areaWithWaste > 0 ? Math.ceil(areaWithWaste / tileM2) : 0;
   const boxes = tiles > 0 ? Math.ceil(tiles / perBox) : 0;
   const cost = boxes * price;
 
   elTiles.textContent = tiles;
   if (area > 0) {
     elDetail.innerHTML =
-      area.toFixed(1) + " sq ft 加 " + waste + "% 损耗 = " + areaWithWaste.toFixed(1) +
-      " sq ft ÷ 每片 " + tileSqFt.toFixed(2) + " sq ft<br>" +
+      area.toFixed(1) + " ㎡ 加 " + waste + "% 损耗 = " + areaWithWaste.toFixed(1) +
+      " ㎡ ÷ 每片 " + tileM2.toFixed(2) + " ㎡<br>" +
       "≈ " + boxes + " 箱（每箱 " + perBox + " 片）" +
-      (cost > 0 ? " · 预估总价 $" + cost.toFixed(2) : "");
+      (cost > 0 ? " · 预估总价 ¥" + cost.toFixed(0) : "");
   } else {
     elDetail.textContent = "请输入有效的房间尺寸";
   }
@@ -580,9 +581,9 @@ function drawPlan(L, W, size) {
   const w = L * scale, h = W * scale;
   const x = (vbW - w) / 2, y = (vbH - h) / 2;
 
-  // 单片砖在画布上的尺寸（英尺 → 像素）
-  const tileWpx = (size.w / 12) * scale;
-  const tileHpx = (size.h / 12) * scale;
+  // 单片砖在画布上的尺寸（毫米 → 米 → 像素）
+  const tileWpx = (size.w / 1000) * scale;
+  const tileHpx = (size.h / 1000) * scale;
 
   let gridLines = "";
   // 网格过密时不画（避免上万条线拖慢渲染），改为纯色块
@@ -607,21 +608,21 @@ function drawPlan(L, W, size) {
   html += '<line x1="' + x + '" y1="' + (y + h + 22) + '" x2="' + (x + w) + '" y2="' + (y + h + 22) +
           '" stroke="#94a3b8" stroke-width="1.2"/>';
   html += '<text x="' + (x + w / 2) + '" y="' + (y + h + 40) +
-          '" text-anchor="middle" font-size="12" fill="#475569">' + L + ' ft</text>';
+          '" text-anchor="middle" font-size="12" fill="#475569">' + L + ' 米</text>';
 
   // 尺寸标注：宽度（左边）
   html += '<line x1="' + (x - 22) + '" y1="' + y + '" x2="' + (x - 22) + '" y2="' + (y + h) +
           '" stroke="#94a3b8" stroke-width="1.2"/>';
   html += '<text x="' + (x - 30) + '" y="' + (y + h / 2) +
-          '" text-anchor="end" font-size="12" fill="#475569">' + W + ' ft</text>';
+          '" text-anchor="end" font-size="12" fill="#475569">' + W + ' 米</text>';
 
   // 中心标注面积 + 砖规格
   html += '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 - 4) +
           '" text-anchor="middle" font-size="15" font-weight="700" fill="#155e75">' +
-          (L * W).toFixed(1) + ' sq ft</text>';
+          (L * W).toFixed(1) + ' ㎡</text>';
   html += '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 14) +
           '" text-anchor="middle" font-size="11" fill="#64748b">' +
-          size.w + ' × ' + size.h + ' in</text>';
+          size.w + ' × ' + size.h + ' mm</text>';
 
   svg.setAttribute("viewBox", "0 0 " + vbW + " " + vbH);
   svg.innerHTML = html;
@@ -660,8 +661,8 @@ $("btnCopy").addEventListener("click", () => {
   const boxesPart = elDetail.textContent.split("≈ ")[1];
   const text =
     "【瓷砖用量计算结果】\n" +
-    "房间尺寸：" + inputLen.value + " × " + inputWid.value + " 英尺\n" +
-    "瓷砖规格：" + size.w + " × " + size.h + " 英寸\n" +
+    "房间尺寸：" + inputLen.value + " × " + inputWid.value + " 米\n" +
+    "瓷砖规格：" + size.w + " × " + size.h + " mm\n" +
     "损耗率：" + inputWaste.value + "%\n" +
     "需要片数：" + elTiles.textContent + " 片" +
     (boxesPart ? "\n箱数：" + boxesPart.split(" · ")[0] : "");
@@ -697,25 +698,25 @@ function buildPdfHtml() {
   const price = Math.max(0, parseFloat(inputPrice.value) || 0);
   const size = getTileSize();
 
-  const tileSqFt = (size.w * size.h) / 144;
+  const tileM2 = (size.w * size.h) / 1000000;
   const area = L * W;
   const areaWithWaste = area * (1 + waste / 100);
   const tiles = areaWithWaste > 0 ? Math.ceil(areaWithWaste / tileSqFt) : 0;
   const boxes = tiles > 0 ? Math.ceil(tiles / perBox) : 0;
   const cost = boxes * price;
 
-  // 辅料估算：瓷砖胶约 50 sq ft/袋；填缝剂约 1 lb / 10 sq ft（参考值）
-  const thinSet = area > 0 ? Math.ceil(area / 50) : 0;
-  const grout = area > 0 ? Math.ceil(area / 10) : 0;
+  // 辅料估算：瓷砖胶 20kg/袋约贴 5 ㎡；填缝剂约 1kg / 8 ㎡（参考值）
+  const thinSet = area > 0 ? Math.ceil(area / 5) : 0;
+  const grout = area > 0 ? Math.ceil(area / 8) : 0;
 
   const today = new Date().toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric" });
 
   const rows = [
-    ["瓷砖 — " + size.w + " × " + size.h + " in", boxes + " 箱（共 " + tiles + " 片）",
+    ["瓷砖 — " + size.w + " × " + size.h + " mm", boxes + " 箱（共 " + tiles + " 片）",
      "建材店"],
-    ["瓷砖胶（50 sq ft / 袋）", thinSet + " 袋",
+    ["瓷砖胶（20kg / 袋，约贴 5 ㎡）", thinSet + " 袋",
      "建材店"],
-    ["填缝剂（约 1 lb / 10 sq ft）", "约 " + grout + " lb",
+    ["填缝剂 / 美缝剂（约 1kg / 8 ㎡）", "约 " + grout + " kg",
      "建材店"],
     ["找平器 / 定位卡子", "1 套",
      "建材店"]
@@ -742,25 +743,25 @@ function buildPdfHtml() {
     '<div class="sub">生成日期 ' + today + ' · ' + window.location.host + '</div>' +
 
     '<h2>房间信息</h2>' +
-    '<div class="kv"><b>房间尺寸</b>' + L + ' × ' + W + ' 英尺</div>' +
-    '<div class="kv"><b>地面面积</b>' + area.toFixed(1) + ' sq ft</div>' +
-    '<div class="kv"><b>瓷砖规格</b>' + size.w + ' × ' + size.h + ' in（每片 ' + tileSqFt.toFixed(2) + ' sq ft）</div>' +
-    '<div class="kv"><b>损耗率</b>' + waste + '%（含损耗共 ' + areaWithWaste.toFixed(1) + ' sq ft）</div>' +
+    '<div class="kv"><b>房间尺寸</b>' + L + ' × ' + W + ' 米</div>' +
+    '<div class="kv"><b>地面面积</b>' + area.toFixed(1) + ' 平方米</div>' +
+    '<div class="kv"><b>瓷砖规格</b>' + size.w + ' × ' + size.h + ' mm（每片 ' + tileM2.toFixed(2) + ' 平方米）</div>' +
+    '<div class="kv"><b>损耗率</b>' + waste + '%（含损耗共 ' + areaWithWaste.toFixed(1) + ' 平方米）</div>' +
     '<div class="total">建议下单 <b>' + tiles + ' 片</b> ≈ <b>' + boxes + ' 箱</b>' +
-      (cost > 0 ? ' · 材料预估总价 <b>$' + cost.toFixed(2) + '</b>' : '') + '</div>' +
+      (cost > 0 ? ' · 材料预估总价 <b>¥' + cost.toFixed(0) + '</b>' : '') + '</div>' +
 
     '<h2>材料清单</h2>' +
     '<table><thead><tr><th>材料</th><th class="c">数量</th><th class="c">购买渠道</th></tr></thead>' +
     '<tbody>' + rowsHtml + '</tbody></table>' +
 
     '<h2>施工步骤</h2>' +
-    '<div class="kv">1. 检查地面平整度：10 英尺内高低差不超过 1/8 英寸。</div>' +
+    '<div class="kv">1. 检查地面平整度：2 米靠尺范围内高低差不超过 3 毫米。</div>' +
     '<div class="kv">2. 先干铺一排确认排砖方向和起铺点。</div>' +
     '<div class="kv">3. 用对应齿深的抹泥刀刮瓷砖胶，大砖要背面抹胶。</div>' +
     '<div class="kv">4. 用找平器或定位卡子保证缝隙均匀。</div>' +
     '<div class="kv">5. 静置 24 小时后再填缝，必要位置做密封处理。</div>' +
 
-    '<div class="note">以上按直铺、1/4 英寸缝估算。斜铺、人字拼建议按 15%~20% 损耗。' +
+    '<div class="note">以上按直铺、2mm 缝估算。斜铺、人字拼建议按 15%~20% 损耗。' +
     '</body></html>';
 }
 
