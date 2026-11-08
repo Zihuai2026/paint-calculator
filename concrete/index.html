@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============================================================
+     SEO: targeting "concrete calculator / how many bags of concrete /
+     cubic yards of concrete"
+     ============================================================ -->
+<title>Concrete Calculator – Cubic Yards and Bags of Concrete Needed</title>
+<meta name="description" content="Free concrete calculator: enter slab length, width and thickness to get cubic feet, the cubic yards to order, and how many 80, 60 or 50 lb bags of concrete mix you need, waste included.">
+<meta name="keywords" content="concrete calculator, concrete slab calculator, cubic yards of concrete, how many bags of concrete, 80 lb bag concrete yield, concrete volume calculator">
+<link rel="canonical" href="https://zihuai2026.github.io/paint-calculator/concrete/">
+
+<!-- hreflang: the EN and ZH concrete calculators are alternates of each other -->
+<link rel="alternate" hreflang="en" href="https://zihuai2026.github.io/paint-calculator/concrete/">
+<link rel="alternate" hreflang="zh-CN" href="https://zihuai2026.github.io/paint-calculator/concrete/zh/">
+<link rel="alternate" hreflang="x-default" href="https://zihuai2026.github.io/paint-calculator/concrete/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Concrete Calculator – Cubic Yards and Bags">
+<meta property="og:description" content="Work out the volume of any slab and how many bags of concrete mix it takes, with waste and rounding explained.">
+<meta property="og:url" content="https://zihuai2026.github.io/paint-calculator/concrete/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e7490">
+
+<!-- FAQ structured data (must match the visible FAQ word for word) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many 80 lb bags of concrete do I need for a 10x10 slab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 10 x 10 ft slab at 4 in thick is 33.3 cu ft, which is 1.23 cu yd. Add 10% for waste and you have 36.7 cu ft. One 80 lb bag yields 0.60 cu ft, so 36.7 / 0.60 = 61.1, which rounds up to 62 bags. Since that is over 1 cu yd, ready-mix is usually cheaper than 62 bags."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many cubic feet does a bag of concrete make?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An 80 lb bag of concrete mix yields about 0.60 cu ft, a 60 lb bag yields 0.45 cu ft and a 50 lb bag yields 0.375 cu ft. The mix is the same, so you simply need more 60 lb bags for the same volume — 1.33 bags for every 80 lb bag."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How thick should a concrete slab be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "4 in is standard for patios, walkways, shed floors and hot tub pads on firm, well-drained ground. Use 5 to 6 in for driveways and anywhere a car or truck parks, and 12 in wide by 12 to 18 in deep for footings that go below the frost line. Thickness is divided by 12 to convert inches to feet in the volume formula."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much extra concrete should I order?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Order 5% extra for a flat slab on level, compacted ground and 10% for most projects, because a slab is never perfectly square and the subgrade is never perfectly level. Use 15% for footings, curbs and anything poured against soil. Running short mid-pour is far more expensive than a little leftover, since a second truck usually carries a short-load fee."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   Same visual system as the paint / flooring / tile / drywall calculators
+   ============================================================ */
+:root {
+  --primary: #0e7490;
+  --primary-dark: #155e75;
+  --primary-light: #e0f2fe;
+  --text: #1e293b;
+  --text-sub: #64748b;
+  --bg: #f4f7fa;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --ok: #059669;
+  --radius: 12px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+.container { max-width: 1080px; margin: 0 auto; padding: 24px 16px 60px; }
+
+/* ---------- Header ---------- */
+header { text-align: center; margin-bottom: 28px; position: relative; }
+header h1 { font-size: 26px; color: var(--primary-dark); letter-spacing: .5px; }
+header p  { color: var(--text-sub); font-size: 14px; margin-top: 6px; }
+.header-actions {
+  display: flex; gap: 8px; align-items: center;
+  justify-content: flex-end; flex-wrap: wrap; margin-bottom: 12px;
+}
+@media (max-width: 620px) { .header-actions { justify-content: center; } }
+.nav-link, .lang-switch {
+  font-size: 13px; color: var(--primary); text-decoration: none;
+  border: 1px solid var(--primary); border-radius: 999px; padding: 3px 14px;
+  white-space: nowrap;
+}
+.nav-link:hover, .lang-switch:hover { background: var(--primary-light); }
+.nav-link.is-current { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ---------- Layout ---------- */
+.main-grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 860px) { .main-grid { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.05);
+}
+.card h2 {
+  font-size: 16px; color: var(--primary); border-left: 4px solid var(--primary);
+  padding-left: 10px; margin-bottom: 16px;
+}
+
+/* ---------- Inputs ---------- */
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+.field .hint { font-size: 12px; color: var(--text-sub); font-weight: 400; }
+.field input, .field select {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 15px; outline: none; background: #fff;
+  transition: border .2s, box-shadow .2s;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light);
+}
+.field-row { display: flex; gap: 12px; }
+.field-row .field { flex: 1; }
+.field-check {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600; margin-bottom: 14px;
+}
+.field-check input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+/* ---------- Result ---------- */
+.result-box {
+  background: linear-gradient(135deg, #f0fdfa, var(--primary-light));
+  border: 1px solid #bae6fd; border-radius: var(--radius);
+  padding: 20px; text-align: center;
+}
+.result-num { font-size: 46px; font-weight: 800; color: var(--primary-dark); line-height: 1.1; }
+.result-num small { font-size: 16px; font-weight: 600; color: var(--text-sub); }
+.result-detail { font-size: 13px; color: var(--text-sub); margin: 8px 0 14px; }
+.result-extra {
+  font-size: 12.5px; color: #334155; text-align: left;
+  background: #fff; border: 1px dashed #bae6fd; border-radius: 8px;
+  padding: 10px 12px; margin-bottom: 14px; line-height: 1.8;
+}
+.result-extra b { color: var(--primary-dark); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; padding: 11px 16px; border: none; border-radius: 8px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: background .2s, transform .1s;
+}
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-outline:hover { background: var(--primary-light); }
+.btn + .btn { margin-top: 10px; }
+.btn-outline.pdf { color: #b45309; border-color: #f59e0b; }
+.btn-outline.pdf:hover { background: #fef3c7; }
+
+/* ---------- SVG plan ---------- */
+#plan-wrap { min-height: 300px; display: flex; align-items: center; justify-content: center; }
+#plan { width: 100%; height: auto; }
+
+/* ---------- Modal ---------- */
+.modal-mask {
+  display: none; position: fixed; inset: 0;
+  background: rgba(15,23,42,.55); z-index: 100;
+  align-items: center; justify-content: center;
+}
+.modal-mask.show { display: flex; }
+.modal {
+  background: #fff; border-radius: 14px; width: 92%; max-width: 420px;
+  padding: 28px; text-align: center; position: relative; animation: pop .25s ease;
+}
+@keyframes pop { from { transform: scale(.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal h3 { color: var(--primary-dark); margin-bottom: 8px; }
+.modal .price { font-size: 34px; font-weight: 800; color: #b45309; margin: 10px 0; }
+.modal .desc { font-size: 13px; color: var(--text-sub); margin-bottom: 18px; }
+.modal-close {
+  position: absolute; top: 10px; right: 14px; border: none; background: none;
+  font-size: 22px; color: var(--text-sub); cursor: pointer;
+}
+.modal-note { font-size: 11px; color: #94a3b8; margin-top: 12px; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 48px;
+  transform: translateX(-50%) translateY(24px);
+  background: var(--card); border: 1px solid var(--border);
+  border-left: 5px solid var(--ok);
+  border-radius: 10px; padding: 12px 22px;
+  font-size: 14px; font-weight: 600; color: var(--text);
+  box-shadow: 0 8px 24px rgba(15,23,42,.15);
+  opacity: 0; pointer-events: none; z-index: 200;
+  display: flex; align-items: center; gap: 8px;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast .t-icon { font-size: 18px; }
+
+/* ---------- Affiliate ---------- */
+.affiliate { margin-top: 36px; }
+.affiliate h2 {
+  font-size: 16px; color: var(--text-sub); text-align: center; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.affiliate h2::before, .affiliate h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.goods-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 680px) { .goods-grid { grid-template-columns: 1fr; } }
+.goods-card {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; text-align: center; transition: box-shadow .2s, transform .2s;
+}
+.goods-card:hover { box-shadow: 0 6px 18px rgba(14,116,144,.12); transform: translateY(-2px); }
+.goods-img {
+  height: 120px; background: #f1f5f9; display: flex;
+  align-items: center; justify-content: center; font-size: 40px;
+}
+.goods-body { padding: 14px; }
+.goods-body .g-name { font-size: 14px; font-weight: 600; }
+.goods-body .g-price { color: #b45309; font-weight: 700; margin: 4px 0 10px; }
+.goods-body a {
+  display: block; padding: 8px; border-radius: 8px; background: #f59e0b;
+  color: #fff; font-size: 13px; font-weight: 600; text-decoration: none;
+}
+.goods-body a:hover { background: #d97706; }
+
+/* ---------- Guide content ---------- */
+.guide { margin-top: 44px; }
+.guide > h2 {
+  font-size: 22px; color: var(--primary-dark); margin-bottom: 10px;
+  padding-bottom: 10px; border-bottom: 2px solid var(--primary-light);
+}
+.guide > h3 { font-size: 17px; color: var(--primary); margin: 28px 0 12px; }
+.guide p { font-size: 14px; color: #334155; margin-bottom: 12px; }
+.guide .lead { font-size: 15px; color: var(--text-sub); margin-bottom: 20px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+.step {
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px 14px;
+}
+.step .num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--primary); color: #fff; font-size: 13px; font-weight: 700;
+  margin-bottom: 8px;
+}
+.step h4 { font-size: 14px; margin-bottom: 6px; }
+.step p { font-size: 13px; color: var(--text-sub); margin: 0; }
+.faq-item {
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; margin-bottom: 10px; background: #fff;
+}
+.faq-item h4 { font-size: 14px; color: var(--primary-dark); margin-bottom: 4px; }
+.faq-item p { font-size: 13.5px; color: #475569; margin: 0; }
+
+/* Quick reference table */
+.tbl-wrap { overflow-x: auto; margin-bottom: 8px; }
+table.ref {
+  width: 100%; border-collapse: collapse; font-size: 13px; background: #fff;
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+}
+table.ref th, table.ref td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+table.ref th { background: #f1f5f9; font-size: 12px; color: #475569; font-weight: 600; }
+table.ref tr:last-child td { border-bottom: none; }
+table.ref td.c { text-align: center; }
+.formula {
+  background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--primary);
+  border-radius: 8px; padding: 12px 14px; font-size: 13.5px; color: #334155;
+  margin-bottom: 10px; line-height: 1.9;
+}
+.formula code {
+  background: #f1f5f9; padding: 1px 6px; border-radius: 5px;
+  font-family: Consolas, "Courier New", monospace; font-size: 12.5px; color: var(--primary-dark);
+}
+
+footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <!-- Header nav: internal links between tools (helps indexing) + language switch -->
+    <div class="header-actions">
+      <a class="nav-link" href="../en/">🏠 Paint Calculator</a>
+      <a class="nav-link" href="../flooring/">🪵 Flooring Calculator</a>
+      <a class="nav-link" href="../tile/">🧱 Tile Calculator</a>
+      <a class="nav-link" href="../drywall/">🧰 Drywall Calculator</a>
+      <a class="nav-link is-current" href="./">🧮 Concrete Calculator</a>
+      <a class="lang-switch" href="zh/">中文版</a>
+    </div>
+    <h1>🧮 Concrete Calculator</h1>
+    <p>Enter slab size and thickness to get cubic yards to order and bags of concrete mix — waste and rounding shown</p>
+  </header>
+
+  <div class="main-grid">
+
+    <!-- ===== Inputs + result ===== -->
+    <div class="card">
+      <h2>📐 Slab Size</h2>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="len">Length <span class="hint">(ft)</span></label>
+          <input type="number" id="len" min="0" step="0.1" placeholder="e.g. 10" value="10">
+        </div>
+        <div class="field">
+          <label for="wid">Width <span class="hint">(ft)</span></label>
+          <input type="number" id="wid" min="0" step="0.1" placeholder="e.g. 10" value="10">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="thk">Thickness <span class="hint">(inches)</span></label>
+        <input type="number" id="thk" min="0" step="0.25" placeholder="e.g. 4" value="4">
+      </div>
+
+      <div class="field">
+        <label for="qty">Number of identical slabs <span class="hint">(posts, pads)</span></label>
+        <input type="number" id="qty" min="1" step="1" placeholder="e.g. 1" value="1">
+      </div>
+
+      <div class="field">
+        <label for="waste">Waste Factor <span class="hint">(10% is standard)</span></label>
+        <select id="waste">
+          <option value="5">5% — flat slab, level compacted ground</option>
+          <option value="10" selected>10% — most projects (recommended)</option>
+          <option value="15">15% — footings, curbs, poured against soil</option>
+          <option value="20">20% — uneven subgrade / odd shape</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="bag">Bag Size <span class="hint">(for the bag count)</span></label>
+        <select id="bag">
+          <option value="80" selected>80 lb — 0.60 cu ft per bag</option>
+          <option value="60">60 lb — 0.45 cu ft per bag</option>
+          <option value="50">50 lb — 0.375 cu ft per bag</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="price">Price per Bag <span class="hint">($, optional)</span></label>
+        <input type="number" id="price" min="0" step="0.01" placeholder="e.g. 6.50" value="6.50">
+      </div>
+
+      <div class="result-box" style="margin-top:18px">
+        <div>Cubic Yards to Order</div>
+        <div class="result-num"><span id="yards">0</span><small> cu yd</small></div>
+        <div class="result-detail" id="detail">Concrete volume — cu ft</div>
+        <div class="result-extra" id="extra"></div>
+        <button class="btn btn-primary" id="btnCopy">📋 Copy Result</button>
+        <button class="btn btn-outline pdf" id="btnPdf">⬇️ Download Material List PDF</button>
+      </div>
+    </div>
+
+    <!-- ===== Live slab diagram ===== -->
+    <div class="card">
+      <h2>🖼️ Slab in 3D</h2>
+      <div id="plan-wrap">
+        <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <p style="font-size:12px;color:var(--text-sub);text-align:center">
+        Length, width and thickness drawn to scale · volume updates as you type
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== Affiliate slots ===== -->
+  <section class="affiliate">
+    <h2>🛒 Recommended Tools (Amazon Affiliate)</h2>
+    <div class="goods-grid">
+      <!-- Affiliate slot: search URLs also carry the tracking ID; swap in a single ASIN to lift conversion -->
+      <div class="goods-card">
+        <div class="goods-img">🪣</div>
+        <div class="goods-body">
+          <div class="g-name">Concrete Mix &mdash; 80 lb Bags (High-Strength)</div>
+          <div class="g-price">See price on Amazon</div>
+          <a href="https://www.amazon.com/s?k=concrete+mix+80+lb&tag=paintcalc20-20" target="_blank" rel="nofollow sponsored">Buy on Amazon</a>
+        </div>
+      </div>
+      <div class="goods-card">
+        <div class="goods-img">🧰</div>
+        <div class="goods-body">
+          <div class="g-name">Concrete Mixing Tub &mdash; 20 gal, Heavy Duty</div>
+          <div class="g-price">See price on Amazon</div>
+          <a href="https://www.amazon.com/s?k=concrete+mixing+tub&tag=paintcalc20-20" target="_blank" rel="nofollow sponsored">Buy on Amazon</a>
+        </div>
+      </div>
+      <div class="goods-card">
+        <div class="goods-img">📏</div>
+        <div class="goods-body">
+          <div class="g-name">Bull Float &amp; Hand Edger Set &mdash; Finishing Tools</div>
+          <div class="g-price">See price on Amazon</div>
+          <a href="https://www.amazon.com/s?k=concrete+bull+float+edger&tag=paintcalc20-20" target="_blank" rel="noopener nofollow sponsored">Buy on Amazon</a>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub);margin-top:14px">
+      Anything over about 1 cubic yard is cheaper and far easier delivered as ready-mix —
+      Amazon is for small pours, mixing tubs and finishing tools.
+    </p>
+  </section>
+
+  <!-- ===== Guide content ===== -->
+  <section class="guide">
+    <h2>How to Work Out How Much Concrete You Need</h2>
+    <p class="lead">
+      Concrete is sold by volume, not by area, so every job comes down to the same three steps:
+      turn your footprint into cubic feet, divide by 27 for cubic yards, then add a waste allowance
+      and round the way the supplier actually bills. Bags are a separate sum on top of that.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h4>Measure the footprint</h4>
+        <p>Length times width in feet. For an L-shaped slab, split it into rectangles and add them up.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h4>Convert thickness</h4>
+        <p>Thickness is measured in inches, the formula needs feet, so divide by 12. A 4 in slab is 0.333 ft.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h4>Add waste</h4>
+        <p>10% covers an out-of-square form and an uneven subgrade. 15% for footings and curbs.</p>
+      </div>
+      <div class="step">
+        <span class="num">4</span>
+        <h4>Round the right way</h4>
+        <p>Bags round up to whole bags. Ready-mix bills in quarter yards, so round up to the next 0.25.</p>
+      </div>
+    </div>
+
+    <h3>The Formulas Used on This Page</h3>
+    <div class="formula">
+      <b>1. Volume in cubic feet</b><br>
+      <code>cu ft = length (ft) × width (ft) × thickness (in) ÷ 12 × number of slabs</code>
+    </div>
+    <div class="formula">
+      <b>2. Cubic yards</b><br>
+      <code>cu yd = cu ft ÷ 27</code> &nbsp;(there are 27 cubic feet in a cubic yard: 3 × 3 × 3)
+    </div>
+    <div class="formula">
+      <b>3. Add waste</b><br>
+      <code>cu ft with waste = cu ft × (1 + waste % ÷ 100)</code>
+    </div>
+    <div class="formula">
+      <b>4. Bags of mix</b><br>
+      <code>bags = cu ft with waste ÷ bag yield</code>, then round up.<br>
+      Bag yields: 80 lb = 0.60 cu ft · 60 lb = 0.45 cu ft · 50 lb = 0.375 cu ft
+    </div>
+    <div class="formula">
+      <b>5. What to order from the plant</b><br>
+      <code>order = cu yd with waste, rounded up to the next 0.25 yd</code><br>
+      Ready-mix is batched and billed in quarter yards, so 1.36 cu yd becomes 1.5 cu yd. This page never
+      rounds down: short concrete cannot be stretched, and a second short-load truck costs far more
+      than the extra quarter yard.
+    </div>
+
+    <h3>Worked Example: 10 × 10 ft Slab at 4 in</h3>
+    <p>
+      10 × 10 = 100 sq ft. Thickness 4 ÷ 12 = 0.333 ft, so 100 × 0.333 = 33.3 cu ft.
+      Divided by 27 that is 1.23 cu yd. Adding 10% waste gives 36.7 cu ft, or 1.36 cu yd, which
+      rounds up to <b>1.5 cu yd</b> to order. In bags: 36.7 ÷ 0.60 = 61.1, which rounds up to
+      <b>62 bags of 80 lb</b> — roughly 4,960 lb of mix to carry and mix by hand.
+    </p>
+
+    <h3>Slab Size Quick Reference (4 in thick, 10% waste, 80 lb bags)</h3>
+    <div class="tbl-wrap">
+      <table class="ref">
+        <thead>
+          <tr>
+            <th>Slab size</th>
+            <th class="c">Cubic feet</th>
+            <th class="c">Cubic yards</th>
+            <th class="c">Order (¼ yd)</th>
+            <th class="c">80 lb bags</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>8 × 8 ft</td><td class="c">21.3</td><td class="c">0.79</td><td class="c">1.00</td><td class="c">40</td></tr>
+          <tr><td>10 × 10 ft</td><td class="c">33.3</td><td class="c">1.23</td><td class="c">1.50</td><td class="c">62</td></tr>
+          <tr><td>12 × 12 ft</td><td class="c">48.0</td><td class="c">1.78</td><td class="c">2.00</td><td class="c">88</td></tr>
+          <tr><td>20 × 20 ft</td><td class="c">133.3</td><td class="c">4.94</td><td class="c">5.50</td><td class="c">245</td></tr>
+          <tr><td>24 × 24 ft</td><td class="c">192.0</td><td class="c">7.11</td><td class="c">8.00</td><td class="c">352</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub)">
+      Cubic feet = area × 4 ÷ 12, cubic yards = cubic feet ÷ 27. For a 6 in slab, multiply the cubic
+      feet by 1.5 first; for 5 in, multiply by 1.25.
+    </p>
+
+    <h3>Bags or Ready-Mix?</h3>
+    <table class="ref">
+      <thead>
+        <tr><th>Volume</th><th class="c">80 lb bags</th><th>Practical choice</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Under 0.5 cu yd</td><td class="c">up to 22</td><td>Bags — one trip, mix in a tub or wheelbarrow</td></tr>
+        <tr><td>0.5 – 1 cu yd</td><td class="c">23 – 45</td><td>Bags if you have help; a small trailer mixer is faster</td></tr>
+        <tr><td>Over 1 cu yd</td><td class="c">45+</td><td>Ready-mix — 45 bags is 3,600 lb of hand mixing</td></tr>
+      </tbody>
+    </table>
+
+    <h3>What Else You Will Need</h3>
+    <table class="ref">
+      <thead>
+        <tr><th>Material</th><th class="c">Rule of thumb</th><th>Why</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Form boards</td><td class="c">Perimeter ÷ board length</td><td>2 × (L + W) of 2 × 4 lumber, staked every 4 ft</td></tr>
+        <tr><td>Gravel base</td><td class="c">4 in deep</td><td>Compacted, under the slab — that is 0.33 cu yd per 100 sq ft</td></tr>
+        <tr><td>Wire mesh or rebar</td><td class="c">Mesh: slab area in sq ft</td><td>6 × 6 in mesh sheets overlap 6 in; #3 rebar on 18 in centres for driveways</td></tr>
+        <tr><td>Vapor barrier</td><td class="c">Slab area + 10%</td><td>6 mil poly under interior slabs and garage floors</td></tr>
+        <tr><td>Curing</td><td class="c">7 days</td><td>Keep it damp; full strength at 28 days, no vehicles for 7</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Frequently Asked Questions</h3>
+
+    <div class="faq-item">
+      <h4>How many 80 lb bags of concrete do I need for a 10x10 slab?</h4>
+      <p>
+        A 10 x 10 ft slab at 4 in thick is 33.3 cu ft, which is 1.23 cu yd. Add 10% for waste and you
+        have 36.7 cu ft. One 80 lb bag yields 0.60 cu ft, so 36.7 / 0.60 = 61.1, which rounds up to 62
+        bags. Since that is over 1 cu yd, ready-mix is usually cheaper than 62 bags.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h4>How many cubic feet does a bag of concrete make?</h4>
+      <p>
+        An 80 lb bag of concrete mix yields about 0.60 cu ft, a 60 lb bag yields 0.45 cu ft and a 50 lb
+        bag yields 0.375 cu ft. The mix is the same, so you simply need more 60 lb bags for the same
+        volume — 1.33 bags for every 80 lb bag.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h4>How thick should a concrete slab be?</h4>
+      <p>
+        4 in is standard for patios, walkways, shed floors and hot tub pads on firm, well-drained
+        ground. Use 5 to 6 in for driveways and anywhere a car or truck parks, and 12 in wide by 12 to
+        18 in deep for footings that go below the frost line. Thickness is divided by 12 to convert
+        inches to feet in the volume formula.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h4>How much extra concrete should I order?</h4>
+      <p>
+        Order 5% extra for a flat slab on level, compacted ground and 10% for most projects, because a
+        slab is never perfectly square and the subgrade is never perfectly level. Use 15% for footings,
+        curbs and anything poured against soil. Running short mid-pour is far more expensive than a
+        little leftover, since a second truck usually carries a short-load fee.
+      </p>
+    </div>
+
+    <h3>Related Tools</h3>
+    <p>
+      Pouring indoors? The
+      <a href="../flooring/" style="color:var(--primary);font-weight:600">flooring</a> and
+      <a href="../tile/" style="color:var(--primary);font-weight:600">tile</a> calculators finish the
+      floor above the slab, and the
+      <a href="../en/" style="color:var(--primary);font-weight:600">paint calculator</a> covers the
+      walls once the room is up.
+    </p>
+  </section>
+
+  <footer>
+    Concrete Calculator · Bag yields per manufacturer data: 80 lb = 0.60 cu ft, 60 lb = 0.45 cu ft,
+    50 lb = 0.375 cu ft · Results are for reference only<br>
+    As an Amazon Associate I earn from qualifying purchases.
+  </footer>
+</div>
+
+<!-- ===================== Toast ===================== -->
+<div class="toast" id="toast">
+  <span class="t-icon">✅</span>
+  <span>Copied! Results saved to your clipboard</span>
+</div>
+
+<!-- ===================== Payment modal ===================== -->
+<div class="modal-mask" id="payModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">×</button>
+    <h3>📄 Printable Project Planner</h3>
+    <div class="price">$1.99</div>
+    <p class="desc">
+      The 7-page printable planner that pairs with this calculator: room worksheets,
+      a shopping list with budget columns, the 12-step installation sequence,
+      a sheen &amp; color guide, and a room sketch page.<br>
+      After you order, we send a PayPal invoice (card accepted) and email the PDF
+      within 24 hours of payment.
+    </p>
+    <button class="btn btn-primary" id="btnPay">🛒 Order by Email — $1.99</button>
+    <p style="font-size:12.5px;margin:8px 0 0;text-align:center">
+      <a href="#" id="btnSample" style="color:var(--primary);font-weight:600">Preview a free sample first</a> (generated from your own numbers)
+    </p>
+    <p class="modal-note">Order email: 2549751491@qq.com · No PayPal? Just email us.</p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Calculation logic:
+   1) area = length x width x quantity (sq ft)
+   2) volume = area x (thickness in inches / 12) (cu ft)
+   3) cubic yards = cubic feet / 27
+   4) volume with waste = volume x (1 + waste / 100)
+   5) order yards = volume with waste rounded up to 0.25 (ready-mix is billed per quarter yard)
+   6) bags = ceil(volume with waste / yield per bag)
+      80 lb = 0.60 cu ft / 60 lb = 0.45 / 50 lb = 0.375
+   7) the isometric slab drawing uses one scale for length, width and thickness
+   ============================================================ */
+
+// Yield per bag in cubic feet, from manufacturer data
+const BAG_YIELD = { "80": 0.60, "60": 0.45, "50": 0.375 };
+
+// Strip binary float noise before rounding: 52.8 / 0.60 is 88.00000000000001 in JS,
+// so a bare Math.ceil would add a phantom bag. Round to 6 decimals first.
+const round6 = (n) => Math.round(n * 1e6) / 1e6;
+
+const $ = (id) => document.getElementById(id);
+const inputLen   = $("len");
+const inputWid   = $("wid");
+const inputThk   = $("thk");
+const inputQty   = $("qty");
+const inputWaste = $("waste");
+const inputBag   = $("bag");
+const inputPrice = $("price");
+
+const elYards  = $("yards");
+const elDetail = $("detail");
+const elExtra  = $("extra");
+const svg      = $("plan");
+
+// Single source of truth for the UI, the SVG drawing and the PDF
+function compute() {
+  const L = Math.max(0, parseFloat(inputLen.value) || 0);
+  const W = Math.max(0, parseFloat(inputWid.value) || 0);
+  const T = Math.max(0, parseFloat(inputThk.value) || 0);          // inches
+  const qty = Math.max(1, Math.floor(parseFloat(inputQty.value) || 1));
+  const waste = parseFloat(inputWaste.value) || 0;
+  const price = Math.max(0, parseFloat(inputPrice.value) || 0);
+  const bagLb = inputBag.value;
+  const bagYield = BAG_YIELD[bagLb] || 0.6;
+
+  const areaFt   = L * W * qty;                 // sq ft
+  const thickFt  = T / 12;                      // ft
+  const volFt    = areaFt * thickFt;            // cu ft
+  const volYd    = volFt / 27;                  // cu yd
+  const wasteFt  = volFt * (1 + waste / 100);   // cu ft with waste
+  const wasteYd  = wasteFt / 27;
+  const orderYd  = wasteYd > 0 ? Math.ceil(round6(wasteYd * 4)) / 4 : 0;   // round up to 0.25 yd
+  const bags     = wasteFt > 0 ? Math.ceil(round6(wasteFt / bagYield)) : 0;
+  const bags80   = wasteFt > 0 ? Math.ceil(round6(wasteFt / 0.60)) : 0;
+  const bags60   = wasteFt > 0 ? Math.ceil(round6(wasteFt / 0.45)) : 0;
+  const bags50   = wasteFt > 0 ? Math.ceil(round6(wasteFt / 0.375)) : 0;
+  const bagWeight = bags * parseFloat(bagLb);   // total weight in lb for the chosen bag
+  const cost     = bags * price;
+
+  return { L, W, T, qty, waste, price, bagLb, bagYield, areaFt, thickFt, volFt, volYd,
+           wasteFt, wasteYd, orderYd, bags, bags80, bags60, bags50, bagWeight, cost };
+}
+
+function calc() {
+  const r = compute();
+
+  elYards.textContent = r.orderYd.toFixed(2).replace(/\.?0+$/, "");
+  if (r.volFt > 0) {
+    elDetail.innerHTML =
+      r.L + " × " + r.W + " ft × " + r.T + " in" +
+      (r.qty > 1 ? " × " + r.qty + " slabs" : "") + " = " + r.volFt.toFixed(1) + " cu ft<br>" +
+      "÷ 27 = " + r.volYd.toFixed(2) + " cu yd · +" + r.waste + "% = " + r.wasteYd.toFixed(2) +
+      " cu yd → rounded up to " + r.orderYd.toFixed(2) + " (¼ yd increments)";
+    elExtra.innerHTML =
+      "<b>" + r.bagLb + " lb bags</b> ≈ " + r.bags + " bags (" + r.bagYield.toFixed(2) +
+        " cu ft each, " + Math.round(r.bagWeight).toLocaleString("en-US") + " lb total)<br>" +
+      "<b>Other bag sizes</b> 80 lb × " + r.bags80 + " · 60 lb × " + r.bags60 +
+        " · 50 lb × " + r.bags50 + "<br>" +
+      "<b>Concrete volume</b> " + r.volFt.toFixed(1) + " cu ft = " + r.volYd.toFixed(2) +
+        " cu yd before waste<br>" +
+      (r.cost > 0 ? "<b>Bag cost</b> ≈ $" + r.cost.toFixed(2) : "") +
+      (r.bags > 45 ? "<br><b>Note</b> over 45 bags — ready-mix is cheaper and faster" : "");
+  } else {
+    elDetail.textContent = "Please enter a valid slab size";
+    elExtra.innerHTML = "";
+  }
+
+  drawSlab(r);
+}
+
+/* ============================================================
+   Isometric slab: diamond top face plus two side faces
+   u = length direction (down-right), v = width direction (down-left), t = thickness downwards
+   ============================================================ */
+function drawSlab(r) {
+  const L = r.L, W = r.W, T = r.T;
+  if (L <= 0 || W <= 0 || T <= 0) {
+    svg.setAttribute("viewBox", "0 0 400 140");
+    svg.innerHTML = '<text x="200" y="70" text-anchor="middle" fill="#94a3b8" font-size="15">' +
+                    'Enter length, width and thickness to see the slab</text>';
+    return;
+  }
+
+  const vbW = 680, topPad = 58, bottomPad = 46, maxDraw = 210;
+  const Tf = T / 12;
+
+  // One scale, so the diamond width and the total height both fit the canvas
+  const s = Math.min((vbW - 180) / ((L + W) * 0.866), maxDraw / ((L + W) * 0.5 + Tf));
+  const ux = L * s * 0.866, uy = L * s * 0.5;
+  const vx = -W * s * 0.866, vy = W * s * 0.5;
+  const tpx = Math.max(Tf * s, 6);
+
+  const bx = (vbW - (ux - vx)) / 2 - vx;   // back vertex x
+  const by = topPad;                        // back vertex y
+  const P0 = [bx, by];
+  const P1 = [bx + ux, by + uy];            // right vertex
+  const P2 = [bx + ux + vx, by + uy + vy];  // front vertex
+  const P3 = [bx + vx, by + vy];            // left vertex
+  const dwn = (p) => [p[0], p[1] + tpx];
+  const pt = (p) => p[0].toFixed(1) + "," + p[1].toFixed(1);
+  const poly = (pts, fill, sw) =>
+    '<polygon points="' + pts.map(pt).join(" ") + '" fill="' + fill +
+    '" stroke="#0e7490" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+
+  let html = "";
+  // Side faces first, so the top face covers their shared edges cleanly
+  html += poly([P3, P2, dwn(P2), dwn(P3)], "#bae6fd", 1.6);   // left face
+  html += poly([P1, P2, dwn(P2), dwn(P1)], "#7dd3fc", 1.6);   // right face
+  // Top face
+  html += poly([P0, P1, P2, P3], "#e0f2fe", 2.2);
+
+  // Dimensions: length (back to right), width (back to left), thickness (front vertical edge)
+  const halo = ' paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"';
+  html += '<text x="' + ((P0[0] + P1[0]) / 2).toFixed(1) + '" y="' + ((P0[1] + P1[1]) / 2 - 8).toFixed(1) +
+          '" text-anchor="middle" font-size="12" fill="#155e75" font-weight="600"' + halo + '>' + L + ' ft</text>';
+  html += '<text x="' + ((P0[0] + P3[0]) / 2).toFixed(1) + '" y="' + ((P0[1] + P3[1]) / 2 - 8).toFixed(1) +
+          '" text-anchor="middle" font-size="12" fill="#155e75" font-weight="600"' + halo + '>' + W + ' ft</text>';
+  html += '<text x="' + (P2[0] + 10).toFixed(1) + '" y="' + (P2[1] + tpx / 2 + 4).toFixed(1) +
+          '" text-anchor="start" font-size="12" fill="#0e7490" font-weight="600"' + halo + '>' + T + ' in</text>';
+
+  // Volume in the middle of the top face
+  const cx = (P0[0] + P1[0] + P2[0] + P3[0]) / 4;
+  const cy = (P0[1] + P1[1] + P2[1] + P3[1]) / 4;
+  html += '<text x="' + cx.toFixed(1) + '" y="' + (cy - 2).toFixed(1) +
+          '" text-anchor="middle" font-size="15" font-weight="700" fill="#155e75">' +
+          r.volFt.toFixed(1) + ' cu ft</text>';
+  html += '<text x="' + cx.toFixed(1) + '" y="' + (cy + 16).toFixed(1) +
+          '" text-anchor="middle" font-size="12" fill="#64748b">' +
+          r.volYd.toFixed(2) + ' cu yd · order ' + r.orderYd.toFixed(2) + '</text>';
+
+  // Title above the drawing
+  html += '<text x="' + (vbW / 2) + '" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#155e75">' +
+          r.L + ' × ' + r.W + ' ft slab at ' + r.T + ' in · ' + r.bags + ' bags of ' + r.bagLb + ' lb</text>';
+
+  svg.setAttribute("viewBox", "0 0 " + vbW + " " + (by + uy + vy + tpx + bottomPad));
+  svg.innerHTML = html;
+}
+
+/* ---------- Toast ---------- */
+let toastTimer = null;
+function showToast() {
+  const toast = $("toast");
+  toast.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+}
+
+/* ---------- Copy, with fallback ---------- */
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy") ? resolve() : reject(new Error("copy failed"));
+    } catch (e) { reject(e); }
+    document.body.removeChild(ta);
+  });
+}
+
+$("btnCopy").addEventListener("click", () => {
+  const r = compute();
+  const text =
+    "[Concrete Calculation Result]\n" +
+    "Slab: " + r.L + " x " + r.W + " ft, " + r.T + " in thick" +
+      (r.qty > 1 ? " x " + r.qty : "") + "\n" +
+    "Volume: " + r.volFt.toFixed(1) + " cu ft = " + r.volYd.toFixed(2) + " cu yd\n" +
+    "With " + r.waste + "% waste: " + r.wasteYd.toFixed(2) + " cu yd\n" +
+    "Order: " + r.orderYd.toFixed(2) + " cu yd (quarter-yard increments)\n" +
+    "Bags: " + r.bags + " x " + r.bagLb + " lb (80 lb x " + r.bags80 +
+      ", 60 lb x " + r.bags60 + ", 50 lb x " + r.bags50 + ")\n" +
+    (r.cost > 0 ? "Bag cost: $" + r.cost.toFixed(2) : "");
+  copyText(text).then(() => {
+    $("btnCopy").textContent = "✅ Copied!";
+    setTimeout(() => { $("btnCopy").textContent = "📋 Copy Result"; }, 1500);
+    showToast();
+  }).catch(() => alert("Your browser doesn't support auto copy:\n\n" + text));
+});
+
+/* ---------- Payment modal ---------- */
+$("btnPdf").addEventListener("click", () => $("payModal").classList.add("show"));
+$("modalClose").addEventListener("click", () => $("payModal").classList.remove("show"));
+$("payModal").addEventListener("click", function (e) {
+  if (e.target === this) this.classList.remove("show");
+});
+// Order button: shows the order steps inside the modal and copies the order
+// address. We then send a PayPal invoice and deliver the PDF by email.
+$("btnPay").addEventListener("click", () => {
+  const email = "2549751491@qq.com";
+  const subject = "Order: Printable Project Planner ($1.99)";
+  const body =
+    "Hi, I'd like to order the Printable Project Planner ($1.99).\n\n" +
+    "My PayPal email (to receive the invoice): \n\n" +
+    "Ordered from: " + window.location.href;
+
+  copyText(email).catch(() => {});
+
+  let box = $("orderHint");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "orderHint";
+    box.style.cssText =
+      "margin-top:12px;padding:12px 14px;border:1px solid #d7e0e5;border-radius:10px;" +
+      "background:#f8fafb;text-align:left;font-size:13px;line-height:1.75;color:#334155";
+    box.innerHTML =
+      "<b>Order address copied:</b> <code style=\"background:#fff;padding:1px 6px;" +
+      "border:1px solid #d7e0e5;border-radius:5px;font-size:12.5px\">" + email + "</code><br>" +
+      "1) Email me a short note with the PayPal address you want the invoice sent to. " +
+      "2) I reply with a $1.99 PayPal invoice — card accepted, no PayPal account needed. " +
+      "3) The PDF lands in your inbox within 24 hours of payment.<br>" +
+      "<a id=\"orderMailLink\" style=\"color:var(--primary);font-weight:600\">" +
+      "Open this email in your mail app →</a>";
+    $("payModal").querySelector(".modal").appendChild(box);
+    $("orderMailLink").href =
+      "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+  box.style.display = "block";
+});
+// Free sample: generates the material list from the visitor's own numbers
+$("btnSample").addEventListener("click", () => {
+  $("payModal").classList.remove("show");
+  openPrintablePdf();
+});
+
+/* ============================================================
+   PDF generation (no dependencies): open a print-optimised page, user saves as PDF
+   ============================================================ */
+function buildPdfHtml() {
+  const r = compute();
+  const today = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+  const rows = [
+    ["Concrete — " + r.L + " × " + r.W + " ft at " + r.T + " in",
+     r.orderYd.toFixed(2) + " cu yd order",
+     "Ready-mix plant"],
+    ["Concrete mix bags (" + r.bagLb + " lb)", r.bags + " bags",
+     "Hardware store"],
+    ["2 × 4 form boards, 8 ft", Math.ceil((2 * (r.L + r.W)) / 8) + " boards",
+     "Lumber yard"],
+    ["Gravel base, 4 in deep", (r.areaFt * 0.33 / 27).toFixed(2) + " cu yd",
+     "Lumber yard"],
+    ["6 mil vapor barrier", Math.ceil(r.areaFt * 1.1) + " sq ft",
+     "Hardware store"]
+  ];
+  const rowsHtml = rows.map(x =>
+    '<tr><td>' + x[0] + '</td><td class="c">' + x[1] +
+    '</td><td class="c">' + x[2] + '</td></tr>'
+  ).join("");
+
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Concrete Material List</title><style>' +
+    'body{font-family:"Segoe UI",Arial,sans-serif;color:#1e293b;padding:36px;max-width:760px;margin:0 auto}' +
+    'h1{font-size:22px;color:#155e75;margin:0 0 4px}' +
+    '.sub{color:#64748b;font-size:12px;margin-bottom:22px}' +
+    'h2{font-size:14px;color:#0e7490;border-left:4px solid #0e7490;padding-left:8px;margin:26px 0 10px}' +
+    'table{width:100%;border-collapse:collapse;font-size:13px}' +
+    'th,td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left}' +
+    'th{background:#f1f5f9;font-size:12px}.c{text-align:center}' +
+    '.kv{font-size:13px;margin:2px 0}.kv b{display:inline-block;width:175px;color:#475569;font-weight:600}' +
+    '.total{background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:12px 14px;margin-top:14px;font-size:13px}' +
+    '.note{font-size:11px;color:#94a3b8;margin-top:24px;border-top:1px solid #e2e8f0;padding-top:10px}' +
+    'a{color:#0e7490}@media print{body{padding:0}a{text-decoration:none}}' +
+    '</style></head><body>' +
+    '<h1>Concrete Material List</h1>' +
+    '<div class="sub">Generated ' + today + ' · ' + window.location.host + '</div>' +
+
+    '<h2>Your slab</h2>' +
+    '<div class="kv"><b>Dimensions</b>' + r.L + ' × ' + r.W + ' ft, ' + r.T + ' in thick' +
+      (r.qty > 1 ? ' × ' + r.qty + ' slabs' : '') + '</div>' +
+    '<div class="kv"><b>Footprint</b>' + r.areaFt.toFixed(0) + ' sq ft</div>' +
+    '<div class="kv"><b>Volume</b>' + r.volFt.toFixed(1) + ' cu ft = ' + r.volYd.toFixed(2) + ' cu yd</div>' +
+    '<div class="kv"><b>With ' + r.waste + '% waste</b>' + r.wasteFt.toFixed(1) + ' cu ft = ' + r.wasteYd.toFixed(2) + ' cu yd</div>' +
+    '<div class="total"><b>' + r.orderYd.toFixed(2) + ' cu yd</b> to order (¼ yd increments) · or <b>' +
+      r.bags + ' bags</b> of ' + r.bagLb + ' lb mix' +
+      (r.cost > 0 ? ' · bag cost about <b>$' + r.cost.toFixed(2) + '</b>' : '') + '</div>' +
+
+    '<h2>Material list</h2>' +
+    '<table><thead><tr><th>Item</th><th class="c">Quantity</th><th class="c">Where to buy</th></tr></thead>' +
+    '<tbody>' + rowsHtml + '</tbody></table>' +
+
+    '<h2>Pour day checklist</h2>' +
+    '<div class="kv">1. Excavate 4 in below finished grade, then compact 4 in of gravel.</div>' +
+    '<div class="kv">2. Set forms level and square — check the diagonals, they should match.</div>' +
+    '<div class="kv">3. Dampen the subgrade, then place mesh or rebar on chairs so it sits mid-slab.</div>' +
+    '<div class="kv">4. Pour, screed and float within 30 minutes; add control joints every 8 to 10 ft.</div>' +
+    '<div class="kv">5. Cure damp for 7 days before walking on it, 28 days for full strength.</div>' +
+
+    '<div class="note">Bag yields used: 80 lb = 0.60 cu ft, 60 lb = 0.45 cu ft, 50 lb = 0.375 cu ft. ' +
+    'Order quantity is rounded up to the next quarter yard, never down.' +
+    '</body></html>';
+}
+
+function openPrintablePdf() {
+  const w = window.open("", "_blank");
+  if (!w) { alert("Please allow pop-ups for this site to generate the PDF."); return; }
+  w.document.open();
+  w.document.write(buildPdfHtml());
+  w.document.close();
+  w.onload = function () { w.focus(); w.print(); };
+  setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 400);
+}
+
+/* ---------- Event binding ---------- */
+[inputLen, inputWid, inputThk, inputQty, inputPrice].forEach(el => el.addEventListener("input", calc));
+[inputWaste, inputBag].forEach(el => el.addEventListener("change", calc));
+
+calc();
+</script>
+</body>
+</html>

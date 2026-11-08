@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============================================================
+     SEO：围绕「混凝土计算器 / 混凝土方量计算 / 需要多少方混凝土」
+     ============================================================ -->
+<title>混凝土方量计算器 – 地面、基础需要多少方混凝土？</title>
+<meta name="description" content="免费混凝土计算器：输入长宽和浇筑厚度，实时算出混凝土体积（立方米）、含损耗用量、商砼订方量，以及自拌所需水泥、砂、石和袋装干混料袋数。">
+<meta name="keywords" content="混凝土计算器, 混凝土方量计算, 需要多少方混凝土, 混凝土用量, 水泥用量计算, 商砼订方, 混凝土体积">
+<link rel="canonical" href="https://zihuai2026.github.io/paint-calculator/concrete/zh/">
+
+<!-- hreflang：中英文混凝土计算器互为替代页面 -->
+<link rel="alternate" hreflang="en" href="https://zihuai2026.github.io/paint-calculator/concrete/">
+<link rel="alternate" hreflang="zh-CN" href="https://zihuai2026.github.io/paint-calculator/concrete/zh/">
+<link rel="alternate" hreflang="x-default" href="https://zihuai2026.github.io/paint-calculator/concrete/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="免费混凝土方量计算器 – 立方数、商砼订方、水泥用量">
+<meta property="og:description" content="输入长宽和厚度，算出要订几方商砼，或自拌要买多少水泥、砂、石。">
+<meta property="og:url" content="https://zihuai2026.github.io/paint-calculator/concrete/zh/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e7490">
+
+<!-- FAQ 结构化数据（与页面可见 FAQ 完全一致） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "3 米 × 3 米、厚 10 厘米的地面需要多少混凝土？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "9 平方米乘 0.1 米等于 0.9 立方米。加 5% 损耗是 0.945 立方米，商砼按 0.5 方进位，实际要订 1.0 立方米。若自拌，按 C25 每立方米水泥约 320 公斤估算，需要约 302 公斤水泥，也就是 7 袋 50 公斤装。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "一袋 25 公斤干混料能出多少混凝土？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "约 0.012 立方米，也就是 12 升左右。所以 0.945 立方米要 79 袋上下。拌 79 袋是重体力活，这也是三平方米以上的活基本都直接叫商砼的原因。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "混凝土浇多厚合适？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "庭院、人行道、储物间地面浇 8 到 10 厘米；要过小汽车至少 12 厘米，过货车 15 到 20 厘米；条形基础一般宽 30 厘米、深 40 厘米以上，并且要落到冻土层以下。同样面积，厚度从 10 厘米加到 12 厘米，用量就多两成。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "要不要多订一点？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "要。平整夯实的地面加 5%，普通情况加 10%，条形基础、路边石这类贴着土的加 15%。商砼车不像买菜可以随时补一点，少一方就得等下一车，还常有小方量加价，剩一点远比不够便宜。"
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   与油漆 / 地板 / 瓷砖 / 石膏板计算器一致的视觉体系
+   ============================================================ */
+:root {
+  --primary: #0e7490;
+  --primary-dark: #155e75;
+  --primary-light: #e0f2fe;
+  --text: #1e293b;
+  --text-sub: #64748b;
+  --bg: #f4f7fa;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --ok: #059669;
+  --radius: 12px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.7;
+}
+.container { max-width: 1080px; margin: 0 auto; padding: 24px 16px 60px; }
+
+/* ---------- Header ---------- */
+header { text-align: center; margin-bottom: 28px; position: relative; }
+header h1 { font-size: 26px; color: var(--primary-dark); letter-spacing: .5px; }
+header p  { color: var(--text-sub); font-size: 14px; margin-top: 6px; }
+.header-actions {
+  display: flex; gap: 8px; align-items: center;
+  justify-content: flex-end; flex-wrap: wrap; margin-bottom: 12px;
+}
+@media (max-width: 620px) { .header-actions { justify-content: center; } }
+.nav-link, .lang-switch {
+  font-size: 13px; color: var(--primary); text-decoration: none;
+  border: 1px solid var(--primary); border-radius: 999px; padding: 3px 14px;
+  white-space: nowrap;
+}
+.nav-link:hover, .lang-switch:hover { background: var(--primary-light); }
+.nav-link.is-current { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ---------- Layout ---------- */
+.main-grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 860px) { .main-grid { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.05);
+}
+.card h2 {
+  font-size: 16px; color: var(--primary); border-left: 4px solid var(--primary);
+  padding-left: 10px; margin-bottom: 16px;
+}
+
+/* ---------- Inputs ---------- */
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+.field .hint { font-size: 12px; color: var(--text-sub); font-weight: 400; }
+.field input, .field select {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 15px; outline: none; background: #fff;
+  transition: border .2s, box-shadow .2s;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light);
+}
+.field-row { display: flex; gap: 12px; }
+.field-row .field { flex: 1; }
+.field-check {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600; margin-bottom: 14px;
+}
+.field-check input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+/* ---------- Result ---------- */
+.result-box {
+  background: linear-gradient(135deg, #f0fdfa, var(--primary-light));
+  border: 1px solid #bae6fd; border-radius: var(--radius);
+  padding: 20px; text-align: center;
+}
+.result-num { font-size: 46px; font-weight: 800; color: var(--primary-dark); line-height: 1.1; }
+.result-num small { font-size: 16px; font-weight: 600; color: var(--text-sub); }
+.result-detail { font-size: 13px; color: var(--text-sub); margin: 8px 0 14px; }
+.result-extra {
+  font-size: 12.5px; color: #334155; text-align: left;
+  background: #fff; border: 1px dashed #bae6fd; border-radius: 8px;
+  padding: 10px 12px; margin-bottom: 14px; line-height: 1.9;
+}
+.result-extra b { color: var(--primary-dark); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; padding: 11px 16px; border: none; border-radius: 8px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: background .2s, transform .1s;
+}
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-outline:hover { background: var(--primary-light); }
+.btn + .btn { margin-top: 10px; }
+.btn-outline.pdf { color: #b45309; border-color: #f59e0b; }
+.btn-outline.pdf:hover { background: #fef3c7; }
+
+/* ---------- SVG plan ---------- */
+#plan-wrap { min-height: 300px; display: flex; align-items: center; justify-content: center; }
+#plan { width: 100%; height: auto; }
+
+/* ---------- Modal ---------- */
+.modal-mask {
+  display: none; position: fixed; inset: 0;
+  background: rgba(15,23,42,.55); z-index: 100;
+  align-items: center; justify-content: center;
+}
+.modal-mask.show { display: flex; }
+.modal {
+  background: #fff; border-radius: 14px; width: 92%; max-width: 420px;
+  padding: 28px; text-align: center; position: relative; animation: pop .25s ease;
+}
+@keyframes pop { from { transform: scale(.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal h3 { color: var(--primary-dark); margin-bottom: 8px; }
+.modal .price { font-size: 34px; font-weight: 800; color: #b45309; margin: 10px 0; }
+.modal .desc { font-size: 13px; color: var(--text-sub); margin-bottom: 18px; }
+.modal-close {
+  position: absolute; top: 10px; right: 14px; border: none; background: none;
+  font-size: 22px; color: var(--text-sub); cursor: pointer;
+}
+.modal-note { font-size: 11px; color: #94a3b8; margin-top: 12px; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 48px;
+  transform: translateX(-50%) translateY(24px);
+  background: var(--card); border: 1px solid var(--border);
+  border-left: 5px solid var(--ok);
+  border-radius: 10px; padding: 12px 22px;
+  font-size: 14px; font-weight: 600; color: var(--text);
+  box-shadow: 0 8px 24px rgba(15,23,42,.15);
+  opacity: 0; pointer-events: none; z-index: 200;
+  display: flex; align-items: center; gap: 8px;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast .t-icon { font-size: 18px; }
+
+/* ---------- Affiliate ---------- */
+.affiliate { margin-top: 36px; }
+.affiliate h2 {
+  font-size: 16px; color: var(--text-sub); text-align: center; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.affiliate h2::before, .affiliate h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.goods-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 680px) { .goods-grid { grid-template-columns: 1fr; } }
+.goods-card {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; text-align: center; transition: box-shadow .2s, transform .2s;
+}
+.goods-card:hover { box-shadow: 0 6px 18px rgba(14,116,144,.12); transform: translateY(-2px); }
+.goods-img {
+  height: 120px; background: #f1f5f9; display: flex;
+  align-items: center; justify-content: center; font-size: 40px;
+}
+.goods-body { padding: 14px; }
+.goods-body .g-name { font-size: 14px; font-weight: 600; }
+.goods-body .g-price { color: #b45309; font-weight: 700; margin: 4px 0 10px; }
+.goods-body a {
+  display: block; padding: 8px; border-radius: 8px; background: #f59e0b;
+  color: #fff; font-size: 13px; font-weight: 600; text-decoration: none;
+}
+.goods-body a:hover { background: #d97706; }
+
+/* ---------- Guide content ---------- */
+.guide { margin-top: 44px; }
+.guide > h2 {
+  font-size: 22px; color: var(--primary-dark); margin-bottom: 10px;
+  padding-bottom: 10px; border-bottom: 2px solid var(--primary-light);
+}
+.guide > h3 { font-size: 17px; color: var(--primary); margin: 28px 0 12px; }
+.guide p { font-size: 14px; color: #334155; margin-bottom: 12px; }
+.guide .lead { font-size: 15px; color: var(--text-sub); margin-bottom: 20px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+.step {
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px 14px;
+}
+.step .num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--primary); color: #fff; font-size: 13px; font-weight: 700;
+  margin-bottom: 8px;
+}
+.step h4 { font-size: 14px; margin-bottom: 6px; }
+.step p { font-size: 13px; color: var(--text-sub); margin: 0; }
+.faq-item {
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; margin-bottom: 10px; background: #fff;
+}
+.faq-item h4 { font-size: 14px; color: var(--primary-dark); margin-bottom: 4px; }
+.faq-item p { font-size: 13.5px; color: #475569; margin: 0; }
+
+/* 常见尺寸对照表 */
+.tbl-wrap { overflow-x: auto; margin-bottom: 8px; }
+table.ref {
+  width: 100%; border-collapse: collapse; font-size: 13px; background: #fff;
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+}
+table.ref th, table.ref td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+table.ref th { background: #f1f5f9; font-size: 12px; color: #475569; font-weight: 600; }
+table.ref tr:last-child td { border-bottom: none; }
+table.ref td.c { text-align: center; }
+.formula {
+  background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--primary);
+  border-radius: 8px; padding: 12px 14px; font-size: 13.5px; color: #334155;
+  margin-bottom: 10px; line-height: 1.9;
+}
+.formula code {
+  background: #f1f5f9; padding: 1px 6px; border-radius: 5px;
+  font-family: Consolas, "Microsoft YaHei", monospace; font-size: 12.5px; color: var(--primary-dark);
+}
+
+footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <!-- 顶部导航：四个工具互链（利于收录）+ 语言切换 -->
+    <div class="header-actions">
+      <a class="nav-link" href="../../">🏠 油漆计算器</a>
+      <a class="nav-link" href="../../flooring/zh/">🪵 地板计算器</a>
+      <a class="nav-link" href="../../tile/zh/">🧱 瓷砖计算器</a>
+      <a class="nav-link" href="../../drywall/zh/">🧰 石膏板计算器</a>
+      <a class="nav-link is-current" href="./">🧮 混凝土计算器</a>
+      <a class="lang-switch" href="../">English</a>
+    </div>
+    <h1>🧮 混凝土方量计算器</h1>
+    <p>输入长宽和浇筑厚度，算出体积、商砼订方量，以及自拌要买多少水泥、砂、石</p>
+  </header>
+
+  <div class="main-grid">
+
+    <!-- ===== 输入 + 结果 ===== -->
+    <div class="card">
+      <h2>📐 浇筑尺寸（单位：米 / 厘米）</h2>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="len">长度 <span class="hint">(米)</span></label>
+          <input type="number" id="len" min="0" step="0.1" placeholder="例如 4" value="4">
+        </div>
+        <div class="field">
+          <label for="wid">宽度 <span class="hint">(米)</span></label>
+          <input type="number" id="wid" min="0" step="0.1" placeholder="例如 3" value="3">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="thk">浇筑厚度 <span class="hint">(厘米)</span></label>
+        <input type="number" id="thk" min="0" step="0.5" placeholder="例如 10" value="10">
+      </div>
+
+      <div class="field">
+        <label for="qty">相同板块数量 <span class="hint">(基础、墩子)</span></label>
+        <input type="number" id="qty" min="1" step="1" placeholder="例如 1" value="1">
+      </div>
+
+      <div class="field">
+        <label for="waste">损耗率 <span class="hint">(常规 5%~10%)</span></label>
+        <select id="waste">
+          <option value="5" selected>5% — 方正地坪、地面夯实平整</option>
+          <option value="10">10% — 普通情况（推荐）</option>
+          <option value="15">15% — 条形基础、路边石、贴土浇筑</option>
+          <option value="20">20% — 坑洼不平、异形、落差大</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="bag">袋装干混料规格 <span class="hint">(用于估算袋数)</span></label>
+        <select id="bag">
+          <option value="25" selected>25 公斤/袋 — 每袋约 0.012 立方米</option>
+          <option value="40">40 公斤/袋 — 每袋约 0.019 立方米</option>
+          <option value="50">50 公斤/袋 — 每袋约 0.024 立方米</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="price">商砼单价 <span class="hint">(元/立方米，可不填)</span></label>
+        <input type="number" id="price" min="0" step="1" placeholder="例如 480" value="480">
+      </div>
+
+      <div class="result-box" style="margin-top:18px">
+        <div>需要订商砼</div>
+        <div class="result-num"><span id="yards">0</span><small> 立方米</small></div>
+        <div class="result-detail" id="detail">待计算</div>
+        <div class="result-extra" id="extra"></div>
+        <button class="btn btn-primary" id="btnCopy">📋 复制结果</button>
+        <button class="btn btn-outline pdf" id="btnPdf">⬇️ 下载材料清单 PDF</button>
+      </div>
+    </div>
+
+    <!-- ===== 实时板体图 ===== -->
+    <div class="card">
+      <h2>🖼️ 板体轴测图</h2>
+      <div id="plan-wrap">
+        <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <p style="font-size:12px;color:var(--text-sub);text-align:center">
+        长、宽、厚按同一比例绘制 · 尺寸变化即时重绘
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== 联盟商品位 ===== -->
+  <section class="affiliate">
+    <h2>🛒 相关工具（Amazon 联盟）</h2>
+    <div class="goods-grid">
+      <div class="goods-card">
+        <div class="goods-img">🪣</div>
+        <div class="goods-body">
+          <div class="g-name">袋装混凝土干混料 80 磅装（高强度）</div>
+          <div class="g-price">价格以 Amazon 为准</div>
+          <a href="https://www.amazon.com/s?k=concrete+mix+80+lb&tag=paintcalc20-20" target="_blank" rel="nofollow sponsored">去 Amazon 查看</a>
+        </div>
+      </div>
+      <div class="goods-card">
+        <div class="goods-img">🧰</div>
+        <div class="goods-body">
+          <div class="g-name">混凝土搅拌盆 20 加仑（加厚塑料）</div>
+          <div class="g-price">价格以 Amazon 为准</div>
+          <a href="https://www.amazon.com/s?k=concrete+mixing+tub&tag=paintcalc20-20" target="_blank" rel="nofollow sponsored">去 Amazon 查看</a>
+        </div>
+      </div>
+      <div class="goods-card">
+        <div class="goods-img">📏</div>
+        <div class="goods-body">
+          <div class="g-name">混凝土抹平器 + 收边器套装</div>
+          <div class="g-price">价格以 Amazon 为准</div>
+          <a href="https://www.amazon.com/s?k=concrete+bull+float+edger&tag=paintcalc20-20" target="_blank" rel="noopener nofollow sponsored">去 Amazon 查看</a>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub);margin-top:14px">
+      超过 1 立方米建议直接叫当地商砼，价格和出料质量都比自拌稳——Amazon 主要卖小包装、搅拌盆和收光工具。
+    </p>
+  </section>
+
+  <!-- ===== 内容区 ===== -->
+  <section class="guide">
+    <h2>混凝土用量怎么算</h2>
+    <p class="lead">
+      混凝土按体积卖，不按面积卖，所以所有活都归到同一条路：先把地面折算成立方米，加上损耗，
+      再按商砼站的计价规则进位。自拌的话，还要把立方数换成水泥、砂、石的重量和体积。
+      装修队嘴里那句「差不多两方」，往往就是最后差半方的来源。
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h4>量长宽</h4>
+        <p>长乘宽得平方米。L 形、异形就切成几块矩形分别算再相加。</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h4>厚度换成米</h4>
+        <p>厚度一般是厘米，公式里要米，所以除以 100。10 厘米就是 0.1 米。</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h4>加损耗</h4>
+        <p>方正夯实的地面 5%，普通情况 10%，贴土浇筑的基础 15%。</p>
+      </div>
+      <div class="step">
+        <span class="num">4</span>
+        <h4>按规则进位</h4>
+        <p>商砼按 0.5 方进位，只能往上；袋装按整袋往上。永远不往下抹零。</p>
+      </div>
+    </div>
+
+    <h3>本页用到的公式</h3>
+    <div class="formula">
+      <b>1. 体积（立方米）</b><br>
+      <code>体积 = 长(米) × 宽(米) × 厚度(厘米) ÷ 100 × 数量</code>
+    </div>
+    <div class="formula">
+      <b>2. 加损耗</b><br>
+      <code>含损耗体积 = 体积 × (1 + 损耗率 ÷ 100)</code>
+    </div>
+    <div class="formula">
+      <b>3. 商砼订方量</b><br>
+      <code>订方 = 含损耗体积，向上取整到 0.5 立方米</code><br>
+      商砼站按方计价、一车一单，1.26 方只能订 1.5 方。这里从不向下取整：少了的混凝土
+      补不回来，多跑一趟车的运费和小方量加价，远高于多半方的料钱。另需注意各地有最小起订量
+      （常见 1~3 方），不足按起订量计费，下单前先电话确认。
+    </div>
+    <div class="formula">
+      <b>4. 袋装干混料袋数</b><br>
+      <code>袋数 = 含损耗体积 ÷ 每袋出料量</code>，再向上取整。<br>
+      出料量：25 公斤 ≈ 0.012 立方米 · 40 公斤 ≈ 0.019 立方米 · 50 公斤 ≈ 0.024 立方米
+    </div>
+    <div class="formula">
+      <b>5. 自拌材料（按 C25 每立方米用量估算）</b><br>
+      <code>水泥 320 公斤 · 中砂 0.45 立方米 · 碎石 0.85 立方米</code><br>
+      这是常见 C25 的参考配合比，实际随水泥标号、砂石级配和塌落度要求变化，正式结构工程要按
+      实验室配合比单执行。
+    </div>
+
+    <h3>算例：4 米 × 3 米、厚 10 厘米</h3>
+    <p>
+      4 × 3 = 12 平方米，乘 0.1 米得 1.2 立方米。加 5% 损耗是 1.26 立方米，按 0.5 方进位，
+      要订 <b>1.5 立方米</b>商砼。自拌的话，水泥约 1.26 × 320 = 403 公斤（9 袋 50 公斤装），
+      中砂约 0.57 立方米，碎石约 1.07 立方米；换成一袋 25 公斤的干混料，则要 105 袋。
+    </p>
+
+    <h3>常见尺寸速查表（厚 10 厘米 · 损耗 5% · 商砼按 0.5 方进位）</h3>
+    <div class="tbl-wrap">
+      <table class="ref">
+        <thead>
+          <tr>
+            <th>地面尺寸（米）</th>
+            <th class="c">体积（m³）</th>
+            <th class="c">含损耗</th>
+            <th class="c">订方（m³）</th>
+            <th class="c">25kg 袋数</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>3 × 3</td><td class="c">0.90</td><td class="c">0.95</td><td class="c">1.0</td><td class="c">79</td></tr>
+          <tr><td>4 × 3</td><td class="c">1.20</td><td class="c">1.26</td><td class="c">1.5</td><td class="c">105</td></tr>
+          <tr><td>4 × 4</td><td class="c">1.60</td><td class="c">1.68</td><td class="c">2.0</td><td class="c">140</td></tr>
+          <tr><td>5 × 4</td><td class="c">2.00</td><td class="c">2.10</td><td class="c">2.5</td><td class="c">175</td></tr>
+          <tr><td>6 × 5</td><td class="c">3.00</td><td class="c">3.15</td><td class="c">3.5</td><td class="c">263</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub)">
+      体积 = 面积 × 0.1 米。厚度改成 8 厘米就乘 0.8，改成 12 厘米就乘 1.2；
+      15 厘米按 1.5 倍算。袋数 = 含损耗体积 ÷ 0.012 后向上取整。
+    </p>
+
+    <h3>商砼还是自拌？</h3>
+    <table class="ref">
+      <thead>
+        <tr><th>用量</th><th class="c">25kg 袋数</th><th>建议</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1 立方米以下</td><td class="c">约 83 袋以内</td><td>小面积修补可以自拌，注意 1 方要拌 80 多袋，很耗人</td></tr>
+        <tr><td>1 ~ 3 立方米</td><td class="c">83 ~ 263 袋</td><td>建议商砼；若要自拌，至少两人加一台搅拌机</td></tr>
+        <tr><td>3 立方米以上</td><td class="c">263 袋以上</td><td>必须商砼，自拌的强度均匀性和时间都跟不上</td></tr>
+      </tbody>
+    </table>
+
+    <h3>还要准备哪些材料和工序</h3>
+    <table class="ref">
+      <thead>
+        <tr><th>项目</th><th class="c">经验做法</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>模板（边模）</td><td class="c">周长 ÷ 板长</td><td>2 × (长 + 宽) 米的木板，每米打一根支撑固定</td></tr>
+        <tr><td>垫层碎石</td><td class="c">厚 10 厘米</td><td>夯实后再浇，每 100 平方米约 10 立方米碎石</td></tr>
+        <tr><td>钢筋 / 钢丝网</td><td class="c">按面积配</td><td>地坪常用 6 毫米钢筋双向 200 毫米间距，或钢丝网片</td></tr>
+        <tr><td>养护</td><td class="c">7 天</td><td>浇完 12 小时内开始洒水覆盖，7 天可上人，28 天到设计强度</td></tr>
+        <tr><td>分格缝</td><td class="c">每 4~6 米一道</td><td>切割深度约板厚 1/3，防不规则开裂</td></tr>
+      </tbody>
+    </table>
+
+    <h3>常见问题</h3>
+
+    <div class="faq-item">
+      <h4>3 米 × 3 米、厚 10 厘米的地面需要多少混凝土？</h4>
+      <p>9 平方米乘 0.1 米等于 0.9 立方米。加 5% 损耗是 0.945 立方米，商砼按 0.5 方进位，实际要订 1.0 立方米。若自拌，按 C25 每立方米水泥约 320 公斤估算，需要约 302 公斤水泥，也就是 7 袋 50 公斤装。</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>一袋 25 公斤干混料能出多少混凝土？</h4>
+      <p>约 0.012 立方米，也就是 12 升左右。所以 0.945 立方米要 79 袋上下。拌 79 袋是重体力活，这也是三平方米以上的活基本都直接叫商砼的原因。</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>混凝土浇多厚合适？</h4>
+      <p>庭院、人行道、储物间地面浇 8 到 10 厘米；要过小汽车至少 12 厘米，过货车 15 到 20 厘米；条形基础一般宽 30 厘米、深 40 厘米以上，并且要落到冻土层以下。同样面积，厚度从 10 厘米加到 12 厘米，用量就多两成。</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>要不要多订一点？</h4>
+      <p>要。平整夯实的地面加 5%，普通情况加 10%，条形基础、路边石这类贴着土的加 15%。商砼车不像买菜可以随时补一点，少一方就得等下一车，还常有小方量加价，剩一点远比不够便宜。</p>
+    </div>
+
+    <h3>相关工具</h3>
+    <p>
+      地面浇完要铺面层。用
+      <a href="../../flooring/zh/" style="color:var(--primary);font-weight:600">地板计算器</a>和
+      <a href="../../tile/zh/" style="color:var(--primary);font-weight:600">瓷砖计算器</a>算面材，
+      再用<a href="../../" style="color:var(--primary);font-weight:600">油漆计算器</a>把墙面一起算完。
+    </p>
+  </section>
+
+  <footer>
+    混凝土计算器 · 商砼按 0.5 方进位、袋装干混按整袋进位，均只向上取整 · 结果仅供参考<br>
+    作为 Amazon 联盟成员，我会从符合条件的购买中获得佣金。
+  </footer>
+</div>
+
+<!-- ===================== Toast ===================== -->
+<div class="toast" id="toast">
+  <span class="t-icon">✅</span>
+  <span>已复制，结果已保存到剪贴板</span>
+</div>
+
+<!-- ===================== 付费弹窗（面包多 · 微信/支付宝 · 自动发货） ===================== -->
+<div class="modal-mask" id="payModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">×</button>
+    <h3>📄 可打印《家装项目规划表》</h3>
+    <div class="price">¥9.9</div>
+    <p class="desc">
+      7 页 A4 可打印工作表：房间用量工作表、带预算栏的采购清单、12 步施工顺序清单、光泽度与配色指南、房间草图页。<br>
+      支持微信 / 支付宝付款，付款后立即解锁 PDF 下载链接，全自动发货，无需等待。
+    </p>
+    <a class="btn btn-primary" id="btnPay" href="https://mbd.pub/o/bread/YZaWlJhtbA==" target="_blank" rel="noopener" style="text-decoration:none">🛒 微信 / 支付宝购买 — ¥9.9</a>
+    <p style="font-size:12.5px;margin:8px 0 0;text-align:center">
+      <a href="#" id="btnSample" style="color:var(--primary);font-weight:600">先看免费样张</a>（根据你填的尺寸实时生成）
+    </p>
+    <p style="font-size:12.5px;margin:6px 0 0;text-align:center">
+      <a href="https://mbd.pub/o/bread/YZaWlJptZw==" target="_blank" rel="noopener" style="color:#b45309;font-weight:600">整屋装修？看《全屋装修预算总表》→</a>
+    </p>
+    <p class="modal-note">海外或不便用微信 / 支付宝：邮件下单 2549751491@qq.com，回你 PayPal 发票（支持信用卡）· 安全支付由面包多（mbd.pub）提供</p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   计算逻辑：
+   1) 面积 = 长 × 宽 × 数量（平方米）
+   2) 体积 = 面积 × (厚度厘米 ÷ 100)（立方米）
+   3) 含损耗体积 = 体积 × (1 + 损耗率 ÷ 100)
+   4) 商砼订方 = 含损耗体积向上取整到 0.5 立方米（按方计价、只能往上）
+   5) 袋数 = 向上取整(含损耗体积 ÷ 每袋出料量)
+      25kg ≈ 0.012 m³ / 40kg ≈ 0.019 / 50kg ≈ 0.024
+   6) 自拌按 C25 每立方米：水泥 320kg、中砂 0.45 m³、碎石 0.85 m³
+   7) 同步绘制轴测板体图，长宽厚同一比例
+   ============================================================ */
+
+// 每袋干混料出料量（立方米），按 25kg≈12L 折算
+const BAG_YIELD = { "25": 0.012, "40": 0.019, "50": 0.024 };
+
+// 先抹掉二进制浮点尾差再取整：1.26 ÷ 0.012 在 JS 里是 105.00000000000001，
+// 直接 Math.ceil 会多算一袋。先四舍五入到 6 位小数，正好整袋时结果才准确。
+const round6 = (n) => Math.round(n * 1e6) / 1e6;
+
+const $ = (id) => document.getElementById(id);
+const inputLen   = $("len");
+const inputWid   = $("wid");
+const inputThk   = $("thk");
+const inputQty   = $("qty");
+const inputWaste = $("waste");
+const inputBag   = $("bag");
+const inputPrice = $("price");
+
+const elYards  = $("yards");
+const elDetail = $("detail");
+const elExtra  = $("extra");
+const svg      = $("plan");
+
+// 统一计算，供界面、SVG 与 PDF 共用
+function compute() {
+  const L = Math.max(0, parseFloat(inputLen.value) || 0);
+  const W = Math.max(0, parseFloat(inputWid.value) || 0);
+  const T = Math.max(0, parseFloat(inputThk.value) || 0);          // 厘米
+  const qty = Math.max(1, Math.floor(parseFloat(inputQty.value) || 1));
+  const waste = parseFloat(inputWaste.value) || 0;
+  const price = Math.max(0, parseFloat(inputPrice.value) || 0);
+  const bagKg = inputBag.value;
+  const bagYield = BAG_YIELD[bagKg] || 0.012;
+
+  const areaM2   = L * W * qty;                 // 平方米
+  const thickM   = T / 100;                     // 米
+  const volM3    = areaM2 * thickM;             // 立方米
+  const wasteM3  = volM3 * (1 + waste / 100);   // 含损耗
+  const orderM3  = wasteM3 > 0 ? Math.ceil(round6(wasteM3 * 2)) / 2 : 0;  // 向上取整到 0.5 方
+  const bags     = wasteM3 > 0 ? Math.ceil(round6(wasteM3 / bagYield)) : 0;
+  // 自拌材料（C25 参考配合比）
+  const cementKg = wasteM3 * 320;
+  const cementBags = Math.ceil(round6(cementKg / 50));   // 50kg/袋
+  const sandM3   = wasteM3 * 0.45;
+  const gravelM3 = wasteM3 * 0.85;
+  const cost     = orderM3 * price;
+
+  return { L, W, T, qty, waste, price, bagKg, bagYield, areaM2, thickM, volM3, wasteM3,
+           orderM3, bags, cementKg, cementBags, sandM3, gravelM3, cost };
+}
+
+function calc() {
+  const r = compute();
+
+  elYards.textContent = r.orderM3.toFixed(1).replace(/\.0$/, "");
+  if (r.volM3 > 0) {
+    elDetail.innerHTML =
+      r.L + " × " + r.W + " 米 × 厚 " + r.T + " 厘米" +
+      (r.qty > 1 ? " × " + r.qty + " 块" : "") + " = " + r.volM3.toFixed(2) + " m³<br>" +
+      "加 " + r.waste + "% 损耗 = " + r.wasteM3.toFixed(2) + " m³ → 按 0.5 方进位订 " +
+      r.orderM3.toFixed(1) + " m³";
+    elExtra.innerHTML =
+      "<b>袋装干混料</b> 约 " + r.bags + " 袋（" + r.bagKg + " 公斤/袋，每袋 " +
+        r.bagYield.toFixed(3) + " m³）<br>" +
+      "<b>自拌水泥</b> 约 " + Math.round(r.cementKg) + " 公斤（" + r.cementBags + " 袋 50kg，按 C25）<br>" +
+      "<b>中砂</b> 约 " + r.sandM3.toFixed(2) + " m³ · <b>碎石</b> 约 " + r.gravelM3.toFixed(2) + " m³<br>" +
+      (r.cost > 0 ? "<b>商砼费用</b> 约 ¥" + Math.round(r.cost).toLocaleString("en-US") : "") +
+      (r.bags > 80 ? "<br><b>提示</b> 超过 80 袋，建议直接叫商砼，自拌强度和进度都难保证" : "");
+  } else {
+    elDetail.textContent = "请填写有效的浇筑尺寸";
+    elExtra.innerHTML = "";
+  }
+
+  drawSlab(r);
+}
+
+/* ============================================================
+   轴测板体图：顶面菱形 + 两个侧面
+   u = 长度方向（右下），v = 宽度方向（左下），厚度 t 向下
+   ============================================================ */
+function drawSlab(r) {
+  const L = r.L, W = r.W, T = r.T;
+  if (L <= 0 || W <= 0 || T <= 0) {
+    svg.setAttribute("viewBox", "0 0 400 140");
+    svg.innerHTML = '<text x="200" y="70" text-anchor="middle" fill="#94a3b8" font-size="15">' +
+                    '填入长、宽和厚度后显示板体图</text>';
+    return;
+  }
+
+  const vbW = 680, topPad = 58, bottomPad = 46, maxDraw = 210;
+  const Tm = T / 100;   // 米
+
+  const s = Math.min((vbW - 180) / ((L + W) * 0.866), maxDraw / ((L + W) * 0.5 + Tm));
+  const ux = L * s * 0.866, uy = L * s * 0.5;
+  const vx = -W * s * 0.866, vy = W * s * 0.5;
+  const tpx = Math.max(Tm * s, 6);
+
+  const bx = (vbW - (ux - vx)) / 2 - vx;
+  const by = topPad;
+  const P0 = [bx, by];
+  const P1 = [bx + ux, by + uy];
+  const P2 = [bx + ux + vx, by + uy + vy];
+  const P3 = [bx + vx, by + vy];
+  const dwn = (p) => [p[0], p[1] + tpx];
+  const pt = (p) => p[0].toFixed(1) + "," + p[1].toFixed(1);
+  const poly = (pts, fill, sw) =>
+    '<polygon points="' + pts.map(pt).join(" ") + '" fill="' + fill +
+    '" stroke="#0e7490" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+
+  let html = "";
+  html += poly([P3, P2, dwn(P2), dwn(P3)], "#bae6fd", 1.6);   // 左面
+  html += poly([P1, P2, dwn(P2), dwn(P1)], "#7dd3fc", 1.6);   // 右面
+  html += poly([P0, P1, P2, P3], "#e0f2fe", 2.2);             // 顶面
+
+  const halo = ' paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"';
+  html += '<text x="' + ((P0[0] + P1[0]) / 2).toFixed(1) + '" y="' + ((P0[1] + P1[1]) / 2 - 8).toFixed(1) +
+          '" text-anchor="middle" font-size="12" fill="#155e75" font-weight="600"' + halo + '>' + L + ' 米</text>';
+  html += '<text x="' + ((P0[0] + P3[0]) / 2).toFixed(1) + '" y="' + ((P0[1] + P3[1]) / 2 - 8).toFixed(1) +
+          '" text-anchor="middle" font-size="12" fill="#155e75" font-weight="600"' + halo + '>' + W + ' 米</text>';
+  html += '<text x="' + (P2[0] + 10).toFixed(1) + '" y="' + (P2[1] + tpx / 2 + 4).toFixed(1) +
+          '" text-anchor="start" font-size="12" fill="#0e7490" font-weight="600"' + halo + '>厚 ' + T + ' 厘米</text>';
+
+  const cx = (P0[0] + P1[0] + P2[0] + P3[0]) / 4;
+  const cy = (P0[1] + P1[1] + P2[1] + P3[1]) / 4;
+  html += '<text x="' + cx.toFixed(1) + '" y="' + (cy - 2).toFixed(1) +
+          '" text-anchor="middle" font-size="15" font-weight="700" fill="#155e75">' +
+          r.volM3.toFixed(2) + ' m³</text>';
+  html += '<text x="' + cx.toFixed(1) + '" y="' + (cy + 16).toFixed(1) +
+          '" text-anchor="middle" font-size="12" fill="#64748b">' +
+          '含损耗 ' + r.wasteM3.toFixed(2) + ' · 订 ' + r.orderM3.toFixed(1) + ' m³</text>';
+
+  html += '<text x="' + (vbW / 2) + '" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#155e75">' +
+          r.L + ' × ' + r.W + ' 米，厚 ' + r.T + ' 厘米 · 干混料约 ' + r.bags + ' 袋</text>';
+
+  svg.setAttribute("viewBox", "0 0 " + vbW + " " + (by + uy + vy + tpx + bottomPad));
+  svg.innerHTML = html;
+}
+
+/* ---------- 复制成功 Toast ---------- */
+let toastTimer = null;
+function showToast() {
+  const toast = $("toast");
+  toast.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+}
+
+/* ---------- 通用复制函数（带降级方案） ---------- */
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy") ? resolve() : reject(new Error("copy failed"));
+    } catch (e) { reject(e); }
+    document.body.removeChild(ta);
+  });
+}
+
+$("btnCopy").addEventListener("click", () => {
+  const r = compute();
+  const text =
+    "【混凝土用量计算结果】\n" +
+    "浇筑：长 " + r.L + " × 宽 " + r.W + " 米，厚 " + r.T + " 厘米" +
+      (r.qty > 1 ? " × " + r.qty + " 块" : "") + "\n" +
+    "体积：" + r.volM3.toFixed(2) + " m³（含 " + r.waste + "% 损耗 " + r.wasteM3.toFixed(2) + " m³）\n" +
+    "商砼订方：" + r.orderM3.toFixed(1) + " m³（按 0.5 方进位）\n" +
+    "袋装干混料：" + r.bags + " 袋（" + r.bagKg + " 公斤/袋）\n" +
+    "自拌（C25）：水泥约 " + Math.round(r.cementKg) + " 公斤（" + r.cementBags + " 袋 50kg）、" +
+      "中砂约 " + r.sandM3.toFixed(2) + " m³、碎石约 " + r.gravelM3.toFixed(2) + " m³" +
+    (r.cost > 0 ? "\n商砼费用：约 ¥" + Math.round(r.cost) : "");
+  copyText(text).then(() => {
+    $("btnCopy").textContent = "✅ 已复制";
+    setTimeout(() => { $("btnCopy").textContent = "📋 复制结果"; }, 1500);
+    showToast();
+  }).catch(() => alert("当前浏览器不支持自动复制，请手动复制：\n\n" + text));
+});
+
+/* ---------- 付费弹窗 ---------- */
+$("btnPdf").addEventListener("click", () => $("payModal").classList.add("show"));
+$("modalClose").addEventListener("click", () => $("payModal").classList.remove("show"));
+$("payModal").addEventListener("click", function (e) {
+  if (e.target === this) this.classList.remove("show");
+});
+// 购买按钮：新标签页打开面包多商品页（自动发货），同时收起弹窗
+$("btnPay").addEventListener("click", () => $("payModal").classList.remove("show"));
+// 免费样张：根据访客自己填的尺寸实时生成材料清单
+$("btnSample").addEventListener("click", () => {
+  $("payModal").classList.remove("show");
+  openPrintablePdf();
+});
+
+/* ============================================================
+   PDF 生成（零依赖）：新建打印优化页面 → 用户选「另存为 PDF」
+   ============================================================ */
+function buildPdfHtml() {
+  const r = compute();
+  const today = new Date().toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric" });
+
+  const rows = [
+    ["商砼（C25 商品混凝土）", r.orderM3.toFixed(1) + " m³", "商砼站"],
+    ["袋装干混料（" + r.bagKg + " 公斤/袋）", r.bags + " 袋", "建材店"],
+    ["水泥 P.O 42.5（自拌，50kg/袋）", "约 " + Math.round(r.cementKg) + " 公斤（" + r.cementBags + " 袋）", "建材店"],
+    ["中砂", "约 " + r.sandM3.toFixed(2) + " m³", "建材店"],
+    ["碎石（5~25mm 连续级配）", "约 " + r.gravelM3.toFixed(2) + " m³", "建材店"],
+    ["模板木板（边模）", Math.ceil(2 * (r.L + r.W) / 2) + " 块（2 米/块）", "建材店"]
+  ];
+  const rowsHtml = rows.map(x =>
+    '<tr><td>' + x[0] + '</td><td class="c">' + x[1] +
+    '</td><td class="c">' + x[2] + '</td></tr>'
+  ).join("");
+
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>混凝土材料清单</title><style>' +
+    'body{font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;color:#1e293b;padding:36px;max-width:760px;margin:0 auto}' +
+    'h1{font-size:22px;color:#155e75;margin:0 0 4px}' +
+    '.sub{color:#64748b;font-size:12px;margin-bottom:22px}' +
+    'h2{font-size:14px;color:#0e7490;border-left:4px solid #0e7490;padding-left:8px;margin:26px 0 10px}' +
+    'table{width:100%;border-collapse:collapse;font-size:13px}' +
+    'th,td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left}' +
+    'th{background:#f1f5f9;font-size:12px}.c{text-align:center}' +
+    '.kv{font-size:13px;margin:2px 0}.kv b{display:inline-block;width:175px;color:#475569;font-weight:600}' +
+    '.total{background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:12px 14px;margin-top:14px;font-size:13px}' +
+    '.note{font-size:11px;color:#94a3b8;margin-top:24px;border-top:1px solid #e2e8f0;padding-top:10px}' +
+    'a{color:#0e7490}@media print{body{padding:0}a{text-decoration:none}}' +
+    '</style></head><body>' +
+    '<h1>混凝土材料清单</h1>' +
+    '<div class="sub">生成于 ' + today + ' · ' + window.location.host + '</div>' +
+
+    '<h2>浇筑信息</h2>' +
+    '<div class="kv"><b>尺寸</b>长 ' + r.L + ' × 宽 ' + r.W + ' 米，厚 ' + r.T + ' 厘米' +
+      (r.qty > 1 ? ' × ' + r.qty + ' 块' : '') + '</div>' +
+    '<div class="kv"><b>浇筑面积</b>' + r.areaM2.toFixed(1) + ' 平方米</div>' +
+    '<div class="kv"><b>体积</b>' + r.volM3.toFixed(2) + ' 立方米</div>' +
+    '<div class="kv"><b>含 ' + r.waste + '% 损耗</b>' + r.wasteM3.toFixed(2) + ' 立方米</div>' +
+    '<div class="total"><b>' + r.orderM3.toFixed(1) + ' 立方米</b>商砼（按 0.5 方进位）· 或 <b>' +
+      r.bags + ' 袋</b>' + r.bagKg + ' 公斤干混料' +
+      (r.cost > 0 ? ' · 商砼费用约 <b>¥' + Math.round(r.cost) + '</b>' : '') + '</div>' +
+
+    '<h2>材料清单</h2>' +
+    '<table><thead><tr><th>材料</th><th class="c">数量</th><th class="c">购买渠道</th></tr></thead>' +
+    '<tbody>' + rowsHtml + '</tbody></table>' +
+
+    '<h2>施工顺序</h2>' +
+    '<div class="kv">1. 挖到设计标高以下，铺 10 厘米碎石垫层并夯实。</div>' +
+    '<div class="kv">2. 支边模，拉线找平，量对角线确认方正。</div>' +
+    '<div class="kv">3. 垫层洒水湿润，铺钢筋网并用垫块垫起，保证保护层厚度。</div>' +
+    '<div class="kv">4. 浇筑后 30 分钟内刮平、振捣、收光；每 4~6 米留一道分格缝。</div>' +
+    '<div class="kv">5. 12 小时内开始覆盖洒水养护，7 天可上人，28 天到设计强度。</div>' +
+
+    '<div class="note">订方量按 0.5 立方米向上取整，从不向下抹零；袋数按整袋向上取整。' +
+    '自拌材料按 C25 每立方米水泥 320 公斤、中砂 0.45 立方米、碎石 0.85 立方米估算，' +
+    '正式结构工程请按实验室配合比单执行。' +
+    '</body></html>';
+}
+
+function openPrintablePdf() {
+  const w = window.open("", "_blank");
+  if (!w) { alert("请允许本站弹出窗口，才能生成 PDF。"); return; }
+  w.document.open();
+  w.document.write(buildPdfHtml());
+  w.document.close();
+  w.onload = function () { w.focus(); w.print(); };
+  setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 400);
+}
+
+/* ---------- 事件绑定 ---------- */
+[inputLen, inputWid, inputThk, inputQty, inputPrice].forEach(el => el.addEventListener("input", calc));
+[inputWaste, inputBag].forEach(el => el.addEventListener("change", calc));
+
+calc();
+</script>
+</body>
+</html>
