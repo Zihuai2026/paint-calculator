@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============================================================
+     SEO: targets "wallpaper calculator / how many rolls of wallpaper"
+     ============================================================ -->
+<title>Wallpaper Calculator – How Many Rolls of Wallpaper Do You Need?</title>
+<meta name="description" content="Free wallpaper calculator: enter room size, wall height, roll size and pattern repeat to get the exact number of rolls, plus strips per roll, paste and primer quantities.">
+<meta name="keywords" content="wallpaper calculator, how many rolls of wallpaper, wallpaper roll calculator, wallpaper estimator, wallpaper strips per roll, wallpaper paste calculator">
+<link rel="canonical" href="https://zihuai2026.github.io/paint-calculator/wallpaper/">
+
+<!-- hreflang: EN and ZH wallpaper calculators are alternates of each other -->
+<link rel="alternate" hreflang="en" href="https://zihuai2026.github.io/paint-calculator/wallpaper/">
+<link rel="alternate" hreflang="zh-CN" href="https://zihuai2026.github.io/paint-calculator/wallpaper/zh/">
+<link rel="alternate" hreflang="x-default" href="https://zihuai2026.github.io/paint-calculator/wallpaper/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Wallpaper Calculator – Rolls, Strips, Paste and Primer">
+<meta property="og:description" content="Work out how many rolls of wallpaper a room needs, allowing for roll size, pattern repeat and trim waste.">
+<meta property="og:url" content="https://zihuai2026.github.io/paint-calculator/wallpaper/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e7490">
+
+<!-- FAQ structured data (identical to the visible FAQ text below) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many rolls of wallpaper do I need for a 12x12 room?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 12 x 12 ft room with 8 ft walls has a 48 ft perimeter, which is 29 strips of 20.5 in wide wallpaper. A 20.5 in x 33 ft double roll gives 3 drops of 10 ft (8 ft wall plus 4 in trim, rounded up to a 24 in pattern repeat), so 29 strips divided by 3 drops per roll is 10 double rolls."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much wallpaper paste do I need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One gallon of ready-mixed wallpaper adhesive covers about 225 sq ft of paper, which is roughly 4 double rolls. Ten double rolls is 564 sq ft, so budget 3 gallons. Buy the paste made for your paper type: ready-mixed for vinyl and paper, clear gel for grasscloth and silk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I deduct doors and windows when buying wallpaper?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Wallpaper is hung in full height strips, so a door or window is cut out of a strip that is still consumed, and the offcut above or below the opening is usually too short to reuse. Deduct openings only when a wall is almost entirely glass, and expect a slightly higher roll count than a plain area estimate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much extra wallpaper should I buy for a pattern repeat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each drop has to grow to a whole multiple of the pattern repeat. An 8 ft wall with a 24 in straight repeat needs a 10 ft drop instead of 8 ft 4 in, and a 33 ft double roll still gives 3 drops. On a 10 ft wall the drop becomes 12 ft and the same roll gives only 2 drops instead of 3, so the same wall area needs a third more paper. A half-drop match adds another half repeat per drop. Buy one spare roll for future repair if the pattern is still in production."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   Same visual system as the paint / flooring / tile / drywall
+   / concrete calculators
+   ============================================================ */
+:root {
+  --primary: #0e7490;
+  --primary-dark: #155e75;
+  --primary-light: #e0f2fe;
+  --text: #1e293b;
+  --text-sub: #64748b;
+  --bg: #f4f7fa;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --ok: #059669;
+  --radius: 12px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+.container { max-width: 1080px; margin: 0 auto; padding: 24px 16px 60px; }
+
+/* ---------- Header ---------- */
+header { text-align: center; margin-bottom: 28px; position: relative; }
+header h1 { font-size: 26px; color: var(--primary-dark); letter-spacing: .5px; }
+header p  { color: var(--text-sub); font-size: 14px; margin-top: 6px; }
+.header-actions {
+  display: flex; gap: 8px; align-items: center;
+  justify-content: flex-end; flex-wrap: wrap; margin-bottom: 12px;
+}
+@media (max-width: 620px) { .header-actions { justify-content: center; } }
+.nav-link, .lang-switch {
+  font-size: 13px; color: var(--primary); text-decoration: none;
+  border: 1px solid var(--primary); border-radius: 999px; padding: 3px 14px;
+  white-space: nowrap;
+}
+.nav-link:hover, .lang-switch:hover { background: var(--primary-light); }
+.nav-link.is-current { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ---------- Layout ---------- */
+.main-grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 860px) { .main-grid { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.05);
+}
+.card h2 {
+  font-size: 16px; color: var(--primary); border-left: 4px solid var(--primary);
+  padding-left: 10px; margin-bottom: 16px;
+}
+
+/* ---------- Inputs ---------- */
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+.field .hint { font-size: 12px; color: var(--text-sub); font-weight: 400; }
+.field input, .field select {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 15px; outline: none; background: #fff;
+  transition: border .2s, box-shadow .2s;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light);
+}
+.field-row { display: flex; gap: 12px; }
+.field-row .field { flex: 1; }
+.field-check {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600; margin-bottom: 14px;
+}
+.field-check input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+/* ---------- Result ---------- */
+.result-box {
+  background: linear-gradient(135deg, #f0fdfa, var(--primary-light));
+  border: 1px solid #bae6fd; border-radius: var(--radius);
+  padding: 20px; text-align: center;
+}
+.result-num { font-size: 46px; font-weight: 800; color: var(--primary-dark); line-height: 1.1; }
+.result-num small { font-size: 16px; font-weight: 600; color: var(--text-sub); }
+.result-detail { font-size: 13px; color: var(--text-sub); margin: 8px 0 14px; }
+.result-extra {
+  font-size: 12.5px; color: #334155; text-align: left;
+  background: #fff; border: 1px dashed #bae6fd; border-radius: 8px;
+  padding: 10px 12px; margin-bottom: 14px; line-height: 1.8;
+}
+.result-extra b { color: var(--primary-dark); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; padding: 11px 16px; border: none; border-radius: 8px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: background .2s, transform .1s;
+}
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-outline:hover { background: var(--primary-light); }
+.btn + .btn { margin-top: 10px; }
+.btn-outline.pdf { color: #b45309; border-color: #f59e0b; }
+.btn-outline.pdf:hover { background: #fef3c7; }
+
+/* ---------- SVG plan ---------- */
+#plan-wrap { min-height: 300px; display: flex; align-items: center; justify-content: center; }
+#plan { width: 100%; height: auto; }
+
+/* ---------- Modal ---------- */
+.modal-mask {
+  display: none; position: fixed; inset: 0;
+  background: rgba(15,23,42,.55); z-index: 100;
+  align-items: center; justify-content: center;
+}
+.modal-mask.show { display: flex; }
+.modal {
+  background: #fff; border-radius: 14px; width: 92%; max-width: 420px;
+  padding: 28px; text-align: center; position: relative; animation: pop .25s ease;
+}
+@keyframes pop { from { transform: scale(.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal h3 { color: var(--primary-dark); margin-bottom: 8px; }
+.modal .price { font-size: 34px; font-weight: 800; color: #b45309; margin: 10px 0; }
+.modal .desc { font-size: 13px; color: var(--text-sub); margin-bottom: 18px; }
+.modal-close {
+  position: absolute; top: 10px; right: 14px; border: none; background: none;
+  font-size: 22px; color: var(--text-sub); cursor: pointer;
+}
+.modal-note { font-size: 11px; color: #94a3b8; margin-top: 12px; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 48px;
+  transform: translateX(-50%) translateY(24px);
+  background: var(--card); border: 1px solid var(--border);
+  border-left: 5px solid var(--ok);
+  border-radius: 10px; padding: 12px 22px;
+  font-size: 14px; font-weight: 600; color: var(--text);
+  box-shadow: 0 8px 24px rgba(15,23,42,.15);
+  opacity: 0; pointer-events: none; z-index: 200;
+  display: flex; align-items: center; gap: 8px;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast .t-icon { font-size: 18px; }
+
+/* ---------- Affiliate ---------- */
+.affiliate { margin-top: 36px; }
+.affiliate h2 {
+  font-size: 16px; color: var(--text-sub); text-align: center; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.affiliate h2::before, .affiliate h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.goods-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 680px) { .goods-grid { grid-template-columns: 1fr; } }
+.goods-card {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; text-align: center; transition: box-shadow .2s, transform .2s;
+}
+.goods-card:hover { box-shadow: 0 6px 18px rgba(14,116,144,.12); transform: translateY(-2px); }
+.goods-img {
+  height: 120px; background: #f1f5f9; display: flex;
+  align-items: center; justify-content: center; font-size: 40px;
+}
+.goods-body { padding: 14px; }
+.goods-body .g-name { font-size: 14px; font-weight: 600; }
+.goods-body .g-price { color: #b45309; font-weight: 700; margin: 4px 0 10px; }
+.goods-body a {
+  display: block; padding: 8px; border-radius: 8px; background: #f59e0b;
+  color: #fff; font-size: 13px; font-weight: 600; text-decoration: none;
+}
+.goods-body a:hover { background: #d97706; }
+
+/* ---------- Guide content ---------- */
+.guide { margin-top: 44px; }
+.guide > h2 {
+  font-size: 22px; color: var(--primary-dark); margin-bottom: 10px;
+  padding-bottom: 10px; border-bottom: 2px solid var(--primary-light);
+}
+.guide > h3 { font-size: 17px; color: var(--primary); margin: 28px 0 12px; }
+.guide p { font-size: 14px; color: #334155; margin-bottom: 12px; }
+.guide .lead { font-size: 15px; color: var(--text-sub); margin-bottom: 20px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+.step {
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px 14px;
+}
+.step .num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--primary); color: #fff; font-size: 13px; font-weight: 700;
+  margin-bottom: 8px;
+}
+.step h4 { font-size: 14px; margin-bottom: 6px; }
+.step p { font-size: 13px; color: var(--text-sub); margin: 0; }
+.faq-item {
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; margin-bottom: 10px; background: #fff;
+}
+.faq-item h4 { font-size: 14px; color: var(--primary-dark); margin-bottom: 4px; }
+.faq-item p { font-size: 13.5px; color: #475569; margin: 0; }
+
+/* reference tables */
+.tbl-wrap { overflow-x: auto; margin-bottom: 8px; }
+table.ref {
+  width: 100%; border-collapse: collapse; font-size: 13px; background: #fff;
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+}
+table.ref th, table.ref td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+table.ref th { background: #f1f5f9; font-size: 12px; color: #475569; font-weight: 600; }
+table.ref tr:last-child td { border-bottom: none; }
+table.ref td.c { text-align: center; }
+
+footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <!-- Header nav: internal links between tools (helps indexing) + language switch -->
+    <div class="header-actions">
+      <a class="nav-link" href="../en/">🏠 Paint Calculator</a>
+      <a class="nav-link" href="../flooring/">🪵 Flooring Calculator</a>
+      <a class="nav-link" href="../tile/">🧱 Tile Calculator</a>
+      <a class="nav-link" href="../drywall/">🧰 Drywall Calculator</a>
+      <a class="nav-link" href="../concrete/">🧮 Concrete Calculator</a>
+      <a class="nav-link is-current" href="./">📜 Wallpaper Calculator</a>
+      <a class="lang-switch" href="zh/">中文版</a>
+    </div>
+    <h1>📜 Wallpaper Calculator</h1>
+    <p>Enter room size, roll size and pattern repeat to get rolls, strips, paste and primer</p>
+  </header>
+
+  <div class="main-grid">
+
+    <!-- ===== Inputs + result ===== -->
+    <div class="card">
+      <h2>📐 Room Size</h2>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="len">Length <span class="hint">(ft)</span></label>
+          <input type="number" id="len" min="0" step="0.1" placeholder="e.g. 12" value="12">
+        </div>
+        <div class="field">
+          <label for="wid">Width <span class="hint">(ft)</span></label>
+          <input type="number" id="wid" min="0" step="0.1" placeholder="e.g. 12" value="12">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="hgt">Wall Height <span class="hint">(ft, floor to ceiling)</span></label>
+        <input type="number" id="hgt" min="0" step="0.1" placeholder="e.g. 8" value="8">
+      </div>
+
+      <div class="field">
+        <label for="open">Doors &amp; Windows <span class="hint">(sq ft — area check only)</span></label>
+        <input type="number" id="open" min="0" step="1" placeholder="e.g. 42" value="42">
+      </div>
+
+      <div class="field">
+        <label for="size">Roll Size</label>
+        <select id="size">
+          <option value="20.5x33" selected>Double roll — 20.5 in × 33 ft (56 sq ft)</option>
+          <option value="20.5x16.5">Single roll — 20.5 in × 16.5 ft (28 sq ft)</option>
+          <option value="20.9x33">European roll — 20.9 in × 33 ft (57 sq ft)</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="repeat">Repeat <span class="hint">(in, 0 = none)</span></label>
+          <input type="number" id="repeat" min="0" step="0.5" placeholder="e.g. 24" value="24">
+        </div>
+        <div class="field">
+          <label for="match">Match</label>
+          <select id="match">
+            <option value="straight" selected>Straight</option>
+            <option value="half">Half-drop</option>
+            <option value="none">Random</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="price">Price per Roll <span class="hint">($, optional)</span></label>
+        <input type="number" id="price" min="0" step="0.01" placeholder="e.g. 35.00" value="35.00">
+      </div>
+
+      <div class="result-box" style="margin-top:18px">
+        <div>Rolls You Need</div>
+        <div class="result-num"><span id="rolls">0</span><small> rolls</small></div>
+        <div class="result-detail" id="detail">Wall area — sq ft</div>
+        <div class="result-extra" id="extra"></div>
+        <button class="btn btn-primary" id="btnCopy">📋 Copy Result</button>
+        <button class="btn btn-outline pdf" id="btnPdf">⬇️ Download Material List PDF</button>
+      </div>
+    </div>
+
+    <!-- ===== Live strip layout ===== -->
+    <div class="card">
+      <h2>🖼️ Wallpaper Strips Unfolded</h2>
+      <div id="plan-wrap">
+        <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <p style="font-size:12px;color:var(--text-sub);text-align:center">
+        Four walls laid out flat, one column per full-height drop · a drop is cut to the next pattern repeat
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== Affiliate slots ===== -->
+  <section class="affiliate">
+    <h2>🛒 Recommended Tools (Amazon Affiliate)</h2>
+    <div class="goods-grid">
+      <div class="goods-card">
+        <div class="goods-img">🪣</div>
+        <div class="goods-body">
+          <div class="g-name">Ready-Mixed Wallpaper Adhesive &mdash; 1 gal, Vinyl &amp; Paper Safe</div>
+          <div class="g-price">See price on Amazon</div>
+          <a href="https://www.amazon.com/s?k=ready+mixed+wallpaper+adhesive+1+gallon&tag=paintcalc20-20" target="_blank" rel="nofollow sponsored">Buy on Amazon</a>
+        </div>
+      </div>
+      <div class="goods-card">
+        <div class="goods-img">🧴</div>
+        <div class="goods-body">
+          <div class="g-name">Wall Primer &amp; Sizing &mdash; Seals the Wall Before Paper</div>
+          <div class="g-price">See price on Amazon</div>
+          <a href="https://www.amazon.com/s?k=wallpaper+primer+sizing&tag=paintcalc20-20" target="_blank" rel="nofollow sponsored">Buy on Amazon</a>
+        </div>
+      </div>
+      <div class="goods-card">
+        <div class="goods-img">🔧</div>
+        <div class="goods-body">
+          <div class="g-name">Wallpaper Smoothing Kit &mdash; Seam Roller, Smoother, Knife</div>
+          <div class="g-price">See price on Amazon</div>
+          <a href="https://www.amazon.com/s?k=wallpaper+smoothing+kit+seam+roller&tag=paintcalc20-20" target="_blank" rel="noopener nofollow sponsored">Buy on Amazon</a>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub);margin-top:14px">
+      Full double rolls are usually cheaper by the roll at a paint and wallpaper store —
+      Amazon mainly carries paste, primers, tools and small pattern packs.
+    </p>
+  </section>
+
+  <!-- ===== Guide content ===== -->
+  <section class="guide">
+    <h2>How to Work Out How Many Rolls of Wallpaper You Need</h2>
+    <p class="lead">
+      Wallpaper is not paint: you cannot buy half a roll, and every drop has to be a whole number of
+      pattern repeats. So the job is not "area divided by roll area" alone — you count full-height
+      strips around the room, work out how many strips one roll can yield, and round both numbers up.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h4>Measure the perimeter</h4>
+        <p>Perimeter = 2 × (length + width). A 12 × 12 ft room is 48 ft of wall.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h4>Count the strips</h4>
+        <p>Strips = perimeter in inches ÷ roll width, rounded up. 48 ft = 576 in ÷ 20.5 in = 28.1, so 29 strips.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h4>Find the drop length</h4>
+        <p>Drop = wall height + 4 in trim, rounded up to a multiple of the pattern repeat. 8 ft + 4 in → 10 ft on a 24 in repeat.</p>
+      </div>
+      <div class="step">
+        <span class="num">4</span>
+        <h4>Divide and round up</h4>
+        <p>Drops per roll = roll length ÷ drop, rounded down. Rolls = strips ÷ drops per roll, rounded up. 33 ft ÷ 10 ft = 3 drops; 29 ÷ 3 = 10 rolls.</p>
+      </div>
+    </div>
+
+    <h3>Roll Quick Reference (8 ft walls, 20.5 in × 33 ft double roll, 24 in straight repeat)</h3>
+    <div class="tbl-wrap">
+      <table class="ref">
+        <thead>
+          <tr>
+            <th>Room size</th>
+            <th class="c">Perimeter</th>
+            <th class="c">Wall area</th>
+            <th class="c">Strips</th>
+            <th class="c">Double rolls</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>10 × 10 ft</td><td class="c">40 ft</td><td class="c">320 sq ft</td><td class="c">24</td><td class="c">8</td></tr>
+          <tr><td>12 × 12 ft</td><td class="c">48 ft</td><td class="c">384 sq ft</td><td class="c">29</td><td class="c">10</td></tr>
+          <tr><td>12 × 16 ft</td><td class="c">56 ft</td><td class="c">448 sq ft</td><td class="c">33</td><td class="c">11</td></tr>
+          <tr><td>16 × 20 ft</td><td class="c">72 ft</td><td class="c">576 sq ft</td><td class="c">43</td><td class="c">15</td></tr>
+          <tr><td>20 × 20 ft</td><td class="c">80 ft</td><td class="c">640 sq ft</td><td class="c">47</td><td class="c">16</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub)">
+      Strips = ceiling(perimeter × 12 ÷ 20.5); rolls = ceiling(strips ÷ 3). Doors and windows are not
+      deducted, because a full-height strip is consumed either way.
+    </p>
+
+    <h3>What Else You Will Need</h3>
+    <table class="ref">
+      <thead>
+        <tr><th>Material</th><th class="c">Rule of thumb</th><th>Why</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Wallpaper adhesive</td><td class="c">1 gal per 225 sq ft of paper</td><td>About 4 double rolls per gallon; buy the type matched to your paper</td></tr>
+        <tr><td>Wall primer / sizing</td><td class="c">1 gal per 300 sq ft of wall</td><td>Seals the surface so the paper slides and later strips cleanly</td></tr>
+        <tr><td>Wall liner</td><td class="c">Same area as the wall</td><td>Hides wall flaws and makes removal easy on old plaster</td></tr>
+        <tr><td>Trim allowance</td><td class="c">4 in per drop</td><td>2 in top and bottom, trimmed after the drop is booked in</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Frequently Asked Questions</h3>
+
+    <div class="faq-item">
+      <h4>How many rolls of wallpaper do I need for a 12x12 room?</h4>
+      <p>A 12 x 12 ft room with 8 ft walls has a 48 ft perimeter, which is 29 strips of 20.5 in wide wallpaper. A 20.5 in x 33 ft double roll gives 3 drops of 10 ft (8 ft wall plus 4 in trim, rounded up to a 24 in pattern repeat), so 29 strips divided by 3 drops per roll is 10 double rolls.</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>How much wallpaper paste do I need?</h4>
+      <p>One gallon of ready-mixed wallpaper adhesive covers about 225 sq ft of paper, which is roughly 4 double rolls. Ten double rolls is 564 sq ft, so budget 3 gallons. Buy the paste made for your paper type: ready-mixed for vinyl and paper, clear gel for grasscloth and silk.</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>Should I deduct doors and windows when buying wallpaper?</h4>
+      <p>No. Wallpaper is hung in full height strips, so a door or window is cut out of a strip that is still consumed, and the offcut above or below the opening is usually too short to reuse. Deduct openings only when a wall is almost entirely glass, and expect a slightly higher roll count than a plain area estimate.</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>How much extra wallpaper should I buy for a pattern repeat?</h4>
+      <p>Each drop has to grow to a whole multiple of the pattern repeat. An 8 ft wall with a 24 in straight repeat needs a 10 ft drop instead of 8 ft 4 in, and a 33 ft double roll still gives 3 drops. On a 10 ft wall the drop becomes 12 ft and the same roll gives only 2 drops instead of 3, so the same wall area needs a third more paper. A half-drop match adds another half repeat per drop. Buy one spare roll for future repair if the pattern is still in production.</p>
+    </div>
+
+    <h3>Related Tools</h3>
+    <p>
+      Papering a room usually means patching the walls first and painting the ceiling.
+      Use the <a href="../drywall/" style="color:var(--primary);font-weight:600">drywall calculator</a>
+      for new board and mud, the
+      <a href="../en/" style="color:var(--primary);font-weight:600">paint calculator</a> for the ceiling
+      and trim, and the
+      <a href="../flooring/" style="color:var(--primary);font-weight:600">flooring</a> and
+      <a href="../tile/" style="color:var(--primary);font-weight:600">tile</a> calculators to finish the floor.
+    </p>
+  </section>
+
+  <footer>
+    Wallpaper Calculator · Strips and drops are both rounded up, so the answer is deliberately on the safe side ·
+    Results are for reference only<br>
+    As an Amazon Associate I earn from qualifying purchases.
+  </footer>
+</div>
+
+<!-- ===================== Toast ===================== -->
+<div class="toast" id="toast">
+  <span class="t-icon">✅</span>
+  <span>Copied! Results saved to your clipboard</span>
+</div>
+
+<!-- ===================== Payment modal ===================== -->
+<div class="modal-mask" id="payModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">×</button>
+    <h3>📄 Printable Project Planner</h3>
+    <div class="price">$1.99</div>
+    <p class="desc">
+      The 7-page printable planner that pairs with this calculator: room worksheets,
+      a shopping list with budget columns, the 12-step installation sequence,
+      a sheen &amp; color guide, and a room sketch page.<br>
+      After you order, we send a PayPal invoice (card accepted) and email the PDF
+      within 24 hours of payment.
+    </p>
+    <button class="btn btn-primary" id="btnPay">🛒 Order by Email — $1.99</button>
+    <p style="font-size:12.5px;margin:8px 0 0;text-align:center">
+      <a href="#" id="btnSample" style="color:var(--primary);font-weight:600">Preview a free sample first</a> (generated from your own numbers)
+    </p>
+    <p class="modal-note">Order email: 2549751491@qq.com · No PayPal? Just email us.</p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Calculation logic:
+   1) perimeter = 2 x (length + width), in feet
+   2) strips = ceil(perimeter x 12 / roll width in inches)
+      (a strip is one full-height drop; openings are not deducted
+      because a strip is consumed either way)
+   3) drop = wall height x 12 + 4 in trim allowance, then rounded
+      UP to a whole multiple of the pattern repeat
+      straight match: no offset; half-drop match: + repeat / 2
+   4) drops per roll = floor(roll length in inches / drop)
+   5) rolls by strips = ceil(strips / drops per roll)
+   6) area check = ceil(wall area - openings) x 1.10 waste / roll area
+   7) answer = the larger of the two (conservative)
+   8) paste = ceil(paper sq ft / 225), primer = ceil(wall sq ft / 300)
+   ============================================================ */
+
+const ROLLS = {
+  "20.5x33":   { w: 20.5, l: 33 },    // US double roll, 56.4 sq ft
+  "20.5x16.5": { w: 20.5, l: 16.5 },  // US single roll, 28.2 sq ft
+  "20.9x33":   { w: 20.9, l: 33 }     // European roll, 57.5 sq ft
+};
+const TRIM_IN = 4;                 // 2 in top + 2 in bottom to trim
+const PASTE_SQFT_PER_GAL = 225;    // ready-mix adhesive, about 4 double rolls per gallon
+const PRIMER_SQFT_PER_GAL = 300;   // wall primer / sizing
+const AREA_WASTE = 1.10;           // 10% on the area cross-check
+
+const $ = (id) => document.getElementById(id);
+const inputLen    = $("len");
+const inputWid    = $("wid");
+const inputHgt    = $("hgt");
+const inputOpen   = $("open");
+const inputSize   = $("size");
+const inputRepeat = $("repeat");
+const inputMatch  = $("match");
+const inputPrice  = $("price");
+
+const elRolls  = $("rolls");
+const elDetail = $("detail");
+const elExtra  = $("extra");
+const svg      = $("plan");
+
+// Strip binary float tails before rounding: 576 / 20.5 is 28.097560975609753
+// and 396 / 120 is 3.3000000000000003 - plain ceil/floor drift on exact cases.
+function round6(n) { return Math.round(n * 1e6) / 1e6; }
+
+function getRoll() {
+  return ROLLS[inputSize.value] || ROLLS["20.5x33"];
+}
+
+// Single calculation, shared by the UI, the copy button and the PDF
+function compute() {
+  const L = Math.max(0, parseFloat(inputLen.value) || 0);
+  const W = Math.max(0, parseFloat(inputWid.value) || 0);
+  const H = Math.max(0, parseFloat(inputHgt.value) || 0);
+  const openings = Math.max(0, parseFloat(inputOpen.value) || 0);
+  const repeatIn = Math.max(0, parseFloat(inputRepeat.value) || 0);
+  const match = inputMatch.value;
+  const price = Math.max(0, parseFloat(inputPrice.value) || 0);
+  const roll = getRoll();
+
+  const perimeter = 2 * (L + W);
+  const rollWidthIn = roll.w;
+  const rollLenIn = roll.l * 12;
+
+  // (3) drop length: base + trim, rounded up to the pattern repeat
+  const baseDropIn = H * 12 + TRIM_IN;
+  let dropIn = baseDropIn;
+  if (match !== "none" && repeatIn > 0) {
+    const offset = match === "half" ? repeatIn / 2 : 0;
+    dropIn = Math.ceil(round6((baseDropIn + offset) / repeatIn)) * repeatIn;
+  }
+
+  // (2) strips around the room, (4) drops per roll, (5) rolls
+  const strips = perimeter > 0 ? Math.ceil(round6((perimeter * 12) / rollWidthIn)) : 0;
+  const dropsPerRoll = dropIn > 0 ? Math.max(1, Math.floor(round6(rollLenIn / dropIn))) : 1;
+  const rollsByStrip = strips > 0 ? Math.ceil(round6(strips / dropsPerRoll)) : 0;
+
+  // (6) area cross-check
+  const wallArea = perimeter * H;
+  const netArea = Math.max(0, wallArea - openings);
+  const sqftPerRoll = (roll.w / 12) * roll.l;
+  const rollsByArea = netArea > 0 ? Math.ceil(round6((netArea * AREA_WASTE) / sqftPerRoll)) : 0;
+
+  const rolls = Math.max(rollsByStrip, rollsByArea);
+  const paperSqft = rolls * sqftPerRoll;
+  const pasteGal = paperSqft > 0 ? Math.ceil(round6(paperSqft / PASTE_SQFT_PER_GAL)) : 0;
+  const primerGal = netArea > 0 ? Math.ceil(round6(netArea / PRIMER_SQFT_PER_GAL)) : 0;
+  const coversSqft = strips > 0 ? strips * (rollWidthIn / 12) * H : 0;
+  const cost = rolls * price;
+
+  return { L, W, H, openings, repeatIn, match, price, roll, perimeter, strips, baseDropIn, dropIn,
+           dropsPerRoll, rollsByStrip, rollsByArea, rolls, wallArea, netArea, sqftPerRoll,
+           paperSqft, pasteGal, primerGal, coversSqft, cost };
+}
+
+function fmtFt(inches) {
+  const ft = Math.floor(inches / 12);
+  const inch = Math.round(inches - ft * 12);
+  if (ft <= 0) return inch + " in";
+  return inch > 0 ? ft + " ft " + inch + " in" : ft + " ft";
+}
+
+function calc() {
+  const r = compute();
+
+  elRolls.textContent = r.rolls;
+  if (r.rolls > 0) {
+    elDetail.innerHTML =
+      (r.rolls === 1 ? "Roll" : "Rolls") + " of " + r.roll.w + " in × " + r.roll.l + " ft · " +
+      r.strips + " strips around " + r.perimeter.toFixed(0) + " ft of wall<br>" +
+      "Drop " + fmtFt(r.dropIn) + " → " + r.dropsPerRoll + " drops per roll → " +
+      Math.ceil(round6(r.strips / r.dropsPerRoll)) + " rolls (area check " + r.rollsByArea + ")";
+    elExtra.innerHTML =
+      "<b>Wall area</b> " + r.wallArea.toFixed(0) + " sq ft − " + r.openings.toFixed(0) +
+        " openings = " + r.netArea.toFixed(0) + " sq ft<br>" +
+      "<b>Paper bought</b> " + Math.round(r.paperSqft) + " sq ft (" + r.rolls + " rolls × " +
+        Math.round(r.sqftPerRoll) + " sq ft)<br>" +
+      "<b>Usable on the wall</b> ≈ " + r.coversSqft.toFixed(0) + " sq ft — " + r.dropsPerRoll +
+        " drops per roll, the rest is pattern and trim waste<br>" +
+      "<b>Adhesive</b> ≈ " + r.pasteGal + " gal (1 gal per 225 sq ft of paper)<br>" +
+      "<b>Primer / sizing</b> ≈ " + r.primerGal + " gal (1 gal per 300 sq ft of wall)<br>" +
+      (r.cost > 0 ? "<b>Roll cost</b> ≈ $" + r.cost.toFixed(2) : "");
+  } else {
+    elDetail.textContent = "Please enter a valid room size";
+    elExtra.innerHTML = "";
+  }
+
+  drawPlan(r);
+}
+
+/* ============================================================
+   Unfolded elevation: walls L | W | L | W laid flat.
+   One thin column per wallpaper strip, so the count is visible.
+   ============================================================ */
+function drawPlan(r) {
+  const { L, W, H } = r;
+  if (L <= 0 || W <= 0 || H <= 0) {
+    svg.setAttribute("viewBox", "0 0 400 140");
+    svg.innerHTML = '<text x="200" y="70" text-anchor="middle" fill="#94a3b8" font-size="15">' +
+                    'Enter length, width and wall height to see the layout</text>';
+    return;
+  }
+
+  const vbW = 680, pad = 46, maxH = 200;
+  const stripW = r.perimeter;
+  const scale = Math.min((vbW - pad * 2) / stripW, maxH / H);
+  const w = stripW * scale, h = H * scale;
+  const x0 = (vbW - w) / 2, y0 = 52;
+
+  let html = "";
+  html += '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h +
+          '" fill="#f0f9ff" stroke="#0e7490" stroke-width="2.5" rx="2"/>';
+
+  // one line per strip edge (strip width = roll width in feet)
+  const stripFt = r.roll.w / 12;
+  let g = '<g stroke="#7dd3fc" stroke-width="0.9">';
+  for (let d = stripFt; d < stripW; d += stripFt) {
+    const gx = x0 + d * scale;
+    g += '<line x1="' + gx.toFixed(1) + '" y1="' + y0 + '" x2="' + gx.toFixed(1) +
+         '" y2="' + (y0 + h) + '"/>';
+  }
+  g += '</g>';
+  html += g;
+
+  // wall divisions (L | W | L | W) as heavier dashed lines
+  const segs = [L, W, L, W];
+  const names = ["Wall 1", "Wall 2", "Wall 3", "Wall 4"];
+  let acc = 0;
+  for (let i = 0; i < segs.length; i++) {
+    const sx = x0 + acc * scale;
+    const sw = segs[i] * scale;
+    if (i > 0) {
+      html += '<line x1="' + sx.toFixed(1) + '" y1="' + y0 + '" x2="' + sx.toFixed(1) +
+              '" y2="' + (y0 + h) + '" stroke="#0e7490" stroke-width="1.6" stroke-dasharray="4 3"/>';
+    }
+    html += '<text x="' + (sx + sw / 2).toFixed(1) + '" y="' + (y0 + h + 18) +
+            '" text-anchor="middle" font-size="11" fill="#475569">' +
+            names[i] + ' · ' + segs[i] + ' ft</text>';
+    acc += segs[i];
+  }
+
+  // wall height callout on the left
+  html += '<line x1="' + (x0 - 18) + '" y1="' + y0 + '" x2="' + (x0 - 18) + '" y2="' + (y0 + h) +
+          '" stroke="#94a3b8" stroke-width="1.2"/>';
+  html += '<text x="' + (x0 - 24) + '" y="' + (y0 + h / 2) +
+          '" text-anchor="end" font-size="11" fill="#475569">' + H + ' ft</text>';
+
+  // headline: rolls, strips, drop length
+  html += '<text x="' + (vbW / 2) + '" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#155e75">' +
+          r.rolls + ' rolls · ' + r.strips + ' strips · ' + fmtFt(r.dropIn) + ' drops · ' +
+          r.dropsPerRoll + ' per roll</text>';
+
+  svg.setAttribute("viewBox", "0 0 " + vbW + " " + (y0 + h + 44));
+  svg.innerHTML = html;
+}
+
+/* ---------- Toast ---------- */
+let toastTimer = null;
+function showToast() {
+  const toast = $("toast");
+  toast.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+}
+
+/* ---------- Copy (with fallback) ---------- */
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy") ? resolve() : reject(new Error("copy failed"));
+    } catch (e) { reject(e); }
+    document.body.removeChild(ta);
+  });
+}
+
+$("btnCopy").addEventListener("click", () => {
+  const r = compute();
+  const text =
+    "[Wallpaper Calculation Result]\n" +
+    "Room: " + r.L + " x " + r.W + " ft, walls " + r.H + " ft high, perimeter " + r.perimeter.toFixed(0) + " ft\n" +
+    "Roll: " + r.roll.w + " in x " + r.roll.l + " ft\n" +
+    "Pattern: " + (r.match === "none" || r.repeatIn <= 0 ? "no repeat" :
+      r.repeatIn + " in " + (r.match === "half" ? "half-drop" : "straight") + " match") + "\n" +
+    "Strips: " + r.strips + " · drop length " + fmtFt(r.dropIn) + " · " + r.dropsPerRoll + " drops per roll\n" +
+    "Rolls needed: " + r.rolls + "\n" +
+    "Paper: " + Math.round(r.paperSqft) + " sq ft (wall area " + r.netArea.toFixed(0) + " sq ft net)\n" +
+    "Adhesive: " + r.pasteGal + " gal · Primer: " + r.primerGal + " gal" +
+    (r.cost > 0 ? "\nRoll cost: $" + r.cost.toFixed(2) : "");
+  copyText(text).then(() => {
+    $("btnCopy").textContent = "✅ Copied!";
+    setTimeout(() => { $("btnCopy").textContent = "📋 Copy Result"; }, 1500);
+    showToast();
+  }).catch(() => alert("Your browser doesn't support auto copy:\n\n" + text));
+});
+
+/* ---------- Payment modal ---------- */
+$("btnPdf").addEventListener("click", () => $("payModal").classList.add("show"));
+$("modalClose").addEventListener("click", () => $("payModal").classList.remove("show"));
+$("payModal").addEventListener("click", function (e) {
+  if (e.target === this) this.classList.remove("show");
+});
+// Order button: copies the order address, then shows the order steps.
+// We reply with a PayPal invoice and deliver the PDF by email.
+$("btnPay").addEventListener("click", () => {
+  const email = "2549751491@qq.com";
+  const subject = "Order: Printable Project Planner ($1.99)";
+  const body =
+    "Hi, I'd like to order the Printable Project Planner ($1.99).\n\n" +
+    "My PayPal email (to receive the invoice): \n\n" +
+    "Ordered from: " + window.location.href;
+
+  copyText(email).catch(() => {});
+
+  let box = $("orderHint");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "orderHint";
+    box.style.cssText =
+      "margin-top:12px;padding:12px 14px;border:1px solid #d7e0e5;border-radius:10px;" +
+      "background:#f8fafb;text-align:left;font-size:13px;line-height:1.75;color:#334155";
+    box.innerHTML =
+      "<b>Order address copied:</b> <code style=\"background:#fff;padding:1px 6px;" +
+      "border:1px solid #d7e0e5;border-radius:5px;font-size:12.5px\">" + email + "</code><br>" +
+      "1) Email me a short note with the PayPal address you want the invoice sent to. " +
+      "2) I reply with a $1.99 PayPal invoice — card accepted, no PayPal account needed. " +
+      "3) The PDF lands in your inbox within 24 hours of payment.<br>" +
+      "<a id=\"orderMailLink\" style=\"color:var(--primary);font-weight:600\">" +
+      "Open this email in your mail app →</a>";
+    $("payModal").querySelector(".modal").appendChild(box);
+    $("orderMailLink").href =
+      "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+  box.style.display = "block";
+});
+// Free sample: builds the material list from the visitor's own numbers
+$("btnSample").addEventListener("click", () => {
+  $("payModal").classList.remove("show");
+  openPrintablePdf();
+});
+
+/* ============================================================
+   PDF (zero dependency): open a print-ready page, then the
+   visitor chooses "Save as PDF" in the print dialog.
+   ============================================================ */
+function buildPdfHtml() {
+  const r = compute();
+  const today = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+  const rows = [
+    ["Wallpaper — " + r.roll.w + " in × " + r.roll.l + " ft", r.rolls + " rolls",
+     "Wallpaper store"],
+    ["Wallpaper adhesive (1 gal)", r.pasteGal + " gal", "Wallpaper store"],
+    ["Wall primer / sizing (1 gal)", r.primerGal + " gal", "Paint store"],
+    ["Seam roller + smoothing brush", "1 kit", "Paint store"],
+    ["Trim guide / straight edge", "1 pc", "Paint store"],
+    ["Drop cloth + sponge", "1 each", "Paint store"]
+  ];
+  const rowsHtml = rows.map(x =>
+    '<tr><td>' + x[0] + '</td><td class="c">' + x[1] +
+    '</td><td class="c">' + x[2] + '</td></tr>'
+  ).join("");
+
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Wallpaper Material List</title><style>' +
+    'body{font-family:"Segoe UI",Arial,sans-serif;color:#1e293b;padding:36px;max-width:760px;margin:0 auto}' +
+    'h1{font-size:22px;color:#155e75;margin:0 0 4px}' +
+    '.sub{color:#64748b;font-size:12px;margin-bottom:22px}' +
+    'h2{font-size:14px;color:#0e7490;border-left:4px solid #0e7490;padding-left:8px;margin:26px 0 10px}' +
+    'table{width:100%;border-collapse:collapse;font-size:13px}' +
+    'th,td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left}' +
+    'th{background:#f1f5f9;font-size:12px}.c{text-align:center}' +
+    '.kv{font-size:13px;margin:2px 0}.kv b{display:inline-block;width:175px;color:#475569;font-weight:600}' +
+    '.total{background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:12px 14px;margin-top:14px;font-size:13px}' +
+    '.note{font-size:11px;color:#94a3b8;margin-top:24px;border-top:1px solid #e2e8f0;padding-top:10px}' +
+    'a{color:#0e7490}@media print{body{padding:0}a{text-decoration:none}}' +
+    '</style></head><body>' +
+    '<h1>Wallpaper Material List</h1>' +
+    '<div class="sub">Generated ' + today + ' · ' + window.location.host + '</div>' +
+
+    '<h2>Your room</h2>' +
+    '<div class="kv"><b>Dimensions</b>' + r.L + ' × ' + r.W + ' ft, walls ' + r.H + ' ft high</div>' +
+    '<div class="kv"><b>Perimeter</b>' + r.perimeter.toFixed(0) + ' ft</div>' +
+    '<div class="kv"><b>Wall area</b>' + r.wallArea.toFixed(0) + ' sq ft (' + r.netArea.toFixed(0) + ' sq ft net of openings)</div>' +
+    '<div class="kv"><b>Roll size</b>' + r.roll.w + ' in × ' + r.roll.l + ' ft (' + Math.round(r.sqftPerRoll) + ' sq ft)</div>' +
+    '<div class="kv"><b>Pattern</b>' + (r.match === "none" || r.repeatIn <= 0 ? 'no repeat' :
+      r.repeatIn + ' in ' + (r.match === "half" ? 'half-drop' : 'straight') + ' match') + '</div>' +
+    '<div class="kv"><b>Drop length</b>' + fmtFt(r.dropIn) + ' (wall + 4 in trim, rounded up to the repeat)</div>' +
+    '<div class="kv"><b>Strips needed</b>' + r.strips + ' · ' + r.dropsPerRoll + ' drops per roll</div>' +
+    '<div class="total"><b>' + r.rolls + ' rolls</b> of ' + r.roll.w + ' in × ' + r.roll.l + ' ft wallpaper' +
+      (r.cost > 0 ? ' · estimated roll cost <b>$' + r.cost.toFixed(2) + '</b>' : '') + '</div>' +
+
+    '<h2>Material list</h2>' +
+    '<table><thead><tr><th>Item</th><th class="c">Quantity</th><th class="c">Where to buy</th></tr></thead>' +
+    '<tbody>' + rowsHtml + '</tbody></table>' +
+
+    '<h2>Hanging checklist</h2>' +
+    '<div class="kv">1. Prime or size the wall and let it dry fully — paste will not grip a dusty wall.</div>' +
+    '<div class="kv">2. Mark a true vertical plumb line one roll width in from a corner and hang the first drop to it.</div>' +
+    '<div class="kv">3. Book the paste into the paper for the time the manufacturer states, then hang top to bottom.</div>' +
+    '<div class="kv">4. Smooth from the centre out, and roll every seam while the paste is still wet.</div>' +
+    '<div class="kv">5. Trim top and bottom last, with a sharp blade against a straight edge.</div>' +
+
+    '<div class="note">Roll count already includes the waste from rounding each drop up to the pattern ' +
+    'repeat and from rounding the strip count up. Paste is estimated at one gallon per 225 sq ft of paper. ' +
+    'Results are for reference only.</div>' +
+    '</body></html>';
+}
+
+function openPrintablePdf() {
+  const w = window.open("", "_blank");
+  if (!w) { alert("Please allow pop-ups for this site to generate the PDF."); return; }
+  w.document.open();
+  w.document.write(buildPdfHtml());
+  w.document.close();
+  w.onload = function () { w.focus(); w.print(); };
+  setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 400);
+}
+
+/* ---------- Event wiring ---------- */
+[inputLen, inputWid, inputHgt, inputOpen, inputRepeat, inputPrice].forEach(el => el.addEventListener("input", calc));
+[inputSize, inputMatch].forEach(el => el.addEventListener("change", calc));
+
+calc();
+</script>
+</body>
+</html>

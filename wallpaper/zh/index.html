@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============================================================
+     SEO：围绕「墙纸计算器 / 墙纸卷数怎么算 / 需要几卷墙纸」
+     ============================================================ -->
+<title>墙纸卷数计算器 – 一个房间需要几卷墙纸？</title>
+<meta name="description" content="免费墙纸计算器：输入房间长宽、层高、卷规格和花距，实时算出需要几卷墙纸、几幅、每幅裁多长，以及胶粉和基膜用量。">
+<meta name="keywords" content="墙纸计算器, 墙纸卷数怎么算, 需要几卷墙纸, 壁纸用量计算, 墙纸对花损耗, 墙纸胶粉用量">
+<link rel="canonical" href="https://zihuai2026.github.io/paint-calculator/wallpaper/zh/">
+
+<!-- hreflang：中英文墙纸计算器互为替代页面 -->
+<link rel="alternate" hreflang="en" href="https://zihuai2026.github.io/paint-calculator/wallpaper/">
+<link rel="alternate" hreflang="zh-CN" href="https://zihuai2026.github.io/paint-calculator/wallpaper/zh/">
+<link rel="alternate" hreflang="x-default" href="https://zihuai2026.github.io/paint-calculator/wallpaper/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="免费墙纸卷数计算器 – 卷数、幅数、胶粉和基膜">
+<meta property="og:description" content="输入房间尺寸、卷规格和花距，算出要买几卷墙纸，以及每幅该裁多长。">
+<meta property="og:url" content="https://zihuai2026.github.io/paint-calculator/wallpaper/zh/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e7490">
+
+<!-- FAQ 结构化数据（与页面可见 FAQ 完全一致） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "4 米 × 4 米的房间要买几卷墙纸？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "周长 16 米、层高 2.8 米，墙面积是 16 × 2.8 = 44.8 平方米。用 0.53 米宽的卷，需要 16 ÷ 0.53 = 30.2，向上取整 31 幅。花距 32 厘米上下对花时每幅要裁到 3.2 米（2.8 米层高加 0.1 米上下余量后向上取整到花距整数倍），一卷 10 米只能裁 3 幅，31 ÷ 3 向上取整就是 11 卷。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "门窗面积要不要从墙面积里扣掉？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不扣。墙纸是整幅从顶裁到底贴上去的，门窗位置是在整幅上挖洞，挖下来的那截通常太短接不上用，扣掉面积反而会买少。只有整面墙几乎全是玻璃时才需要扣。所以按幅数算出来的卷数会比按面积算的多，这是正常的，不是算错。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "对花（花距）会多浪费多少墙纸？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "每幅的长度要向上取整到花距的整数倍。2.8 米层高加 0.1 米余量是 2.9 米，花距 32 厘米时每幅要裁 3.2 米，相当于每幅多 0.3 米；错位对花还要再多半个花距。花距越大、层高越接近临界值，浪费越明显，所以买之前一定要问清花距，不能只看标称平米数。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "一卷 0.53 × 10 米的墙纸实际能贴多少平米？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "标称是 5.3 平方米，但层高 2.8 米时一卷只能裁 3 幅，实际贴到墙上的是 3 × 0.53 × 2.8 = 4.45 平方米，利用率大约 84%。剩下的 0.9 米多是上下裁掉的边和卷尾，接不上。所以按幅数算，不要按标称平米数算。"
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   与油漆 / 地板 / 瓷砖 / 石膏板 / 混凝土计算器一致的视觉体系
+   ============================================================ */
+:root {
+  --primary: #0e7490;
+  --primary-dark: #155e75;
+  --primary-light: #e0f2fe;
+  --text: #1e293b;
+  --text-sub: #64748b;
+  --bg: #f4f7fa;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --ok: #059669;
+  --radius: 12px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+.container { max-width: 1080px; margin: 0 auto; padding: 24px 16px 60px; }
+
+/* ---------- Header ---------- */
+header { text-align: center; margin-bottom: 28px; position: relative; }
+header h1 { font-size: 26px; color: var(--primary-dark); letter-spacing: .5px; }
+header p  { color: var(--text-sub); font-size: 14px; margin-top: 6px; }
+.header-actions {
+  display: flex; gap: 8px; align-items: center;
+  justify-content: flex-end; flex-wrap: wrap; margin-bottom: 12px;
+}
+@media (max-width: 620px) { .header-actions { justify-content: center; } }
+.nav-link, .lang-switch {
+  font-size: 13px; color: var(--primary); text-decoration: none;
+  border: 1px solid var(--primary); border-radius: 999px; padding: 3px 14px;
+  white-space: nowrap;
+}
+.nav-link:hover, .lang-switch:hover { background: var(--primary-light); }
+.nav-link.is-current { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ---------- Layout ---------- */
+.main-grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 860px) { .main-grid { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.05);
+}
+.card h2 {
+  font-size: 16px; color: var(--primary); border-left: 4px solid var(--primary);
+  padding-left: 10px; margin-bottom: 16px;
+}
+
+/* ---------- Inputs ---------- */
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+.field .hint { font-size: 12px; color: var(--text-sub); font-weight: 400; }
+.field input, .field select {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 15px; outline: none; background: #fff;
+  transition: border .2s, box-shadow .2s;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light);
+}
+.field-row { display: flex; gap: 12px; }
+.field-row .field { flex: 1; }
+.field-check {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600; margin-bottom: 14px;
+}
+.field-check input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+/* ---------- Result ---------- */
+.result-box {
+  background: linear-gradient(135deg, #f0fdfa, var(--primary-light));
+  border: 1px solid #bae6fd; border-radius: var(--radius);
+  padding: 20px; text-align: center;
+}
+.result-num { font-size: 46px; font-weight: 800; color: var(--primary-dark); line-height: 1.1; }
+.result-num small { font-size: 16px; font-weight: 600; color: var(--text-sub); }
+.result-detail { font-size: 13px; color: var(--text-sub); margin: 8px 0 14px; }
+.result-extra {
+  font-size: 12.5px; color: #334155; text-align: left;
+  background: #fff; border: 1px dashed #bae6fd; border-radius: 8px;
+  padding: 10px 12px; margin-bottom: 14px; line-height: 1.8;
+}
+.result-extra b { color: var(--primary-dark); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; padding: 11px 16px; border: none; border-radius: 8px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: background .2s, transform .1s;
+}
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-outline:hover { background: var(--primary-light); }
+.btn + .btn { margin-top: 10px; }
+.btn-outline.pdf { color: #b45309; border-color: #f59e0b; }
+.btn-outline.pdf:hover { background: #fef3c7; }
+
+/* ---------- SVG plan ---------- */
+#plan-wrap { min-height: 300px; display: flex; align-items: center; justify-content: center; }
+#plan { width: 100%; height: auto; }
+
+/* ---------- Modal ---------- */
+.modal-mask {
+  display: none; position: fixed; inset: 0;
+  background: rgba(15,23,42,.55); z-index: 100;
+  align-items: center; justify-content: center;
+}
+.modal-mask.show { display: flex; }
+.modal {
+  background: #fff; border-radius: 14px; width: 92%; max-width: 420px;
+  padding: 28px; text-align: center; position: relative; animation: pop .25s ease;
+}
+@keyframes pop { from { transform: scale(.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal h3 { color: var(--primary-dark); margin-bottom: 8px; }
+.modal .price { font-size: 34px; font-weight: 800; color: #b45309; margin: 10px 0; }
+.modal .desc { font-size: 13px; color: var(--text-sub); margin-bottom: 18px; }
+.modal-close {
+  position: absolute; top: 10px; right: 14px; border: none; background: none;
+  font-size: 22px; color: var(--text-sub); cursor: pointer;
+}
+.modal-note { font-size: 11px; color: #94a3b8; margin-top: 12px; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 48px;
+  transform: translateX(-50%) translateY(24px);
+  background: var(--card); border: 1px solid var(--border);
+  border-left: 5px solid var(--ok);
+  border-radius: 10px; padding: 12px 22px;
+  font-size: 14px; font-weight: 600; color: var(--text);
+  box-shadow: 0 8px 24px rgba(15,23,42,.15);
+  opacity: 0; pointer-events: none; z-index: 200;
+  display: flex; align-items: center; gap: 8px;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast .t-icon { font-size: 18px; }
+
+/* ---------- Affiliate ---------- */
+.affiliate { margin-top: 36px; }
+.affiliate h2 {
+  font-size: 16px; color: var(--text-sub); text-align: center; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.affiliate h2::before, .affiliate h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.goods-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 680px) { .goods-grid { grid-template-columns: 1fr; } }
+.goods-card {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; text-align: center; transition: box-shadow .2s, transform .2s;
+}
+.goods-card:hover { box-shadow: 0 6px 18px rgba(14,116,144,.12); transform: translateY(-2px); }
+.goods-img {
+  height: 120px; background: #f1f5f9; display: flex;
+  align-items: center; justify-content: center; font-size: 40px;
+}
+.goods-body { padding: 14px; }
+.goods-body .g-name { font-size: 14px; font-weight: 600; }
+.goods-body .g-price { color: #b45309; font-weight: 700; margin: 4px 0 10px; }
+.goods-body a {
+  display: block; padding: 8px; border-radius: 8px; background: #f59e0b;
+  color: #fff; font-size: 13px; font-weight: 600; text-decoration: none;
+}
+.goods-body a:hover { background: #d97706; }
+
+/* ---------- Guide content ---------- */
+.guide { margin-top: 44px; }
+.guide > h2 {
+  font-size: 22px; color: var(--primary-dark); margin-bottom: 10px;
+  padding-bottom: 10px; border-bottom: 2px solid var(--primary-light);
+}
+.guide > h3 { font-size: 17px; color: var(--primary); margin: 28px 0 12px; }
+.guide p { font-size: 14px; color: #334155; margin-bottom: 12px; }
+.guide .lead { font-size: 15px; color: var(--text-sub); margin-bottom: 20px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+.step {
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px 14px;
+}
+.step .num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--primary); color: #fff; font-size: 13px; font-weight: 700;
+  margin-bottom: 8px;
+}
+.step h4 { font-size: 14px; margin-bottom: 6px; }
+.step p { font-size: 13px; color: var(--text-sub); margin: 0; }
+.faq-item {
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; margin-bottom: 10px; background: #fff;
+}
+.faq-item h4 { font-size: 14px; color: var(--primary-dark); margin-bottom: 4px; }
+.faq-item p { font-size: 13.5px; color: #475569; margin: 0; }
+
+/* 常用尺寸对照表 */
+.tbl-wrap { overflow-x: auto; margin-bottom: 8px; }
+table.ref {
+  width: 100%; border-collapse: collapse; font-size: 13px; background: #fff;
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+}
+table.ref th, table.ref td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+table.ref th { background: #f1f5f9; font-size: 12px; color: #475569; font-weight: 600; }
+table.ref tr:last-child td { border-bottom: none; }
+table.ref td.c { text-align: center; }
+
+footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <!-- 顶部导航：站内互链 + 语言切换 -->
+    <div class="header-actions">
+      <a class="nav-link" href="../../">🏠 油漆计算器</a>
+      <a class="nav-link" href="../../flooring/zh/">🪵 地板计算器</a>
+      <a class="nav-link" href="../../tile/zh/">🧱 瓷砖计算器</a>
+      <a class="nav-link" href="../../drywall/zh/">🧰 石膏板计算器</a>
+      <a class="nav-link" href="../../concrete/zh/">🧮 混凝土计算器</a>
+      <a class="nav-link is-current" href="./">📜 墙纸计算器</a>
+      <a class="lang-switch" href="../">English</a>
+    </div>
+    <h1>📜 墙纸卷数计算器</h1>
+    <p>输入房间尺寸、卷规格和花距，算出要买几卷、裁几幅、每幅多长，以及胶粉和基膜用量</p>
+  </header>
+
+  <div class="main-grid">
+
+    <!-- ===== 输入 + 结果 ===== -->
+    <div class="card">
+      <h2>📐 房间尺寸</h2>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="len">房间长 <span class="hint">(米)</span></label>
+          <input type="number" id="len" min="0" step="0.1" placeholder="例如 4" value="4">
+        </div>
+        <div class="field">
+          <label for="wid">房间宽 <span class="hint">(米)</span></label>
+          <input type="number" id="wid" min="0" step="0.1" placeholder="例如 4" value="4">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="hgt">层高 <span class="hint">(米，地面到顶面)</span></label>
+        <input type="number" id="hgt" min="0" step="0.05" placeholder="例如 2.8" value="2.8">
+      </div>
+
+      <div class="field">
+        <label for="open">门窗面积 <span class="hint">(㎡，仅用于面积校核)</span></label>
+        <input type="number" id="open" min="0" step="0.5" placeholder="例如 4" value="4">
+      </div>
+
+      <div class="field">
+        <label for="size">卷规格</label>
+        <select id="size">
+          <option value="0.53x10" selected>0.53 米 × 10 米（5.3 ㎡，国标卷）</option>
+          <option value="0.7x10">0.70 米 × 10 米（7.0 ㎡，宽幅卷）</option>
+          <option value="1.06x15.6">1.06 米 × 15.6 米（16.5 ㎡，工程大卷）</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="repeat">花距 <span class="hint">(厘米，0 = 不对花)</span></label>
+          <input type="number" id="repeat" min="0" step="1" placeholder="例如 32" value="32">
+        </div>
+        <div class="field">
+          <label for="match">对花方式</label>
+          <select id="match">
+            <option value="straight" selected>上下对花</option>
+            <option value="half">错位对花</option>
+            <option value="none">不对花</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="price">每卷单价 <span class="hint">(元，可不填)</span></label>
+        <input type="number" id="price" min="0" step="1" placeholder="例如 120" value="120">
+      </div>
+
+      <div class="result-box" style="margin-top:18px">
+        <div>需要买</div>
+        <div class="result-num"><span id="rolls">0</span><small> 卷</small></div>
+        <div class="result-detail" id="detail">墙面积 — ㎡</div>
+        <div class="result-extra" id="extra"></div>
+        <button class="btn btn-primary" id="btnCopy">📋 复制结果</button>
+        <button class="btn btn-outline pdf" id="btnPdf">⬇️ 下载材料清单 PDF</button>
+      </div>
+    </div>
+
+    <!-- ===== 实时幅面展开图 ===== -->
+    <div class="card">
+      <h2>🖼️ 四面墙展开图</h2>
+      <div id="plan-wrap">
+        <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <p style="font-size:12px;color:var(--text-sub);text-align:center">
+        四面墙摊平，一根竖线一幅墙纸 · 每幅裁到花距的整数倍，尺寸实时联动
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== 联盟商品位 ===== -->
+  <section class="affiliate">
+    <h2>🛒 相关材料（Amazon 联盟）</h2>
+    <div class="goods-grid">
+      <div class="goods-card">
+        <div class="goods-img">🪣</div>
+        <div class="goods-body">
+          <div class="g-name">墙纸胶（免调淀粉胶 / 糯米胶）</div>
+          <div class="g-price">价格见 Amazon</div>
+          <a href="https://www.amazon.com/s?k=ready+mixed+wallpaper+adhesive+1+gallon&tag=paintcalc20-20" target="_blank" rel="nofollow sponsored">去 Amazon 查看</a>
+        </div>
+      </div>
+      <div class="goods-card">
+        <div class="goods-img">🧴</div>
+        <div class="goods-body">
+          <div class="g-name">墙纸基膜（贴前封底，防潮防霉）</div>
+          <div class="g-price">价格见 Amazon</div>
+          <a href="https://www.amazon.com/s?k=wallpaper+primer+sizing&tag=paintcalc20-20" target="_blank" rel="nofollow sponsored">去 Amazon 查看</a>
+        </div>
+      </div>
+      <div class="goods-card">
+        <div class="goods-img">🔧</div>
+        <div class="goods-body">
+          <div class="g-name">贴墙纸工具套装（刮板 + 接缝压辊 + 裁刀）</div>
+          <div class="g-price">价格见 Amazon</div>
+          <a href="https://www.amazon.com/s?k=wallpaper+smoothing+kit+seam+roller&tag=paintcalc20-20" target="_blank" rel="noopener nofollow sponsored">去 Amazon 查看</a>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub);margin-top:14px">
+      整卷墙纸在本地墙纸店按卷买通常更便宜，Amazon 上主要是胶、基膜、工具和小样。
+    </p>
+  </section>
+
+  <!-- ===== 内容指南 ===== -->
+  <section class="guide">
+    <h2>墙纸卷数怎么算</h2>
+    <p class="lead">
+      墙纸不能买半卷，而且每一幅都要凑够花距的整数倍。所以真正要算的不是「墙面积 ÷ 一卷面积」，
+      而是：一圈墙能裁几幅 → 一卷能裁几幅 → 两个数各自向上取整。按面积算出来往往会买少，
+      贴到最后一幅才发现接不上。
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h4>量周长</h4>
+        <p>周长 = （长 + 宽）× 2。4 × 4 米的房间是 16 米。</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h4>算幅数</h4>
+        <p>幅数 = 周长 ÷ 卷宽，向上取整。16 ÷ 0.53 = 30.2，所以要 31 幅。</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h4>定每幅长度</h4>
+        <p>层高 + 上下各留 5 厘米，再向上取整到花距整数倍。2.8 米 + 0.1 米，花距 32 厘米时裁 3.2 米。</p>
+      </div>
+      <div class="step">
+        <span class="num">4</span>
+        <h4>除完向上取整</h4>
+        <p>每卷幅数 = 卷长 ÷ 每幅长度，向下取整。10 ÷ 3.2 = 3 幅；31 ÷ 3 = 10.3，向上取整 11 卷。</p>
+      </div>
+    </div>
+
+    <h3>常用房间对照表（层高 2.8 米、0.53 × 10 米卷、不对花）</h3>
+    <div class="tbl-wrap">
+      <table class="ref">
+        <thead>
+          <tr>
+            <th>房间尺寸</th>
+            <th class="c">周长</th>
+            <th class="c">墙面积</th>
+            <th class="c">幅数（0.53 米宽）</th>
+            <th class="c">卷数</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>3 × 3 米</td><td class="c">12 米</td><td class="c">33.6 ㎡</td><td class="c">23</td><td class="c">8</td></tr>
+          <tr><td>4 × 4 米</td><td class="c">16 米</td><td class="c">44.8 ㎡</td><td class="c">31</td><td class="c">11</td></tr>
+          <tr><td>4 × 5 米</td><td class="c">18 米</td><td class="c">50.4 ㎡</td><td class="c">34</td><td class="c">12</td></tr>
+          <tr><td>5 × 5 米</td><td class="c">20 米</td><td class="c">56.0 ㎡</td><td class="c">38</td><td class="c">13</td></tr>
+          <tr><td>6 × 5 米</td><td class="c">22 米</td><td class="c">61.6 ㎡</td><td class="c">42</td><td class="c">14</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub)">
+      幅数 = 向上取整(周长 × 100 ÷ 卷宽厘米)；卷数 = 向上取整(幅数 ÷ 3)。本表按不对花算，
+      有花纹时要按花距重新算，卷数会比表里多。
+    </p>
+
+    <h3>除了墙纸还要买什么</h3>
+    <table class="ref">
+      <thead>
+        <tr><th>材料</th><th class="c">经验用量</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>墙纸胶粉 / 糯米胶</td><td class="c">1 公斤贴约 20 ㎡ 墙纸</td><td>按买到的墙纸总面积算，不是墙面积；兑水比例看包装</td></tr>
+        <tr><td>基膜</td><td class="c">1 公斤刷约 10 ㎡ 墙面</td><td>封住腻子层，防潮防霉，也让以后好撕</td></tr>
+        <tr><td>裁切余量</td><td class="c">每幅上下各 5 厘米</td><td>贴完再用裁刀齐边，别指望贴得刚好齐</td></tr>
+        <tr><td>工具</td><td class="c">刮板、接缝压辊、美工刀</td><td>接缝压辊要在胶还湿的时候压一遍</td></tr>
+      </tbody>
+    </table>
+
+    <h3>常见问题</h3>
+
+    <div class="faq-item">
+      <h4>4 米 × 4 米的房间要买几卷墙纸？</h4>
+      <p>周长 16 米、层高 2.8 米，墙面积是 16 × 2.8 = 44.8 平方米。用 0.53 米宽的卷，需要 16 ÷ 0.53 = 30.2，向上取整 31 幅。花距 32 厘米上下对花时每幅要裁到 3.2 米（2.8 米层高加 0.1 米上下余量后向上取整到花距整数倍），一卷 10 米只能裁 3 幅，31 ÷ 3 向上取整就是 11 卷。</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>门窗面积要不要从墙面积里扣掉？</h4>
+      <p>不扣。墙纸是整幅从顶裁到底贴上去的，门窗位置是在整幅上挖洞，挖下来的那截通常太短接不上用，扣掉面积反而会买少。只有整面墙几乎全是玻璃时才需要扣。所以按幅数算出来的卷数会比按面积算的多，这是正常的，不是算错。</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>对花（花距）会多浪费多少墙纸？</h4>
+      <p>每幅的长度要向上取整到花距的整数倍。2.8 米层高加 0.1 米余量是 2.9 米，花距 32 厘米时每幅要裁 3.2 米，相当于每幅多 0.3 米；错位对花还要再多半个花距。花距越大、层高越接近临界值，浪费越明显，所以买之前一定要问清花距，不能只看标称平米数。</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>一卷 0.53 × 10 米的墙纸实际能贴多少平米？</h4>
+      <p>标称是 5.3 平方米，但层高 2.8 米时一卷只能裁 3 幅，实际贴到墙上的是 3 × 0.53 × 2.8 = 4.45 平方米，利用率大约 84%。剩下的 0.9 米多是上下裁掉的边和卷尾，接不上。所以按幅数算，不要按标称平米数算。</p>
+    </div>
+
+    <h3>相关工具</h3>
+    <p>
+      贴墙纸前墙面要先处理。新做的隔墙用
+      <a href="../../drywall/zh/" style="color:var(--primary);font-weight:600">石膏板计算器</a>算板材和腻子，
+      不贴墙纸的那几面墙用
+      <a href="../../" style="color:var(--primary);font-weight:600">油漆计算器</a>算涂料，
+      地面再用
+      <a href="../../flooring/zh/" style="color:var(--primary);font-weight:600">地板计算器</a>和
+      <a href="../../tile/zh/" style="color:var(--primary);font-weight:600">瓷砖计算器</a>收尾。
+    </p>
+  </section>
+
+  <footer>
+    墙纸计算器 · 幅数与卷数都只向上取整，宁多不少 · 结果仅供参考<br>
+    作为 Amazon 联盟成员，我会从符合条件的购买中获得佣金。
+  </footer>
+</div>
+
+<!-- ===================== Toast ===================== -->
+<div class="toast" id="toast">
+  <span class="t-icon">✅</span>
+  <span>已复制，结果已保存到剪贴板</span>
+</div>
+
+<!-- ===================== 付费弹窗（面包多 · 微信/支付宝 · 自动发货） ===================== -->
+<div class="modal-mask" id="payModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">×</button>
+    <h3>📄 可打印《家装项目规划表》</h3>
+    <div class="price">¥9.9</div>
+    <p class="desc">
+      7 页 A4 可打印工作表：房间用量工作表、带预算栏的采购清单、12 步施工顺序清单、光泽度与配色指南、房间草图页。<br>
+      支持微信 / 支付宝付款，付款后立即解锁 PDF 下载链接，全自动发货，无需等待。
+    </p>
+    <a class="btn btn-primary" id="btnPay" href="https://mbd.pub/o/bread/YZaWlJhtbA==" target="_blank" rel="noopener" style="text-decoration:none">🛒 微信 / 支付宝购买 — ¥9.9</a>
+    <p style="font-size:12.5px;margin:8px 0 0;text-align:center">
+      <a href="#" id="btnSample" style="color:var(--primary);font-weight:600">先看免费样张</a>（根据你填的尺寸实时生成）
+    </p>
+    <p style="font-size:12.5px;margin:6px 0 0;text-align:center">
+      <a href="https://mbd.pub/o/bread/YZaWlJptZw==" target="_blank" rel="noopener" style="color:#b45309;font-weight:600">整屋装修？看《全屋装修预算总表》→</a>
+    </p>
+    <p class="modal-note">海外或不便用微信 / 支付宝：邮件下单 2549751491@qq.com，回你 PayPal 发票（支持信用卡）· 安全支付由面包多（mbd.pub）提供</p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   计算逻辑：
+   1) 周长 = （长 + 宽）× 2（米）
+   2) 幅数 = 向上取整(周长 ÷ 卷宽)，单位统一成厘米算
+      门窗不扣：墙纸是整幅上墙、在门窗处挖洞，挖下来的料接不上
+   3) 每幅长度 = 层高 + 上下各 5 厘米（共 10 厘米），
+      再向上取整到花距的整数倍；错位对花再多半个花距
+   4) 每卷幅数 = 向下取整(卷长 ÷ 每幅长度)
+   5) 卷数（按幅）= 向上取整(幅数 ÷ 每卷幅数)
+   6) 面积校核 = 向上取整((墙面积 − 门窗) × 1.1 ÷ 每卷面积)
+   7) 最终取两者较大的一个（保守）
+   8) 胶粉 = 向上取整(墙纸面积 ÷ 20)，基膜 = 向上取整(净墙面积 ÷ 10)
+   ============================================================ */
+
+const ROLLS = {
+  "0.53x10":   { w: 53,  l: 1000 },  // 国标卷 0.53 × 10 米，5.3 ㎡
+  "0.7x10":    { w: 70,  l: 1000 },  // 宽幅卷 0.70 × 10 米，7.0 ㎡
+  "1.06x15.6": { w: 106, l: 1560 }   // 工程大卷 1.06 × 15.6 米，16.5 ㎡
+};
+const TRIM_CM = 10;        // 每幅上下各留 5 厘米，共 10 厘米
+const ADHESIVE_SQM_PER_KG = 20;   // 1 公斤胶粉约贴 20 ㎡ 墙纸
+const PRIMER_SQM_PER_KG = 10;     // 1 公斤基膜约刷 10 ㎡ 墙面
+const AREA_WASTE = 1.10;          // 面积校核按 10% 损耗
+
+const $ = (id) => document.getElementById(id);
+const inputLen    = $("len");
+const inputWid    = $("wid");
+const inputHgt    = $("hgt");
+const inputOpen   = $("open");
+const inputSize   = $("size");
+const inputRepeat = $("repeat");
+const inputMatch  = $("match");
+const inputPrice  = $("price");
+
+const elRolls  = $("rolls");
+const elDetail = $("detail");
+const elExtra  = $("extra");
+const svg      = $("plan");
+
+// 先抹掉二进制浮点尾差再取整：1600 ÷ 53 在 JS 里可能算出 30.000000000000004，
+// 直接 Math.ceil 会多买一幅。先四舍五入到 6 位小数，正好整幅时结果才准确。
+function round6(n) { return Math.round(n * 1e6) / 1e6; }
+
+function getRoll() {
+  return ROLLS[inputSize.value] || ROLLS["0.53x10"];
+}
+
+// 统一计算，供界面、复制按钮和 PDF 共用
+function compute() {
+  const L = Math.max(0, parseFloat(inputLen.value) || 0);
+  const W = Math.max(0, parseFloat(inputWid.value) || 0);
+  const H = Math.max(0, parseFloat(inputHgt.value) || 0);   // 米
+  const openings = Math.max(0, parseFloat(inputOpen.value) || 0);
+  const repeatCm = Math.max(0, parseFloat(inputRepeat.value) || 0);
+  const match = inputMatch.value;
+  const price = Math.max(0, parseFloat(inputPrice.value) || 0);
+  const roll = getRoll();
+
+  const perimeter = 2 * (L + W);          // 米
+  const perimeterCm = perimeter * 100;
+  const heightCm = H * 100;
+
+  // 每幅长度（厘米）：层高 + 余量，再向上取整到花距整数倍
+  const baseDropCm = heightCm + TRIM_CM;
+  let dropCm = baseDropCm;
+  if (match !== "none" && repeatCm > 0) {
+    const offset = match === "half" ? repeatCm / 2 : 0;
+    dropCm = Math.ceil(round6((baseDropCm + offset) / repeatCm)) * repeatCm;
+  }
+
+  const strips = perimeterCm > 0 ? Math.ceil(round6(perimeterCm / roll.w)) : 0;
+  const dropsPerRoll = dropCm > 0 ? Math.max(1, Math.floor(round6(roll.l / dropCm))) : 1;
+  const rollsByStrip = strips > 0 ? Math.ceil(round6(strips / dropsPerRoll)) : 0;
+
+  // 面积校核（把门窗扣掉，按 10% 损耗）
+  const wallArea = perimeter * H;                                  // ㎡
+  const netArea = Math.max(0, wallArea - openings);                // ㎡
+  const sqmPerRoll = (roll.w / 100) * (roll.l / 100);              // ㎡
+  const rollsByArea = netArea > 0 ? Math.ceil(round6((netArea * AREA_WASTE) / sqmPerRoll)) : 0;
+
+  const rolls = Math.max(rollsByStrip, rollsByArea);
+  const paperSqm = rolls * sqmPerRoll;
+  const adhesiveKg = paperSqm > 0 ? Math.ceil(round6(paperSqm / ADHESIVE_SQM_PER_KG)) : 0;
+  const primerKg = netArea > 0 ? Math.ceil(round6(netArea / PRIMER_SQM_PER_KG)) : 0;
+  const coversSqm = strips > 0 ? strips * (roll.w / 100) * H : 0;   // 实际贴到墙上的面积
+  const cost = rolls * price;
+
+  return { L, W, H, openings, repeatCm, match, price, roll, perimeter, strips, baseDropCm, dropCm,
+           dropsPerRoll, rollsByStrip, rollsByArea, rolls, wallArea, netArea, sqmPerRoll,
+           paperSqm, adhesiveKg, primerKg, coversSqm, cost };
+}
+
+// 厘米 → "2.90 米" 这类显示
+function fmtM(cm) {
+  return (cm / 100).toFixed(2) + " 米";
+}
+
+function calc() {
+  const r = compute();
+
+  elRolls.textContent = r.rolls;
+  if (r.rolls > 0) {
+    elDetail.innerHTML =
+      (r.roll.w / 100).toFixed(2) + " 米宽 × " + (r.roll.l / 100).toFixed(1) + " 米卷 · " +
+      r.strips + " 幅 / 周长 " + r.perimeter.toFixed(1) + " 米<br>" +
+      "每幅 " + fmtM(r.dropCm) + " → 每卷 " + r.dropsPerRoll + " 幅 → " +
+      Math.ceil(round6(r.strips / r.dropsPerRoll)) + " 卷（面积校核 " + r.rollsByArea + " 卷）";
+    elExtra.innerHTML =
+      "<b>墙面积</b> " + r.wallArea.toFixed(1) + " ㎡ − 门窗 " + r.openings.toFixed(1) +
+        " = " + r.netArea.toFixed(1) + " ㎡<br>" +
+      "<b>买到的墙纸</b> " + r.paperSqm.toFixed(1) + " ㎡（" + r.rolls + " 卷 × " +
+        r.sqmPerRoll.toFixed(2) + " ㎡）<br>" +
+      "<b>能贴到墙上</b> ≈ " + r.coversSqm.toFixed(1) + " ㎡ —— 每卷只出 " + r.dropsPerRoll +
+        " 幅，其余是对花和裁边损耗<br>" +
+      "<b>胶粉</b> ≈ " + r.adhesiveKg + " 公斤（1 公斤贴 20 ㎡ 墙纸）<br>" +
+      "<b>基膜</b> ≈ " + r.primerKg + " 公斤（1 公斤刷 10 ㎡ 墙面）<br>" +
+      (r.cost > 0 ? "<b>墙纸费用</b> ≈ ¥" + Math.round(r.cost) : "");
+  } else {
+    elDetail.textContent = "请先输入有效的房间尺寸";
+    elExtra.innerHTML = "";
+  }
+
+  drawPlan(r);
+}
+
+/* ============================================================
+   四面墙展开图：把 L、W、L、W 依次摊平
+   每 0.53 米（卷宽）画一条竖线，一根竖线就是一幅
+   ============================================================ */
+function drawPlan(r) {
+  const { L, W, H } = r;
+  if (L <= 0 || W <= 0 || H <= 0) {
+    svg.setAttribute("viewBox", "0 0 400 140");
+    svg.innerHTML = '<text x="200" y="70" text-anchor="middle" fill="#94a3b8" font-size="15">' +
+                    '输入长、宽和层高后显示幅面排布</text>';
+    return;
+  }
+
+  const vbW = 680, pad = 46, maxH = 200;
+  const stripW = r.perimeter;
+  const scale = Math.min((vbW - pad * 2) / stripW, maxH / H);
+  const w = stripW * scale, h = H * scale;
+  const x0 = (vbW - w) / 2, y0 = 52;
+
+  let html = "";
+  html += '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h +
+          '" fill="#f0f9ff" stroke="#0e7490" stroke-width="2.5" rx="2"/>';
+
+  // 每幅一条竖线（幅宽 = 卷宽）
+  const stripM = r.roll.w / 100;
+  let g = '<g stroke="#7dd3fc" stroke-width="0.9">';
+  for (let d = stripM; d < stripW; d += stripM) {
+    const gx = x0 + d * scale;
+    g += '<line x1="' + gx.toFixed(1) + '" y1="' + y0 + '" x2="' + gx.toFixed(1) +
+         '" y2="' + (y0 + h) + '"/>';
+  }
+  g += '</g>';
+  html += g;
+
+  // 四面墙分界用粗虚线
+  const segs = [L, W, L, W];
+  const names = ["墙 1", "墙 2", "墙 3", "墙 4"];
+  let acc = 0;
+  for (let i = 0; i < segs.length; i++) {
+    const sx = x0 + acc * scale;
+    const sw = segs[i] * scale;
+    if (i > 0) {
+      html += '<line x1="' + sx.toFixed(1) + '" y1="' + y0 + '" x2="' + sx.toFixed(1) +
+              '" y2="' + (y0 + h) + '" stroke="#0e7490" stroke-width="1.6" stroke-dasharray="4 3"/>';
+    }
+    html += '<text x="' + (sx + sw / 2).toFixed(1) + '" y="' + (y0 + h + 18) +
+            '" text-anchor="middle" font-size="11" fill="#475569">' +
+            names[i] + ' · ' + segs[i] + ' 米</text>';
+    acc += segs[i];
+  }
+
+  // 层高标注（左侧）
+  html += '<line x1="' + (x0 - 18) + '" y1="' + y0 + '" x2="' + (x0 - 18) + '" y2="' + (y0 + h) +
+          '" stroke="#94a3b8" stroke-width="1.2"/>';
+  html += '<text x="' + (x0 - 24) + '" y="' + (y0 + h / 2) +
+          '" text-anchor="end" font-size="11" fill="#475569">' + H + ' 米</text>';
+
+  // 顶部标题：卷数、幅数、每幅长度
+  html += '<text x="' + (vbW / 2) + '" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#155e75">' +
+          r.rolls + ' 卷 · ' + r.strips + ' 幅 · 每幅 ' + (r.dropCm / 100).toFixed(2) +
+          ' 米 · 每卷 ' + r.dropsPerRoll + ' 幅</text>';
+
+  svg.setAttribute("viewBox", "0 0 " + vbW + " " + (y0 + h + 44));
+  svg.innerHTML = html;
+}
+
+/* ---------- Toast ---------- */
+let toastTimer = null;
+function showToast() {
+  const toast = $("toast");
+  toast.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+}
+
+/* ---------- 复制（带降级方案） ---------- */
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy") ? resolve() : reject(new Error("copy failed"));
+    } catch (e) { reject(e); }
+    document.body.removeChild(ta);
+  });
+}
+
+$("btnCopy").addEventListener("click", () => {
+  const r = compute();
+  const text =
+    "【墙纸用量计算结果】\n" +
+    "房间：" + r.L + " × " + r.W + " 米，层高 " + r.H + " 米，周长 " + r.perimeter.toFixed(1) + " 米\n" +
+    "卷规格：" + (r.roll.w / 100).toFixed(2) + " 米 × " + (r.roll.l / 100).toFixed(1) + " 米\n" +
+    "花距：" + (r.match === "none" || r.repeatCm <= 0 ? "不对花" :
+      r.repeatCm + " 厘米" + (r.match === "half" ? "错位对花" : "上下对花")) + "\n" +
+    "幅数：" + r.strips + " 幅 · 每幅 " + fmtM(r.dropCm) + " · 每卷 " + r.dropsPerRoll + " 幅\n" +
+    "需要买：" + r.rolls + " 卷\n" +
+    "墙纸面积：" + r.paperSqm.toFixed(1) + " ㎡（净墙面积 " + r.netArea.toFixed(1) + " ㎡）\n" +
+    "胶粉：" + r.adhesiveKg + " 公斤 · 基膜：" + r.primerKg + " 公斤" +
+    (r.cost > 0 ? "\n墙纸费用：约 ¥" + Math.round(r.cost) : "");
+  copyText(text).then(() => {
+    $("btnCopy").textContent = "✅ 已复制";
+    setTimeout(() => { $("btnCopy").textContent = "📋 复制结果"; }, 1500);
+    showToast();
+  }).catch(() => alert("当前浏览器不支持自动复制，请手动复制：\n\n" + text));
+});
+
+/* ---------- 付费弹窗 ---------- */
+$("btnPdf").addEventListener("click", () => $("payModal").classList.add("show"));
+$("modalClose").addEventListener("click", () => $("payModal").classList.remove("show"));
+$("payModal").addEventListener("click", function (e) {
+  if (e.target === this) this.classList.remove("show");
+});
+// 购买按钮：新标签页打开面包多商品页（自动发货），同时收起弹窗
+$("btnPay").addEventListener("click", () => $("payModal").classList.remove("show"));
+// 免费样张：根据访客自己填的尺寸实时生成材料清单
+$("btnSample").addEventListener("click", () => {
+  $("payModal").classList.remove("show");
+  openPrintablePdf();
+});
+
+/* ============================================================
+   PDF 生成（零依赖）：新建打印优化页面 → 用户选「另存为 PDF」
+   ============================================================ */
+function buildPdfHtml() {
+  const r = compute();
+  const today = new Date().toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric" });
+
+  const rows = [
+    ["墙纸（" + (r.roll.w / 100).toFixed(2) + " 米 × " + (r.roll.l / 100).toFixed(1) + " 米）", r.rolls + " 卷", "墙纸店"],
+    ["墙纸胶粉 / 糯米胶", "约 " + r.adhesiveKg + " 公斤", "建材店"],
+    ["基膜", "约 " + r.primerKg + " 公斤", "建材店"],
+    ["刮板 + 接缝压辊", "1 套", "五金店"],
+    ["美工刀 + 直尺", "各 1 件", "五金店"],
+    ["防尘布 + 海绵", "各 1 件", "五金店"]
+  ];
+  const rowsHtml = rows.map(x =>
+    '<tr><td>' + x[0] + '</td><td class="c">' + x[1] +
+    '</td><td class="c">' + x[2] + '</td></tr>'
+  ).join("");
+
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>墙纸材料清单</title><style>' +
+    'body{font-family:"Microsoft YaHei",Arial,sans-serif;color:#1e293b;padding:36px;max-width:760px;margin:0 auto}' +
+    'h1{font-size:22px;color:#155e75;margin:0 0 4px}' +
+    '.sub{color:#64748b;font-size:12px;margin-bottom:22px}' +
+    'h2{font-size:14px;color:#0e7490;border-left:4px solid #0e7490;padding-left:8px;margin:26px 0 10px}' +
+    'table{width:100%;border-collapse:collapse;font-size:13px}' +
+    'th,td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left}' +
+    'th{background:#f1f5f9;font-size:12px}.c{text-align:center}' +
+    '.kv{font-size:13px;margin:2px 0}.kv b{display:inline-block;width:175px;color:#475569;font-weight:600}' +
+    '.total{background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:12px 14px;margin-top:14px;font-size:13px}' +
+    '.note{font-size:11px;color:#94a3b8;margin-top:24px;border-top:1px solid #e2e8f0;padding-top:10px}' +
+    '@media print{body{padding:0}}' +
+    '</style></head><body>' +
+    '<h1>墙纸材料清单</h1>' +
+    '<div class="sub">生成时间 ' + today + ' · ' + window.location.host + '</div>' +
+
+    '<h2>你的房间</h2>' +
+    '<div class="kv"><b>尺寸</b>' + r.L + ' × ' + r.W + ' 米，层高 ' + r.H + ' 米</div>' +
+    '<div class="kv"><b>周长</b>' + r.perimeter.toFixed(1) + ' 米</div>' +
+    '<div class="kv"><b>墙面积</b>' + r.wallArea.toFixed(1) + ' ㎡（扣门窗后 ' + r.netArea.toFixed(1) + ' ㎡）</div>' +
+    '<div class="kv"><b>卷规格</b>' + (r.roll.w / 100).toFixed(2) + ' 米 × ' + (r.roll.l / 100).toFixed(1) +
+      ' 米（' + r.sqmPerRoll.toFixed(2) + ' ㎡）</div>' +
+    '<div class="kv"><b>花距</b>' + (r.match === "none" || r.repeatCm <= 0 ? '不对花' :
+      r.repeatCm + ' 厘米' + (r.match === "half" ? '错位对花' : '上下对花')) + '</div>' +
+    '<div class="kv"><b>每幅长度</b>' + fmtM(r.dropCm) + '（层高 + 10 厘米，向上取整到花距整数倍）</div>' +
+    '<div class="kv"><b>幅数</b>' + r.strips + ' 幅 · 每卷 ' + r.dropsPerRoll + ' 幅</div>' +
+    '<div class="total"><b>' + r.rolls + ' 卷</b>（' + (r.roll.w / 100).toFixed(2) + ' 米 × ' +
+      (r.roll.l / 100).toFixed(1) + ' 米墙纸）' +
+      (r.cost > 0 ? ' · 预计墙纸费用 <b>¥' + Math.round(r.cost) + '</b>' : '') + '</div>' +
+
+    '<h2>材料清单</h2>' +
+    '<table><thead><tr><th>项目</th><th class="c">数量</th><th class="c">在哪买</th></tr></thead>' +
+    '<tbody>' + rowsHtml + '</tbody></table>' +
+
+    '<h2>施工顺序</h2>' +
+    '<div class="kv">1. 刷基膜封底，完全干透再贴，腻子层起粉会粘不住。</div>' +
+    '<div class="kv">2. 在离阴角一幅宽的位置吊一条垂直基准线，第一幅对着线贴。</div>' +
+    '<div class="kv">3. 按包装说明把胶刷匀、闷够时间，再从上往下贴，用刮板从中间往两边赶气泡。</div>' +
+    '<div class="kv">4. 接缝对齐花纹，趁胶还湿用压辊压一遍。</div>' +
+    '<div class="kv">5. 最后用美工刀靠直尺裁上下边，别在贴的时候硬凑齐。</div>' +
+
+    '<div class="note">卷数已经包含「每幅向上取整到花距」和「幅数向上取整」两处损耗。' +
+    '胶粉按每公斤 20 ㎡ 墙纸估算，基膜按每公斤 10 ㎡ 墙面估算。结果仅供参考。</div>' +
+    '</body></html>';
+}
+
+function openPrintablePdf() {
+  const w = window.open("", "_blank");
+  if (!w) { alert("请允许本站弹出窗口，才能生成 PDF。"); return; }
+  w.document.open();
+  w.document.write(buildPdfHtml());
+  w.document.close();
+  w.onload = function () { w.focus(); w.print(); };
+  setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 400);
+}
+
+/* ---------- 事件绑定 ---------- */
+[inputLen, inputWid, inputHgt, inputOpen, inputRepeat, inputPrice].forEach(el => el.addEventListener("input", calc));
+[inputSize, inputMatch].forEach(el => el.addEventListener("change", calc));
+
+calc();
+</script>
+</body>
+</html>
