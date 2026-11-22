@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============================================================
+     SEO：围绕「木平台油漆计算器 / 露台防腐木刷漆需要多少升」
+     ============================================================ -->
+<title>木平台油漆计算器 – 露台防腐木要刷多少升漆？</title>
+<meta name="description" content="免费木平台计算器：输入台面长宽和栏杆长度，实时算出含损耗的木蜡油、防腐漆升数，以及木面清洗剂用量，两遍涂刷更保险。">
+<meta name="keywords" content="木平台计算器, 防腐木油漆用量, 木蜡油用量计算, 露台刷漆, 防腐木翻新, 木地板油漆">
+<link rel="canonical" href="https://zihuai2026.github.io/paint-calculator/deck-stain/zh/">
+
+<!-- hreflang：中英文木平台计算器互为替代页面 -->
+<link rel="alternate" hreflang="en" href="https://zihuai2026.github.io/paint-calculator/deck-stain/">
+<link rel="alternate" hreflang="zh-CN" href="https://zihuai2026.github.io/paint-calculator/deck-stain/zh/">
+<link rel="alternate" hreflang="x-default" href="https://zihuai2026.github.io/paint-calculator/deck-stain/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="免费木平台油漆计算器 – 升数、遍数、覆盖率一次算清">
+<meta property="og:description" content="输入台面尺寸和栏杆长度，算出木蜡油/防腐漆升数与清洗剂用量，含损耗。">
+<meta property="og:url" content="https://zihuai2026.github.io/paint-calculator/deck-stain/zh/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e7490">
+
+<!-- FAQ 结构化数据（与页面可见 FAQ 完全一致） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "一个 3.6 × 3.6 米的木平台需要多少升漆？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "台面 3.6 × 3.6 = 12.96 平方米，11 延米栏杆按每延米 1.8 平方米算约 19.8 平方米，合计 32.76 平方米。刷两遍并加 10% 损耗 = 32.76 × 2 × 1.1 ≈ 72 平方米，按每升刷 12 平方米计算需要 7 升。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1 升木蜡油可以刷多少平方？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "光滑新木面每升约 10-14 平方米，风化粗糙或多年未处理的旧木面每升只有 6-8 平方米，旧漆面重涂吸收少、可达 14 平方米以上。本计算器按 12、8、14 三档保守取值，宁多勿少。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "木平台多久需要重新刷漆？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "透明木蜡油一般 1-2 年一次，半透明漆 2-3 年，实色漆 3-5 年。台面行走面磨损最快，每年春天做滴水测试：水珠渗进去而不是挂在表面，就该重刷了。"
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   与油漆 / 地板 / 瓷砖计算器一致的视觉体系
+   ============================================================ */
+:root {
+  --primary: #0e7490;
+  --primary-dark: #155e75;
+  --primary-light: #e0f2fe;
+  --text: #1e293b;
+  --text-sub: #64748b;
+  --bg: #f4f7fa;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --ok: #059669;
+  --radius: 12px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.7;
+}
+.container { max-width: 1080px; margin: 0 auto; padding: 24px 16px 60px; }
+
+/* ---------- Header ---------- */
+header { text-align: center; margin-bottom: 28px; position: relative; }
+header h1 { font-size: 26px; color: var(--primary-dark); letter-spacing: .5px; }
+header p  { color: var(--text-sub); font-size: 14px; margin-top: 6px; }
+.header-actions {
+  display: flex; gap: 8px; align-items: center;
+  justify-content: flex-end; flex-wrap: wrap; margin-bottom: 12px;
+}
+@media (max-width: 620px) { .header-actions { justify-content: center; } }
+.nav-link, .lang-switch {
+  font-size: 13px; color: var(--primary); text-decoration: none;
+  border: 1px solid var(--primary); border-radius: 999px; padding: 3px 14px;
+  white-space: nowrap;
+}
+.nav-link:hover, .lang-switch:hover { background: var(--primary-light); }
+.nav-link.is-current { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ---------- Layout ---------- */
+.main-grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 860px) { .main-grid { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.05);
+}
+.card h2 {
+  font-size: 16px; color: var(--primary); border-left: 4px solid var(--primary);
+  padding-left: 10px; margin-bottom: 16px;
+}
+
+/* ---------- Inputs ---------- */
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+.field .hint { font-size: 12px; color: var(--text-sub); font-weight: 400; }
+.field input, .field select {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 15px; outline: none; background: #fff;
+  transition: border .2s, box-shadow .2s;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light);
+}
+.field-row { display: flex; gap: 12px; }
+.field-row .field { flex: 1; }
+.field-check {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600; margin-bottom: 14px;
+}
+.field-check input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+/* ---------- Result ---------- */
+.result-box {
+  background: linear-gradient(135deg, #f0fdfa, var(--primary-light));
+  border: 1px solid #bae6fd; border-radius: var(--radius);
+  padding: 20px; text-align: center;
+}
+.result-num { font-size: 46px; font-weight: 800; color: var(--primary-dark); line-height: 1.1; }
+.result-num small { font-size: 16px; font-weight: 600; color: var(--text-sub); }
+.result-detail { font-size: 13px; color: var(--text-sub); margin: 8px 0 14px; }
+.result-extra {
+  font-size: 12.5px; color: #334155; text-align: left;
+  background: #fff; border: 1px dashed #bae6fd; border-radius: 8px;
+  padding: 10px 12px; margin-bottom: 14px; line-height: 1.9;
+}
+.result-extra b { color: var(--primary-dark); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; padding: 11px 16px; border: none; border-radius: 8px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: background .2s, transform .1s;
+}
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-outline:hover { background: var(--primary-light); }
+.btn + .btn { margin-top: 10px; }
+.btn-outline.pdf { color: #b45309; border-color: #f59e0b; }
+.btn-outline.pdf:hover { background: #fef3c7; }
+
+/* ---------- SVG plan ---------- */
+#plan-wrap { min-height: 300px; display: flex; align-items: center; justify-content: center; }
+#plan { width: 100%; height: auto; }
+
+/* ---------- Modal ---------- */
+.modal-mask {
+  display: none; position: fixed; inset: 0;
+  background: rgba(15,23,42,.55); z-index: 100;
+  align-items: center; justify-content: center;
+}
+.modal-mask.show { display: flex; }
+.modal {
+  background: #fff; border-radius: 14px; width: 92%; max-width: 420px;
+  padding: 28px; text-align: center; position: relative; animation: pop .25s ease;
+}
+@keyframes pop { from { transform: scale(.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal h3 { color: var(--primary-dark); margin-bottom: 8px; }
+.modal .price { font-size: 34px; font-weight: 800; color: #b45309; margin: 10px 0; }
+.modal .desc { font-size: 13px; color: var(--text-sub); margin-bottom: 18px; }
+.modal-close {
+  position: absolute; top: 10px; right: 14px; border: none; background: none;
+  font-size: 22px; color: var(--text-sub); cursor: pointer;
+}
+.modal-note { font-size: 11px; color: #94a3b8; margin-top: 12px; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 48px;
+  transform: translateX(-50%) translateY(24px);
+  background: var(--card); border: 1px solid var(--border);
+  border-left: 5px solid var(--ok);
+  border-radius: 10px; padding: 12px 22px;
+  font-size: 14px; font-weight: 600; color: var(--text);
+  box-shadow: 0 8px 24px rgba(15,23,42,.15);
+  opacity: 0; pointer-events: none; z-index: 200;
+  display: flex; align-items: center; gap: 8px;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast .t-icon { font-size: 18px; }
+
+/* ---------- Affiliate ---------- */
+.affiliate { margin-top: 36px; }
+.affiliate h2 {
+  font-size: 16px; color: var(--text-sub); text-align: center; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.affiliate h2::before, .affiliate h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.goods-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 680px) { .goods-grid { grid-template-columns: 1fr; } }
+.goods-card {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; text-align: center; transition: box-shadow .2s, transform .2s;
+}
+.goods-card:hover { box-shadow: 0 6px 18px rgba(14,116,144,.12); transform: translateY(-2px); }
+.goods-img {
+  height: 120px; background: #f1f5f9; display: flex;
+  align-items: center; justify-content: center; font-size: 40px;
+}
+.goods-body { padding: 14px; }
+.goods-body .g-name { font-size: 14px; font-weight: 600; }
+.goods-body .g-price { color: #b45309; font-weight: 700; margin: 4px 0 10px; }
+.goods-body a {
+  display: block; padding: 8px; border-radius: 8px; background: #f59e0b;
+  color: #fff; font-size: 13px; font-weight: 600; text-decoration: none;
+}
+.goods-body a:hover { background: #d97706; }
+
+/* ---------- Guide content ---------- */
+.guide { margin-top: 44px; }
+.guide > h2 {
+  font-size: 22px; color: var(--primary-dark); margin-bottom: 10px;
+  padding-bottom: 10px; border-bottom: 2px solid var(--primary-light);
+}
+.guide > h3 { font-size: 17px; color: var(--primary); margin: 28px 0 12px; }
+.guide p { font-size: 14px; color: #334155; margin-bottom: 12px; }
+.guide .lead { font-size: 15px; color: var(--text-sub); margin-bottom: 20px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+.step {
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px 14px;
+}
+.step .num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--primary); color: #fff; font-size: 13px; font-weight: 700;
+  margin-bottom: 8px;
+}
+.step h4 { font-size: 14px; margin-bottom: 6px; }
+.step p { font-size: 13px; color: var(--text-sub); margin: 0; }
+.faq-item {
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; margin-bottom: 10px; background: #fff;
+}
+.faq-item h4 { font-size: 14px; color: var(--primary-dark); margin-bottom: 4px; }
+.faq-item p { font-size: 13.5px; color: #475569; margin: 0; }
+
+/* 常见尺寸对照表 */
+.tbl-wrap { overflow-x: auto; margin-bottom: 8px; }
+table.ref {
+  width: 100%; border-collapse: collapse; font-size: 13px; background: #fff;
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+}
+table.ref th, table.ref td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+table.ref th { background: #f1f5f9; font-size: 12px; color: #475569; font-weight: 600; }
+table.ref tr:last-child td { border-bottom: none; }
+table.ref td.c { text-align: center; }
+
+footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <!-- 顶部导航：工具互链（利于收录）+ 语言切换 -->
+    <div class="header-actions">
+      <a class="nav-link" href="../../">🏠 油漆计算器</a>
+      <a class="nav-link" href="../../flooring/zh/">🪵 地板计算器</a>
+      <a class="nav-link" href="../../tile/zh/">🧱 瓷砖计算器</a>
+      <a class="nav-link" href="../../drywall/zh/">🧰 石膏板计算器</a>
+      <a class="nav-link" href="../../concrete/zh/">🧮 混凝土计算器</a>
+      <a class="nav-link" href="../../wallpaper/zh/">📜 墙纸计算器</a>
+      <a class="nav-link is-current" href="./">🪚 木平台计算器</a>
+      <a class="lang-switch" href="../">English</a>
+    </div>
+    <h1>🪚 木平台油漆用量计算器</h1>
+    <p>输入台面尺寸和栏杆长度，算出木蜡油、防腐漆的升数，以及清洗剂用量</p>
+  </header>
+
+  <div class="main-grid">
+
+    <!-- ===== 输入 + 结果 ===== -->
+    <div class="card">
+      <h2>📐 台面尺寸（单位：米）</h2>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="len">台面长 <span class="hint">(米)</span></label>
+          <input type="number" id="len" min="0" step="0.1" placeholder="例如 3.6" value="3.6">
+        </div>
+        <div class="field">
+          <label for="wid">台面宽 <span class="hint">(米)</span></label>
+          <input type="number" id="wid" min="0" step="0.1" placeholder="例如 3.6" value="3.6">
+        </div>
+      </div>
+
+      <div class="field-check">
+        <input type="checkbox" id="rail" checked>
+        <label for="rail" style="margin:0">含栏杆（刷漆别漏了它）</label>
+      </div>
+
+      <div class="field">
+        <label for="railLen">栏杆长度 <span class="hint">(延米，靠墙一侧不用算)</span></label>
+        <input type="number" id="railLen" min="0" step="0.5" placeholder="例如 11" value="11">
+      </div>
+
+      <div class="field">
+        <label for="cond">木面状况 <span class="hint">(决定每升覆盖面积)</span></label>
+        <select id="cond">
+          <option value="12" selected>12 ㎡/升 — 新木面（光滑）</option>
+          <option value="8">8 ㎡/升 — 风化 / 粗糙旧木面</option>
+          <option value="14">14 ㎡/升 — 旧漆面重涂</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="coats">涂刷遍数 <span class="hint">(裸木标准两遍)</span></label>
+        <select id="coats">
+          <option value="1">1 遍 — 日常保养补涂</option>
+          <option value="2" selected>2 遍 — 裸木或换色（推荐）</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="waste">损耗率 <span class="hint">(常规 10%)</span></label>
+        <select id="waste">
+          <option value="5">5% — 方正台面、不刷栏杆</option>
+          <option value="10" selected>10% — 常规台面（推荐）</option>
+          <option value="15">15% — 栏杆密、台阶多</option>
+          <option value="20">20% — 异形 / 多层台面</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="price">每升单价 <span class="hint">(元，可不填)</span></label>
+        <input type="number" id="price" min="0" step="1" placeholder="例如 80" value="80">
+      </div>
+
+      <div class="result-box" style="margin-top:18px">
+        <div>需要油漆 / 木蜡油</div>
+        <div class="result-num"><span id="gallons">0</span><small> 升</small></div>
+        <div class="result-detail" id="detail">待计算</div>
+        <div class="result-extra" id="extra"></div>
+        <button class="btn btn-primary" id="btnCopy">📋 复制结果</button>
+        <button class="btn btn-outline pdf" id="btnPdf">⬇️ 下载材料清单 PDF</button>
+      </div>
+    </div>
+
+    <!-- ===== 实时俯视图 ===== -->
+    <div class="card">
+      <h2>🛠️ 平台俯视图</h2>
+      <div id="plan-wrap">
+        <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <p style="font-size:12px;color:var(--text-sub);text-align:center">
+        台面按比例绘制，棕色虚线为栏杆 · 尺寸变化即时重绘
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== 联盟商品位 ===== -->
+  <section class="affiliate">
+    <h2>🛒 相关工具（Amazon 联盟）</h2>
+    <div class="goods-grid">
+      <div class="goods-card">
+        <div class="goods-img">🪣</div>
+        <div class="goods-body">
+          <div class="g-name">Ready Seal 户外木器漆 / 防腐油（免底漆）</div>
+          <div class="g-price">价格以 Amazon 为准</div>
+          <a href="https://www.amazon.com/s?k=ready+seal+exterior+wood+stain+and+sealer&tag=paintcalc20-20" target="_blank" rel="nofollow sponsored">去 Amazon 查看</a>
+        </div>
+      </div>
+      <div class="goods-card">
+        <div class="goods-img">🖌️</div>
+        <div class="goods-body">
+          <div class="g-name">木蜡油专用刷 / 涂布器</div>
+          <div class="g-price">价格以 Amazon 为准</div>
+          <a href="https://www.amazon.com/s?k=deck+stain+brush+applicator+pad&tag=paintcalc20-20" target="_blank" rel="nofollow sponsored">去 Amazon 查看</a>
+        </div>
+      </div>
+      <div class="goods-card">
+        <div class="goods-img">🧼</div>
+        <div class="goods-body">
+          <div class="g-name">木面清洗剂 + 木材活化剂</div>
+          <div class="g-price">价格以 Amazon 为准</div>
+          <a href="https://www.amazon.com/s?k=deck+cleaner+and+brightener&tag=paintcalc20-20" target="_blank" rel="noopener nofollow sponsored">去 Amazon 查看</a>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub);margin-top:14px">
+      大包装木蜡油在本地建材市场按升买更划算——Amazon 适合买刷子、清洗剂和小包装。
+    </p>
+  </section>
+
+  <!-- ===== 内容区 ===== -->
+  <section class="guide">
+    <h2>木平台油漆用量怎么算</h2>
+    <p class="lead">
+      木漆按升卖，思路和刷墙一样：先算出台面加栏杆的可涂面积，乘遍数、加损耗，再除以每升覆盖面积，最后向上取整。
+      裸木特别吸漆，凭感觉买半升就动工，很容易刷到一半颜色明显变浅。
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h4>量台面</h4>
+        <p>长 × 宽。板条铺贴方向不影响面积，3.6 × 3.6 米就是 12.96 ㎡。</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h4>加栏杆</h4>
+        <p>0.9 米高的栏杆，双面加扶手、立柱，每延米约 1.8 ㎡ 可涂面。</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h4>选覆盖率</h4>
+        <p>新光滑木面约 12 ㎡/升，风化粗糙木面约 8 ㎡，旧漆面重涂可达 14 ㎡。</p>
+      </div>
+      <div class="step">
+        <span class="num">4</span>
+        <h4>乘遍数再进位</h4>
+        <p>裸木标准两遍，加 10% 损耗，除以覆盖率后按整升向上取整。</p>
+      </div>
+    </div>
+
+    <h3>常见尺寸速查表（含 11 延米栏杆 · 2 遍 · 新木面 12 ㎡/升 · 损耗 10%）</h3>
+    <div class="tbl-wrap">
+      <table class="ref">
+        <thead>
+          <tr>
+            <th>台面尺寸（米）</th>
+            <th class="c">台面</th>
+            <th class="c">含栏杆可涂面</th>
+            <th class="c">两遍 + 10% 合计</th>
+            <th class="c">升数</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>3 × 4</td><td class="c">12 ㎡</td><td class="c">31.8 ㎡</td><td class="c">70 ㎡</td><td class="c">6</td></tr>
+          <tr><td>3.6 × 3.6</td><td class="c">12.96 ㎡</td><td class="c">32.76 ㎡</td><td class="c">72 ㎡</td><td class="c">7</td></tr>
+          <tr><td>3.6 × 4.8</td><td class="c">17.28 ㎡</td><td class="c">37.08 ㎡</td><td class="c">82 ㎡</td><td class="c">7</td></tr>
+          <tr><td>4.8 × 6</td><td class="c">28.8 ㎡</td><td class="c">48.6 ㎡</td><td class="c">107 ㎡</td><td class="c">9</td></tr>
+          <tr><td>6 × 6</td><td class="c">36 ㎡</td><td class="c">55.8 ㎡</td><td class="c">123 ㎡</td><td class="c">11</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub)">
+      可涂面 = 台面（长 × 宽）+ 栏杆（11 延米 × 1.8 ㎡）；升数 = 可涂面 × 2 遍 × 1.1 ÷ 12 ㎡/升 后向上取整。
+      没有栏杆就不加栏杆一列。
+    </p>
+
+    <h3>还要准备哪些辅料</h3>
+    <table class="ref">
+      <thead>
+        <tr><th>材料</th><th class="c">经验用量</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>木面清洗剂</td><td class="c">1 升 ≈ 15 ㎡</td><td>刷漆前清洗一次，干净木面上漆更均匀、更耐磨</td></tr>
+        <tr><td>木蜡油专用刷 / 滚筒</td><td class="c">1 把</td><td>顺木纹把漆揉进板面，比普通毛刷省料均匀</td></tr>
+        <tr><td>美纹纸</td><td class="c">1 卷</td><td>贴住靠墙立面、立柱与灯具，防止刷出界</td></tr>
+      </tbody>
+    </table>
+
+    <h3>常见问题</h3>
+
+    <div class="faq-item">
+      <h4>一个 3.6 × 3.6 米的木平台需要多少升漆？</h4>
+      <p>台面 3.6 × 3.6 = 12.96 平方米，11 延米栏杆按每延米 1.8 平方米算约 19.8 平方米，合计 32.76 平方米。刷两遍并加 10% 损耗 = 32.76 × 2 × 1.1 ≈ 72 平方米，按每升刷 12 平方米计算需要 7 升。</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>1 升木蜡油可以刷多少平方？</h4>
+      <p>光滑新木面每升约 10-14 平方米，风化粗糙或多年未处理的旧木面每升只有 6-8 平方米，旧漆面重涂吸收少、可达 14 平方米以上。本计算器按 12、8、14 三档保守取值，宁多勿少。</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>木平台多久需要重新刷漆？</h4>
+      <p>透明木蜡油一般 1-2 年一次，半透明漆 2-3 年，实色漆 3-5 年。台面行走面磨损最快，每年春天做滴水测试：水珠渗进去而不是挂在表面，就该重刷了。</p>
+    </div>
+
+    <h3>相关工具</h3>
+    <p>
+      平台刷好了，屋里也别落下。用
+      <a href="../../" style="color:var(--primary);font-weight:600">油漆计算器</a>算墙面要买几桶漆，
+      再用<a href="../../flooring/zh/" style="color:var(--primary);font-weight:600">地板计算器</a>和
+      <a href="../../tile/zh/" style="color:var(--primary);font-weight:600">瓷砖计算器</a>把室内一起算完。
+    </p>
+  </section>
+
+  <footer>
+    木平台计算器 · 栏杆按每延米 1.8 ㎡（0.9 米高双面）估算 · 结果仅供参考<br>
+    作为 Amazon 联盟成员，我会从符合条件的购买中获得佣金。
+  </footer>
+</div>
+
+<!-- ===================== Toast ===================== -->
+<div class="toast" id="toast">
+  <span class="t-icon">✅</span>
+  <span>已复制，结果已保存到剪贴板</span>
+</div>
+
+<!-- ===================== 付费弹窗（面包多 · 微信/支付宝 · 自动发货） ===================== -->
+<div class="modal-mask" id="payModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">×</button>
+    <h3>📄 可打印《家装项目规划表》</h3>
+    <div class="price">¥9.9</div>
+    <p class="desc">
+      7 页 A4 可打印工作表：房间用量工作表、带预算栏的采购清单、12 步施工顺序清单、光泽度与配色指南、房间草图页。<br>
+      支持微信 / 支付宝付款，付款后立即解锁 PDF 下载链接，全自动发货，无需等待。
+    </p>
+    <a class="btn btn-primary" id="btnPay" href="https://mbd.pub/o/bread/YZaWlJhtbA==" target="_blank" rel="noopener" style="text-decoration:none">🛒 微信 / 支付宝购买 — ¥9.9</a>
+    <p style="font-size:12.5px;margin:8px 0 0;text-align:center">
+      <a href="#" id="btnSample" style="color:var(--primary);font-weight:600">先看免费样张</a>（根据你填的尺寸实时生成）
+    </p>
+    <p style="font-size:12.5px;margin:6px 0 0;text-align:center">
+      <a href="https://mbd.pub/o/bread/YZaWlJptZw==" target="_blank" rel="noopener" style="color:#b45309;font-weight:600">整屋装修？看《全屋装修预算总表》→</a>
+    </p>
+    <p class="modal-note">安全支付由面包多（mbd.pub）提供 · 购买后可随时在订单页重新下载</p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   计算逻辑：
+   1) 台面面积 = 长 × 宽
+   2) 栏杆面积 = 延米数 × 1.8 ㎡（0.9 米高，双面 + 扶手立柱）——勾选「含栏杆」时计入
+   3) 可涂面积 = 台面 + 栏杆
+   4) 升数 = 向上取整(可涂面积 × 遍数 × (1 + 损耗%) ÷ 每升覆盖面积)
+      - 先用 round6() 抹掉浮点尾差再向上取整（如 6.006000000000001）
+   5) 辅料经验值：木面清洗剂 1 升 ≈ 15 ㎡（只清洗一次）
+   6) 同步绘制「平台俯视图」，棕色虚线表示栏杆
+   ============================================================ */
+
+const $ = (id) => document.getElementById(id);
+const inputLen    = $("len");
+const inputWid    = $("wid");
+const inputRail   = $("rail");
+const inputRailLen = $("railLen");
+const inputCond   = $("cond");
+const inputCoats  = $("coats");
+const inputWaste  = $("waste");
+const inputPrice  = $("price");
+
+const elGallons = $("gallons");
+const elDetail  = $("detail");
+const elExtra   = $("extra");
+const svg       = $("plan");
+
+// 抹掉浮点尾差（避免 6.006000000000001 这类值多买一升）
+function round6(n) {
+  return Math.round(n * 1e6) / 1e6;
+}
+
+// 统一计算，供界面、复制文本与 PDF 共用
+function compute() {
+  const L = Math.max(0, parseFloat(inputLen.value) || 0);
+  const W = Math.max(0, parseFloat(inputWid.value) || 0);
+  const railOn = inputRail.checked;
+  const railLf = railOn ? Math.max(0, parseFloat(inputRailLen.value) || 0) : 0;
+  const coverage = parseFloat(inputCond.value) || 12;
+  const coats = parseFloat(inputCoats.value) || 1;
+  const waste = parseFloat(inputWaste.value) || 0;
+  const price = Math.max(0, parseFloat(inputPrice.value) || 0);
+
+  const floorArea = L * W;
+  const railArea = railLf * 1.8;               // 每延米 1.8 ㎡（0.9 米高双面）
+  const surface = floorArea + railArea;
+  const withCoats = surface * coats;
+  const withWaste = withCoats * (1 + waste / 100);
+  const liters = surface > 0 ? Math.ceil(round6(withWaste / coverage)) : 0;
+
+  // 辅料经验值
+  const cleanerL = surface > 0 ? Math.ceil(round6(surface / 15)) : 0;   // 1 升 ≈ 15 ㎡
+  const cost = liters * price;
+
+  return { L, W, railOn, railLf, coverage, coats, waste, price,
+           floorArea, railArea, surface, withCoats, withWaste, liters, cleanerL, cost };
+}
+
+function calc() {
+  const r = compute();
+
+  elGallons.textContent = r.liters;
+  if (r.surface > 0) {
+    elDetail.innerHTML =
+      "台面 " + r.floorArea.toFixed(1) + (r.railOn && r.railLf > 0 ? " + 栏杆 " + r.railArea.toFixed(1) : "") +
+      " = " + r.surface.toFixed(1) + " ㎡<br>" +
+      "× " + r.coats + " 遍 + " + r.waste + "% 损耗 = " +
+      r.withWaste.toFixed(1) + " ㎡ ÷ 每升 " + r.coverage + " ㎡";
+    elExtra.innerHTML =
+      "<b>可涂面积</b> 每遍 " + r.surface.toFixed(1) + " ㎡<br>" +
+      "<b>木面清洗剂</b> 约 " + r.cleanerL + " 升（1 升 ≈ 15 ㎡）<br>" +
+      (r.cost > 0 ? "<b>油漆费用</b> 约 ¥" + r.cost.toFixed(0) : "");
+  } else {
+    elDetail.textContent = "请填写有效的台面尺寸";
+    elExtra.innerHTML = "";
+  }
+
+  drawPlan(r);
+}
+
+/* ============================================================
+   平台俯视图：台面矩形按比例绘制，每 15 cm 画一条板条线；栏杆用棕色虚线框表示
+   ============================================================ */
+function drawPlan(r) {
+  const L = r.L, W = r.W;
+  if (L <= 0 || W <= 0) {
+    svg.setAttribute("viewBox", "0 0 400 140");
+    svg.innerHTML = '<text x="200" y="70" text-anchor="middle" fill="#94a3b8" font-size="15">' +
+                    '填写台面长和宽后显示俯视图</text>';
+    return;
+  }
+
+  const vbW = 680, maxW = 380, maxH = 210;
+  const scale = Math.min(maxW / L, maxH / W);
+  const w = L * scale, h = W * scale;
+  const x0 = (vbW - w) / 2, y0 = 62;
+
+  let html = "";
+  // 栏杆（棕色虚线框）
+  html += '<rect x="' + (x0 - 7) + '" y="' + (y0 - 7) + '" width="' + (w + 14) + '" height="' + (h + 14) +
+          '" fill="none" stroke="#92603a" stroke-width="2.4" stroke-dasharray="7 4" rx="3"/>';
+
+  // 台面板条：每 0.15 米（15 cm，标准板宽）一条竖线
+  html += '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h +
+          '" fill="#f7e3c3" stroke="#b45309" stroke-width="2" rx="2"/>';
+  let g = '<g stroke="#e2b98a" stroke-width="0.8">';
+  for (let d = 0.15; d < L; d += 0.15) {
+    const gx = x0 + d * scale;
+    g += '<line x1="' + gx.toFixed(1) + '" y1="' + y0 + '" x2="' + gx.toFixed(1) +
+         '" y2="' + (y0 + h) + '"/>';
+  }
+  g += '</g>';
+  html += g;
+
+  // 尺寸标注
+  html += '<text x="' + (x0 + w / 2).toFixed(1) + '" y="' + (y0 + h + 24) +
+          '" text-anchor="middle" font-size="12" fill="#475569">' + L + ' 米</text>';
+  html += '<text x="' + (x0 - 16) + '" y="' + (y0 + h / 2) +
+          '" text-anchor="end" font-size="12" fill="#475569">' + W + ' 米</text>';
+  if (r.railOn && r.railLf > 0) {
+    html += '<text x="' + (x0 + w / 2).toFixed(1) + '" y="' + (y0 - 14) +
+            '" text-anchor="middle" font-size="12" fill="#92603a">栏杆 · ' + r.railLf + ' 延米</text>';
+  }
+
+  // 顶部标题：升数
+  html += '<text x="' + (vbW / 2) + '" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#155e75">' +
+          r.liters + ' 升 · 台面 ' + r.floorArea.toFixed(1) + ' ㎡' +
+          (r.railOn && r.railLf > 0 ? ' + 栏杆 ' + r.railArea.toFixed(1) + ' ㎡' : '') +
+          ' · ' + r.coats + ' 遍</text>';
+
+  svg.setAttribute("viewBox", "0 0 " + vbW + " " + (y0 + h + 46));
+  svg.innerHTML = html;
+}
+
+/* ---------- Toast ---------- */
+let toastTimer = null;
+function showToast() {
+  const toast = $("toast");
+  toast.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+}
+
+/* ---------- 复制（带降级方案） ---------- */
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy") ? resolve() : reject(new Error("copy failed"));
+    } catch (e) { reject(e); }
+    document.body.removeChild(ta);
+  });
+}
+
+$("btnCopy").addEventListener("click", () => {
+  const r = compute();
+  const text =
+    "【木平台刷漆计算结果】\n" +
+    "台面：" + r.L + " × " + r.W + " 米（" + r.floorArea.toFixed(1) + " ㎡）\n" +
+    (r.railOn && r.railLf > 0 ? "栏杆：" + r.railLf + " 延米（" + r.railArea.toFixed(1) + " ㎡）\n" : "") +
+    "可涂面积：每遍 " + r.surface.toFixed(1) + " ㎡\n" +
+    "遍数：" + r.coats + " 遍，损耗：" + r.waste + "%\n" +
+    "油漆：" + r.liters + " 升（" + r.coverage + " ㎡/升）\n" +
+    "清洗剂：约 " + r.cleanerL + " 升" +
+    (r.cost > 0 ? "\n油漆费用：约 ¥" + r.cost.toFixed(0) : "");
+  copyText(text).then(() => {
+    $("btnCopy").textContent = "✅ 已复制！";
+    setTimeout(() => { $("btnCopy").textContent = "📋 复制结果"; }, 1500);
+    showToast();
+  }).catch(() => alert("当前浏览器不支持自动复制：\n\n" + text));
+});
+
+/* ---------- 付费弹窗 ---------- */
+$("btnPdf").addEventListener("click", () => $("payModal").classList.add("show"));
+$("modalClose").addEventListener("click", () => $("payModal").classList.remove("show"));
+$("payModal").addEventListener("click", function (e) {
+  if (e.target === this) this.classList.remove("show");
+});
+// 免费样张：根据访客自己填的数字生成材料清单
+$("btnSample").addEventListener("click", () => {
+  $("payModal").classList.remove("show");
+  openPrintablePdf();
+});
+
+/* ============================================================
+   PDF 生成（零依赖）：新建打印优化页面 → 用户选「另存为 PDF」
+   ============================================================ */
+function buildPdfHtml() {
+  const r = compute();
+  const today = new Date().toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric" });
+
+  const rows = [
+    ["油漆 / 木蜡油（" + r.coverage + " ㎡/升）", r.liters + " 升", "建材市场"],
+    ["木面清洗剂", r.cleanerL + " 升", "建材市场"],
+    ["木蜡油专用刷 / 涂布器", "1 把", "建材市场"],
+    ["美纹纸", "1 卷", "建材市场"]
+  ];
+  const rowsHtml = rows.map(x =>
+    '<tr><td>' + x[0] + '</td><td class="c">' + x[1] +
+    '</td><td class="c">' + x[2] + '</td></tr>'
+  ).join("");
+
+  return '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>木平台刷漆材料清单</title><style>' +
+    'body{font-family:"Microsoft YaHei",Arial,sans-serif;color:#1e293b;padding:36px;max-width:760px;margin:0 auto}' +
+    'h1{font-size:22px;color:#155e75;margin:0 0 4px}' +
+    '.sub{color:#64748b;font-size:12px;margin-bottom:22px}' +
+    'h2{font-size:14px;color:#0e7490;border-left:4px solid #0e7490;padding-left:8px;margin:26px 0 10px}' +
+    'table{width:100%;border-collapse:collapse;font-size:13px}' +
+    'th,td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left}' +
+    'th{background:#f1f5f9;font-size:12px}.c{text-align:center}' +
+    '.kv{font-size:13px;margin:2px 0}.kv b{display:inline-block;width:120px;color:#475569;font-weight:600}' +
+    '.total{background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:12px 14px;margin-top:14px;font-size:13px}' +
+    '.note{font-size:11px;color:#94a3b8;margin-top:24px;border-top:1px solid #e2e8f0;padding-top:10px}' +
+    'a{color:#0e7490}@media print{body{padding:0}a{text-decoration:none}}' +
+    '</style></head><body>' +
+    '<h1>木平台刷漆材料清单</h1>' +
+    '<div class="sub">生成日期：' + today + ' · ' + window.location.host + '</div>' +
+
+    '<h2>你的平台</h2>' +
+    '<div class="kv"><b>尺寸</b>' + r.L + ' × ' + r.W + ' 米</div>' +
+    '<div class="kv"><b>台面面积</b>' + r.floorArea.toFixed(1) + ' ㎡</div>' +
+    '<div class="kv"><b>栏杆</b>' + (r.railOn && r.railLf > 0 ? r.railLf + ' 延米 = ' + r.railArea.toFixed(1) + ' ㎡' : '未计入') + '</div>' +
+    '<div class="kv"><b>可涂面积</b>每遍 ' + r.surface.toFixed(1) + ' ㎡</div>' +
+    '<div class="kv"><b>遍数 / 损耗</b>' + r.coats + ' 遍 / +' + r.waste + '%</div>' +
+    '<div class="total"><b>' + r.liters + ' 升</b>油漆 / 木蜡油' +
+      (r.cost > 0 ? ' · 预估油漆费用 <b>¥' + r.cost.toFixed(0) + '</b>' : '') + '</div>' +
+
+    '<h2>材料清单</h2>' +
+    '<table><thead><tr><th>材料</th><th class="c">数量</th><th class="c">在哪买</th></tr></thead>' +
+    '<tbody>' + rowsHtml + '</tbody></table>' +
+
+    '<h2>施工清单</h2>' +
+    '<div class="kv">1. 先清洗、活化木面，晾干 24-48 小时再刷漆。</div>' +
+    '<div class="kv">2. 先刷栏杆——滴下来的落在台面上，最后一并刷掉。</div>' +
+    '<div class="kv">3. 每次顺木纹刷 2-3 块板，保持湿边，及时收掉积漆。</div>' +
+    '<div class="kv">4. 避开烈日直射和低于 10 ℃ 的天气。</div>' +
+    '<div class="kv">5. 两遍薄涂胜过一遍厚涂，严格按标签的重涂间隔施工。</div>' +
+
+    '<div class="note">升数按 ' + r.waste + '% 损耗、每升 ' + r.coverage + ' ㎡ 计算（除非你改过输入）。栏杆按每延米 1.8 ㎡ 估算。' +
+    '</body></html>';
+}
+
+function openPrintablePdf() {
+  const w = window.open("", "_blank");
+  if (!w) { alert("请允许本站弹出窗口，才能生成 PDF。"); return; }
+  w.document.open();
+  w.document.write(buildPdfHtml());
+  w.document.close();
+  w.onload = function () { w.focus(); w.print(); };
+  setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 400);
+}
+
+/* ---------- 事件绑定 ---------- */
+[inputLen, inputWid, inputRailLen, inputPrice].forEach(el => el.addEventListener("input", calc));
+[inputCond, inputCoats, inputWaste, inputRail].forEach(el => el.addEventListener("change", calc));
+
+calc();
+</script>
+</body>
+</html>

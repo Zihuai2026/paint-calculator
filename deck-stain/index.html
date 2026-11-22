@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============================================================
+     SEO: centered on "deck stain calculator / how much stain for a deck"
+     ============================================================ -->
+<title>Deck Stain Calculator – How Much Stain Do You Need?</title>
+<meta name="description" content="Free deck stain calculator: enter deck size and railing length to get stainable surface area and gallons of stain for one or two coats, plus deck cleaner and applicator quantities.">
+<meta name="keywords" content="deck stain calculator, how much stain for a deck, deck paint calculator, wood stain coverage, decking stain estimate">
+<link rel="canonical" href="https://zihuai2026.github.io/paint-calculator/deck-stain/">
+
+<!-- hreflang: the English and Chinese deck stain calculators are alternates of each other -->
+<link rel="alternate" hreflang="en" href="https://zihuai2026.github.io/paint-calculator/deck-stain/">
+<link rel="alternate" hreflang="zh-CN" href="https://zihuai2026.github.io/paint-calculator/deck-stain/zh/">
+<link rel="alternate" hreflang="x-default" href="https://zihuai2026.github.io/paint-calculator/deck-stain/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Deck Stain Calculator – Gallons, Coats and Coverage">
+<meta property="og:description" content="Work out how many gallons of deck stain you need for the floor and railings, with wood condition, coats and waste included.">
+<meta property="og:url" content="https://zihuai2026.github.io/paint-calculator/deck-stain/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e7490">
+
+<!-- FAQ structured data (must match the visible FAQ word for word) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much deck stain do I need for a 12x12 deck?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 12 x 12 ft deck has 144 sq ft of floor. With 36 linear feet of 3 ft railing at about 6 sq ft per linear foot, add 216 sq ft, for 360 sq ft of stainable surface. Two coats plus 10% waste is 360 x 2 x 1.1 = 792 sq ft of coverage, and at 200 sq ft per gallon that is 4 gallons."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many square feet does a gallon of deck stain cover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Plan on 150-250 sq ft per gallon for one coat on horizontal decking: about 200 sq ft on new smooth wood, about 150 sq ft on weathered or rough wood that soaks up more, and up to 250 sq ft on previously stained wood. Vertical railing boards usually cover more than walking surfaces."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should I re-stain a deck?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Transparent stains need refreshing every 1-2 years, semi-transparent stains every 2-3 years, and solid color stains every 3-5 years. Deck floors wear fastest from foot traffic and sun, so test each spring: if water soaks in instead of beading, it is time to re-stain."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   Same visual system as the paint / flooring / tile calculators
+   ============================================================ */
+:root {
+  --primary: #0e7490;
+  --primary-dark: #155e75;
+  --primary-light: #e0f2fe;
+  --text: #1e293b;
+  --text-sub: #64748b;
+  --bg: #f4f7fa;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --ok: #059669;
+  --radius: 12px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+.container { max-width: 1080px; margin: 0 auto; padding: 24px 16px 60px; }
+
+/* ---------- Header ---------- */
+header { text-align: center; margin-bottom: 28px; position: relative; }
+header h1 { font-size: 26px; color: var(--primary-dark); letter-spacing: .5px; }
+header p  { color: var(--text-sub); font-size: 14px; margin-top: 6px; }
+.header-actions {
+  display: flex; gap: 8px; align-items: center;
+  justify-content: flex-end; flex-wrap: wrap; margin-bottom: 12px;
+}
+@media (max-width: 620px) { .header-actions { justify-content: center; } }
+.nav-link, .lang-switch {
+  font-size: 13px; color: var(--primary); text-decoration: none;
+  border: 1px solid var(--primary); border-radius: 999px; padding: 3px 14px;
+  white-space: nowrap;
+}
+.nav-link:hover, .lang-switch:hover { background: var(--primary-light); }
+.nav-link.is-current { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ---------- Layout ---------- */
+.main-grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 860px) { .main-grid { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.05);
+}
+.card h2 {
+  font-size: 16px; color: var(--primary); border-left: 4px solid var(--primary);
+  padding-left: 10px; margin-bottom: 16px;
+}
+
+/* ---------- Inputs ---------- */
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+.field .hint { font-size: 12px; color: var(--text-sub); font-weight: 400; }
+.field input, .field select {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 15px; outline: none; background: #fff;
+  transition: border .2s, box-shadow .2s;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light);
+}
+.field-row { display: flex; gap: 12px; }
+.field-row .field { flex: 1; }
+.field-check {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600; margin-bottom: 14px;
+}
+.field-check input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+/* ---------- Result ---------- */
+.result-box {
+  background: linear-gradient(135deg, #f0fdfa, var(--primary-light));
+  border: 1px solid #bae6fd; border-radius: var(--radius);
+  padding: 20px; text-align: center;
+}
+.result-num { font-size: 46px; font-weight: 800; color: var(--primary-dark); line-height: 1.1; }
+.result-num small { font-size: 16px; font-weight: 600; color: var(--text-sub); }
+.result-detail { font-size: 13px; color: var(--text-sub); margin: 8px 0 14px; }
+.result-extra {
+  font-size: 12.5px; color: #334155; text-align: left;
+  background: #fff; border: 1px dashed #bae6fd; border-radius: 8px;
+  padding: 10px 12px; margin-bottom: 14px; line-height: 1.8;
+}
+.result-extra b { color: var(--primary-dark); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; padding: 11px 16px; border: none; border-radius: 8px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: background .2s, transform .1s;
+}
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-outline:hover { background: var(--primary-light); }
+.btn + .btn { margin-top: 10px; }
+.btn-outline.pdf { color: #b45309; border-color: #f59e0b; }
+.btn-outline.pdf:hover { background: #fef3c7; }
+
+/* ---------- SVG plan ---------- */
+#plan-wrap { min-height: 300px; display: flex; align-items: center; justify-content: center; }
+#plan { width: 100%; height: auto; }
+
+/* ---------- Modal ---------- */
+.modal-mask {
+  display: none; position: fixed; inset: 0;
+  background: rgba(15,23,42,.55); z-index: 100;
+  align-items: center; justify-content: center;
+}
+.modal-mask.show { display: flex; }
+.modal {
+  background: #fff; border-radius: 14px; width: 92%; max-width: 420px;
+  padding: 28px; text-align: center; position: relative; animation: pop .25s ease;
+}
+@keyframes pop { from { transform: scale(.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal h3 { color: var(--primary-dark); margin-bottom: 8px; }
+.modal .price { font-size: 34px; font-weight: 800; color: #b45309; margin: 10px 0; }
+.modal .desc { font-size: 13px; color: var(--text-sub); margin-bottom: 18px; }
+.modal-close {
+  position: absolute; top: 10px; right: 14px; border: none; background: none;
+  font-size: 22px; color: var(--text-sub); cursor: pointer;
+}
+.modal-note { font-size: 11px; color: #94a3b8; margin-top: 12px; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 48px;
+  transform: translateX(-50%) translateY(24px);
+  background: var(--card); border: 1px solid var(--border);
+  border-left: 5px solid var(--ok);
+  border-radius: 10px; padding: 12px 22px;
+  font-size: 14px; font-weight: 600; color: var(--text);
+  box-shadow: 0 8px 24px rgba(15,23,42,.15);
+  opacity: 0; pointer-events: none; z-index: 200;
+  display: flex; align-items: center; gap: 8px;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast .t-icon { font-size: 18px; }
+
+/* ---------- Affiliate ---------- */
+.affiliate { margin-top: 36px; }
+.affiliate h2 {
+  font-size: 16px; color: var(--text-sub); text-align: center; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.affiliate h2::before, .affiliate h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.goods-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 680px) { .goods-grid { grid-template-columns: 1fr; } }
+.goods-card {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; text-align: center; transition: box-shadow .2s, transform .2s;
+}
+.goods-card:hover { box-shadow: 0 6px 18px rgba(14,116,144,.12); transform: translateY(-2px); }
+.goods-img {
+  height: 120px; background: #f1f5f9; display: flex;
+  align-items: center; justify-content: center; font-size: 40px;
+}
+.goods-body { padding: 14px; }
+.goods-body .g-name { font-size: 14px; font-weight: 600; }
+.goods-body .g-price { color: #b45309; font-weight: 700; margin: 4px 0 10px; }
+.goods-body a {
+  display: block; padding: 8px; border-radius: 8px; background: #f59e0b;
+  color: #fff; font-size: 13px; font-weight: 600; text-decoration: none;
+}
+.goods-body a:hover { background: #d97706; }
+
+/* ---------- Guide content ---------- */
+.guide { margin-top: 44px; }
+.guide > h2 {
+  font-size: 22px; color: var(--primary-dark); margin-bottom: 10px;
+  padding-bottom: 10px; border-bottom: 2px solid var(--primary-light);
+}
+.guide > h3 { font-size: 17px; color: var(--primary); margin: 28px 0 12px; }
+.guide p { font-size: 14px; color: #334155; margin-bottom: 12px; }
+.guide .lead { font-size: 15px; color: var(--text-sub); margin-bottom: 20px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+.step {
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px 14px;
+}
+.step .num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--primary); color: #fff; font-size: 13px; font-weight: 700;
+  margin-bottom: 8px;
+}
+.step h4 { font-size: 14px; margin-bottom: 6px; }
+.step p { font-size: 13px; color: var(--text-sub); margin: 0; }
+.faq-item {
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; margin-bottom: 10px; background: #fff;
+}
+.faq-item h4 { font-size: 14px; color: var(--primary-dark); margin-bottom: 4px; }
+.faq-item p { font-size: 13.5px; color: #475569; margin: 0; }
+
+/* Quick reference table */
+.tbl-wrap { overflow-x: auto; margin-bottom: 8px; }
+table.ref {
+  width: 100%; border-collapse: collapse; font-size: 13px; background: #fff;
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+}
+table.ref th, table.ref td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+table.ref th { background: #f1f5f9; font-size: 12px; color: #475569; font-weight: 600; }
+table.ref tr:last-child td { border-bottom: none; }
+table.ref td.c { text-align: center; }
+
+footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <!-- Header nav: internal links between tools (helps indexing) + language switch -->
+    <div class="header-actions">
+      <a class="nav-link" href="../en/">🏠 Paint Calculator</a>
+      <a class="nav-link" href="../flooring/">🪵 Flooring Calculator</a>
+      <a class="nav-link" href="../tile/">🧱 Tile Calculator</a>
+      <a class="nav-link" href="../drywall/">🧰 Drywall Calculator</a>
+      <a class="nav-link" href="../concrete/">🧮 Concrete Calculator</a>
+      <a class="nav-link" href="../wallpaper/">📜 Wallpaper Calculator</a>
+      <a class="nav-link is-current" href="./">🪚 Deck Stain Calculator</a>
+      <a class="lang-switch" href="zh/">中文版</a>
+    </div>
+    <h1>🪚 Deck Stain Calculator</h1>
+    <p>Enter your deck size and railing length to get gallons of stain for one or two coats, plus cleaner and applicator quantities</p>
+  </header>
+
+  <div class="main-grid">
+
+    <!-- ===== Inputs + result ===== -->
+    <div class="card">
+      <h2>📐 Deck Size</h2>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="len">Length <span class="hint">(ft)</span></label>
+          <input type="number" id="len" min="0" step="0.1" placeholder="e.g. 12" value="12">
+        </div>
+        <div class="field">
+          <label for="wid">Width <span class="hint">(ft)</span></label>
+          <input type="number" id="wid" min="0" step="0.1" placeholder="e.g. 12" value="12">
+        </div>
+      </div>
+
+      <div class="field-check">
+        <input type="checkbox" id="rail" checked>
+        <label for="rail" style="margin:0">Include railings</label>
+      </div>
+
+      <div class="field">
+        <label for="railLen">Railing Length <span class="hint">(linear ft, skip sides against the house)</span></label>
+        <input type="number" id="railLen" min="0" step="1" placeholder="e.g. 36" value="36">
+      </div>
+
+      <div class="field">
+        <label for="cond">Wood Condition <span class="hint">(sets coverage per gallon)</span></label>
+        <select id="cond">
+          <option value="200" selected>200 sq ft/gal — new smooth wood</option>
+          <option value="150">150 sq ft/gal — weathered / rough wood</option>
+          <option value="250">250 sq ft/gal — previously stained (re-coat)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="coats">Number of Coats <span class="hint">(two coats on bare wood is standard)</span></label>
+        <select id="coats">
+          <option value="1">1 coat — maintenance top-up</option>
+          <option value="2" selected>2 coats — bare wood or color change (recommended)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="waste">Waste Factor <span class="hint">(10% is standard)</span></label>
+        <select id="waste">
+          <option value="5">5% — simple deck, no railing work</option>
+          <option value="10" selected>10% — standard deck (recommended)</option>
+          <option value="15">15% — lots of balusters or steps</option>
+          <option value="20">20% — complex shape / multiple levels</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="price">Price per Gallon <span class="hint">($, optional)</span></label>
+        <input type="number" id="price" min="0" step="0.01" placeholder="e.g. 40.00" value="40.00">
+      </div>
+
+      <div class="result-box" style="margin-top:18px">
+        <div>Stain You Need</div>
+        <div class="result-num"><span id="gallons">0</span><small> gallons</small></div>
+        <div class="result-detail" id="detail">Stainable surface — sq ft</div>
+        <div class="result-extra" id="extra"></div>
+        <button class="btn btn-primary" id="btnCopy">📋 Copy Result</button>
+        <button class="btn btn-outline pdf" id="btnPdf">⬇️ Download Material List PDF</button>
+      </div>
+    </div>
+
+    <!-- ===== Live deck plan ===== -->
+    <div class="card">
+      <h2>🛠️ Deck Plan</h2>
+      <div id="plan-wrap">
+        <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <p style="font-size:12px;color:var(--text-sub);text-align:center">
+        Top view of the deck: boards across the width, railing shown in brown · dimensions update in real time
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== Affiliate slots ===== -->
+  <section class="affiliate">
+    <h2>🛒 Recommended Tools (Amazon Affiliate)</h2>
+    <div class="goods-grid">
+      <div class="goods-card">
+        <div class="goods-img">🪣</div>
+        <div class="goods-body">
+          <div class="g-name">Ready Seal Exterior Wood Stain &amp; Sealer</div>
+          <div class="g-price">See price on Amazon</div>
+          <a href="https://www.amazon.com/s?k=ready+seal+exterior+wood+stain+and+sealer&tag=paintcalc20-20" target="_blank" rel="nofollow sponsored">Buy on Amazon</a>
+        </div>
+      </div>
+      <div class="goods-card">
+        <div class="goods-img">🖌️</div>
+        <div class="goods-body">
+          <div class="g-name">Deck Stain Brush / Applicator Pad</div>
+          <div class="g-price">See price on Amazon</div>
+          <a href="https://www.amazon.com/s?k=deck+stain+brush+applicator+pad&tag=paintcalc20-20" target="_blank" rel="nofollow sponsored">Buy on Amazon</a>
+        </div>
+      </div>
+      <div class="goods-card">
+        <div class="goods-img">🧼</div>
+        <div class="goods-body">
+          <div class="g-name">Deck Cleaner &amp; Brightener (Oxygenated)</div>
+          <div class="g-price">See price on Amazon</div>
+          <a href="https://www.amazon.com/s?k=deck+cleaner+and+brightener&tag=paintcalc20-20" target="_blank" rel="noopener nofollow sponsored">Buy on Amazon</a>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub);margin-top:14px">
+      5-gallon pails of stain are much cheaper per gallon at a paint store — Amazon is best
+      for brushes, cleaners, brighteners and small quantities.
+    </p>
+  </section>
+
+  <!-- ===== Guide content ===== -->
+  <section class="guide">
+    <h2>How to Work Out How Much Deck Stain You Need</h2>
+    <p class="lead">
+      Deck stain is sold by the gallon, so the job is to turn your floor and railing into a stainable
+      surface area, multiply by the number of coats, add a waste allowance, then divide by the coverage
+      of one gallon and round up. Bare wood drinks stain, so guessing by "one gallon should do it" is how
+      projects end up with a visibly lighter second half.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h4>Measure the floor</h4>
+        <p>Length times width. Board direction does not change the area: 12 × 16 ft is 192 sq ft either way.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h4>Add the railings</h4>
+        <p>A 3 ft railing has about 6 sq ft of stainable surface per linear foot — both faces plus balusters and posts.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h4>Pick the coverage</h4>
+        <p>New smooth wood ≈ 200 sq ft/gal, weathered or rough wood ≈ 150, previously stained wood ≈ 250.</p>
+      </div>
+      <div class="step">
+        <span class="num">4</span>
+        <h4>Multiply coats, round up</h4>
+        <p>Two coats on bare wood is standard. Add 10% waste, divide by coverage, and always round gallons up.</p>
+      </div>
+    </div>
+
+    <h3>Gallon Quick Reference (with 36 ft railing · 2 coats · new smooth wood · 10% waste)</h3>
+    <div class="tbl-wrap">
+      <table class="ref">
+        <thead>
+          <tr>
+            <th>Deck size</th>
+            <th class="c">Floor</th>
+            <th class="c">Surface incl. railing</th>
+            <th class="c">Total with 2 coats + 10%</th>
+            <th class="c">Gallons</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>8 × 10 ft</td><td class="c">80 sq ft</td><td class="c">296 sq ft</td><td class="c">651 sq ft</td><td class="c">4</td></tr>
+          <tr><td>10 × 10 ft</td><td class="c">100 sq ft</td><td class="c">316 sq ft</td><td class="c">695 sq ft</td><td class="c">4</td></tr>
+          <tr><td>12 × 12 ft</td><td class="c">144 sq ft</td><td class="c">360 sq ft</td><td class="c">792 sq ft</td><td class="c">4</td></tr>
+          <tr><td>12 × 16 ft</td><td class="c">192 sq ft</td><td class="c">408 sq ft</td><td class="c">898 sq ft</td><td class="c">5</td></tr>
+          <tr><td>16 × 20 ft</td><td class="c">320 sq ft</td><td class="c">536 sq ft</td><td class="c">1,179 sq ft</td><td class="c">6</td></tr>
+          <tr><td>20 × 20 ft</td><td class="c">400 sq ft</td><td class="c">616 sq ft</td><td class="c">1,355 sq ft</td><td class="c">7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub)">
+      Surface = floor (L × W) + railing (36 lin ft × 6 sq ft). Gallons = ceil(surface × 2 coats × 1.10 ÷ 200 sq ft per gallon).
+      Skip the railing column if your deck has none.
+    </p>
+
+    <h3>What Else You Will Need</h3>
+    <table class="ref">
+      <thead>
+        <tr><th>Item</th><th class="c">Rule of thumb</th><th>Why</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Deck cleaner &amp; brightener</td><td class="c">1 gal per 150 sq ft</td><td>Wash and brighten before staining; stained wood takes stain far more evenly</td></tr>
+        <tr><td>Stain brush / applicator pad</td><td class="c">1</td><td>3/8 in nap roller pads or a dedicated stain brush work the stain into the grain</td></tr>
+        <tr><td>Painter's tape</td><td class="c">1 roll</td><td>Protect house siding along the ledger board and any posts</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Frequently Asked Questions</h3>
+
+    <div class="faq-item">
+      <h4>How much deck stain do I need for a 12x12 deck?</h4>
+      <p>
+        A 12 x 12 ft deck has 144 sq ft of floor. With 36 linear feet of 3 ft railing at about 6 sq ft per
+        linear foot, add 216 sq ft, for 360 sq ft of stainable surface. Two coats plus 10% waste is
+        360 x 2 x 1.1 = 792 sq ft of coverage, and at 200 sq ft per gallon that is 4 gallons.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h4>How many square feet does a gallon of deck stain cover?</h4>
+      <p>
+        Plan on 150-250 sq ft per gallon for one coat on horizontal decking: about 200 sq ft on new smooth
+        wood, about 150 sq ft on weathered or rough wood that soaks up more, and up to 250 sq ft on
+        previously stained wood. Vertical railing boards usually cover more than walking surfaces.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h4>How often should I re-stain a deck?</h4>
+      <p>
+        Transparent stains need refreshing every 1-2 years, semi-transparent stains every 2-3 years, and
+        solid color stains every 3-5 years. Deck floors wear fastest from foot traffic and sun, so test each
+        spring: if water soaks in instead of beading, it is time to re-stain.
+      </p>
+    </div>
+
+    <h3>Related Tools</h3>
+    <p>
+      A freshly stained deck deserves a tidy room behind it. The
+      <a href="../en/" style="color:var(--primary);font-weight:600">paint calculator</a> works out the
+      gallons for your walls, and the
+      <a href="../flooring/" style="color:var(--primary);font-weight:600">flooring</a> and
+      <a href="../tile/" style="color:var(--primary);font-weight:600">tile</a> calculators finish the inside of the house.
+    </p>
+  </section>
+
+  <footer>
+    Deck Stain Calculator · Railing estimated at 6 sq ft per linear foot of 3 ft railing · Results are for reference only<br>
+    As an Amazon Associate I earn from qualifying purchases.
+  </footer>
+</div>
+
+<!-- ===================== Toast ===================== -->
+<div class="toast" id="toast">
+  <span class="t-icon">✅</span>
+  <span>Copied! Results saved to your clipboard</span>
+</div>
+
+<!-- ===================== Payment modal ===================== -->
+<div class="modal-mask" id="payModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">×</button>
+    <h3>📄 Printable Project Planner</h3>
+    <div class="price">$1.99</div>
+    <p class="desc">
+      The 7-page printable planner that pairs with this calculator: deck worksheets,
+      a shopping list with budget columns, the 12-step staining sequence,
+      a color &amp; finish guide, and a deck sketch page.<br>
+      After you order, we send a PayPal invoice (card accepted) and email the PDF
+      within 24 hours of payment.
+    </p>
+    <button class="btn btn-primary" id="btnPay">🛒 Order by Email — $1.99</button>
+    <p style="font-size:12.5px;margin:8px 0 0;text-align:center">
+      <a href="#" id="btnSample" style="color:var(--primary);font-weight:600">Preview a free sample first</a> (generated from your own numbers)
+    </p>
+    <p class="modal-note">Order email: 2549751491@qq.com · No PayPal? Just email us.</p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Deck stain calculation logic:
+   1) Floor area = length x width
+   2) Railing area = linear feet x 6 sq ft (3 ft railing, both faces
+      plus balusters and posts) - only when "Include railings" is checked
+   3) Stainable surface = floor + railing
+   4) Gallons = ceil(surface x coats x (1 + waste%) / coverage per gallon)
+      - round6() first to strip float tails before ceiling
+   5) Extras by rule of thumb: cleaner 1 gal per 150 sq ft (washed once)
+   6) Live top-view plan with deck boards and railing drawn to scale
+   ============================================================ */
+
+const $ = (id) => document.getElementById(id);
+const inputLen    = $("len");
+const inputWid    = $("wid");
+const inputRail   = $("rail");
+const inputRailLen = $("railLen");
+const inputCond   = $("cond");
+const inputCoats  = $("coats");
+const inputWaste  = $("waste");
+const inputPrice  = $("price");
+
+const elGallons = $("gallons");
+const elDetail  = $("detail");
+const elExtra   = $("extra");
+const svg       = $("plan");
+
+// Strip float rounding tails (e.g. 6.006000000000001) before ceiling
+function round6(n) {
+  return Math.round(n * 1e6) / 1e6;
+}
+
+// Single computation, shared by UI, copy text and PDF
+function compute() {
+  const L = Math.max(0, parseFloat(inputLen.value) || 0);
+  const W = Math.max(0, parseFloat(inputWid.value) || 0);
+  const railOn = inputRail.checked;
+  const railLf = railOn ? Math.max(0, parseFloat(inputRailLen.value) || 0) : 0;
+  const coverage = parseFloat(inputCond.value) || 200;
+  const coats = parseFloat(inputCoats.value) || 1;
+  const waste = parseFloat(inputWaste.value) || 0;
+  const price = Math.max(0, parseFloat(inputPrice.value) || 0);
+
+  const floorArea = L * W;
+  const railArea = railLf * 6;                 // 6 sq ft per linear ft of 3 ft railing
+  const surface = floorArea + railArea;
+  const withCoats = surface * coats;
+  const withWaste = withCoats * (1 + waste / 100);
+  const gallons = surface > 0 ? Math.ceil(round6(withWaste / coverage)) : 0;
+
+  // Rule-of-thumb extras
+  const cleanerGal = surface > 0 ? Math.ceil(round6(surface / 150)) : 0;  // 1 gal per 150 sq ft
+  const cost = gallons * price;
+
+  return { L, W, railOn, railLf, coverage, coats, waste, price,
+           floorArea, railArea, surface, withCoats, withWaste, gallons, cleanerGal, cost };
+}
+
+function calc() {
+  const r = compute();
+
+  elGallons.textContent = r.gallons;
+  if (r.surface > 0) {
+    elDetail.innerHTML =
+      "Floor " + r.floorArea.toFixed(0) + (r.railOn && r.railLf > 0 ? " + railing " + r.railArea.toFixed(0) : "") +
+      " = " + r.surface.toFixed(0) + " sq ft<br>" +
+      "× " + r.coats + " coat" + (r.coats === 1 ? "" : "s") + " + " + r.waste + "% waste = " +
+      r.withWaste.toFixed(0) + " sq ft ÷ " + r.coverage + " sq ft per gallon";
+    elExtra.innerHTML =
+      "<b>Stainable surface</b> " + r.surface.toFixed(0) + " sq ft per coat<br>" +
+      "<b>Deck cleaner</b> ≈ " + r.cleanerGal + " gal (1 gal per 150 sq ft)<br>" +
+      (r.cost > 0 ? "<b>Stain cost</b> ≈ $" + r.cost.toFixed(2) : "");
+  } else {
+    elDetail.textContent = "Please enter a valid deck size";
+    elExtra.innerHTML = "";
+  }
+
+  drawPlan(r);
+}
+
+/* ============================================================
+   Deck plan (top view): deck rectangle to scale, deck boards as
+   vertical lines every 6 in, railing drawn as a brown dashed border
+   ============================================================ */
+function drawPlan(r) {
+  const L = r.L, W = r.W;
+  if (L <= 0 || W <= 0) {
+    svg.setAttribute("viewBox", "0 0 400 140");
+    svg.innerHTML = '<text x="200" y="70" text-anchor="middle" fill="#94a3b8" font-size="15">' +
+                    'Enter deck length and width to see the plan</text>';
+    return;
+  }
+
+  const vbW = 680, pad = 70, maxW = 380, maxH = 210;
+  const scale = Math.min(maxW / L, maxH / W);
+  const w = L * scale, h = W * scale;
+  const x0 = (vbW - w) / 2, y0 = 62;
+
+  let html = "";
+  // Railing border (brown, dashed) around the whole deck
+  html += '<rect x="' + (x0 - 7) + '" y="' + (y0 - 7) + '" width="' + (w + 14) + '" height="' + (h + 14) +
+          '" fill="none" stroke="#92603a" stroke-width="2.4" stroke-dasharray="7 4" rx="3"/>';
+
+  // Deck floor boards: vertical lines every 6 in
+  html += '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h +
+          '" fill="#f7e3c3" stroke="#b45309" stroke-width="2" rx="2"/>';
+  let g = '<g stroke="#e2b98a" stroke-width="0.8">';
+  for (let d = 0.5; d < L; d += 0.5) {
+    const gx = x0 + d * scale;
+    g += '<line x1="' + gx.toFixed(1) + '" y1="' + y0 + '" x2="' + gx.toFixed(1) +
+         '" y2="' + (y0 + h) + '"/>';
+  }
+  g += '</g>';
+  html += g;
+
+  // Dimension labels
+  html += '<text x="' + (x0 + w / 2).toFixed(1) + '" y="' + (y0 + h + 24) +
+          '" text-anchor="middle" font-size="12" fill="#475569">' + L + ' ft</text>';
+  html += '<text x="' + (x0 - 16) + '" y="' + (y0 + h / 2) +
+          '" text-anchor="end" font-size="12" fill="#475569">' + W + ' ft</text>';
+  if (r.railOn && r.railLf > 0) {
+    html += '<text x="' + (x0 + w / 2).toFixed(1) + '" y="' + (y0 - 14) +
+            '" text-anchor="middle" font-size="12" fill="#92603a">Railing · ' + r.railLf + ' lin ft</text>';
+  }
+
+  // Title: gallons
+  html += '<text x="' + (vbW / 2) + '" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#155e75">' +
+          r.gallons + ' gallon' + (r.gallons === 1 ? "" : "s") + ' of stain · ' +
+          r.floorArea.toFixed(0) + ' sq ft floor' +
+          (r.railOn && r.railLf > 0 ? ' + ' + r.railArea.toFixed(0) + ' sq ft railing' : '') +
+          ' · ' + r.coats + ' coat' + (r.coats === 1 ? "" : "s") + '</text>';
+
+  svg.setAttribute("viewBox", "0 0 " + vbW + " " + (y0 + h + 46));
+  svg.innerHTML = html;
+}
+
+/* ---------- Toast ---------- */
+let toastTimer = null;
+function showToast() {
+  const toast = $("toast");
+  toast.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+}
+
+/* ---------- Copy (with fallback) ---------- */
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy") ? resolve() : reject(new Error("copy failed"));
+    } catch (e) { reject(e); }
+    document.body.removeChild(ta);
+  });
+}
+
+$("btnCopy").addEventListener("click", () => {
+  const r = compute();
+  const text =
+    "[Deck Stain Calculation Result]\n" +
+    "Deck: " + r.L + " x " + r.W + " ft (" + r.floorArea.toFixed(0) + " sq ft floor)\n" +
+    (r.railOn && r.railLf > 0 ? "Railing: " + r.railLf + " lin ft (" + r.railArea.toFixed(0) + " sq ft)\n" : "") +
+    "Stainable surface: " + r.surface.toFixed(0) + " sq ft per coat\n" +
+    "Coats: " + r.coats + ", waste: " + r.waste + "%\n" +
+    "Stain: " + r.gallons + " gallons (" + r.coverage + " sq ft/gal)\n" +
+    "Cleaner: about " + r.cleanerGal + " gallons" +
+    (r.cost > 0 ? "\nStain cost: $" + r.cost.toFixed(2) : "");
+  copyText(text).then(() => {
+    $("btnCopy").textContent = "✅ Copied!";
+    setTimeout(() => { $("btnCopy").textContent = "📋 Copy Result"; }, 1500);
+    showToast();
+  }).catch(() => alert("Your browser doesn't support auto copy:\n\n" + text));
+});
+
+/* ---------- Payment modal ---------- */
+$("btnPdf").addEventListener("click", () => $("payModal").classList.add("show"));
+$("modalClose").addEventListener("click", () => $("payModal").classList.remove("show"));
+$("payModal").addEventListener("click", function (e) {
+  if (e.target === this) this.classList.remove("show");
+});
+// Order button: copies the order address, then a PayPal invoice is sent
+// and the PDF is delivered by email.
+$("btnPay").addEventListener("click", () => {
+  const email = "2549751491@qq.com";
+  const subject = "Order: Printable Project Planner ($1.99)";
+  const body =
+    "Hi, I'd like to order the Printable Project Planner ($1.99).\n\n" +
+    "My PayPal email (to receive the invoice): \n\n" +
+    "Ordered from: " + window.location.href;
+
+  copyText(email).catch(() => {});
+
+  let box = $("orderHint");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "orderHint";
+    box.style.cssText =
+      "margin-top:12px;padding:12px 14px;border:1px solid #d7e0e5;border-radius:10px;" +
+      "background:#f8fafb;text-align:left;font-size:13px;line-height:1.75;color:#334155";
+    box.innerHTML =
+      "<b>Order address copied:</b> <code style=\"background:#fff;padding:1px 6px;" +
+      "border:1px solid #d7e0e5;border-radius:5px;font-size:12.5px\">" + email + "</code><br>" +
+      "1) Email me a short note with the PayPal address you want the invoice sent to. " +
+      "2) I reply with a $1.99 PayPal invoice — card accepted, no PayPal account needed. " +
+      "3) The PDF lands in your inbox within 24 hours of payment.<br>" +
+      "<a id=\"orderMailLink\" style=\"color:var(--primary);font-weight:600\">" +
+      "Open this email in your mail app →</a>";
+    $("payModal").querySelector(".modal").appendChild(box);
+    $("orderMailLink").href =
+      "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+  box.style.display = "block";
+});
+// Free sample: generates the material list from the visitor's own numbers
+$("btnSample").addEventListener("click", () => {
+  $("payModal").classList.remove("show");
+  openPrintablePdf();
+});
+
+/* ============================================================
+   PDF generator (zero dependency): opens a print-optimized page
+   and the visitor saves it as PDF
+   ============================================================ */
+function buildPdfHtml() {
+  const r = compute();
+  const today = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+  const rows = [
+    ["Deck stain (" + r.coverage + " sq ft/gal)", r.gallons + " gallons", "Paint store"],
+    ["Deck cleaner &amp; brightener", r.cleanerGal + " gallons", "Paint store"],
+    ["Stain brush / applicator pad", "1", "Paint store"],
+    ["Painter's tape", "1 roll", "Paint store"]
+  ];
+  const rowsHtml = rows.map(x =>
+    '<tr><td>' + x[0] + '</td><td class="c">' + x[1] +
+    '</td><td class="c">' + x[2] + '</td></tr>'
+  ).join("");
+
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Deck Stain Material List</title><style>' +
+    'body{font-family:"Segoe UI",Arial,sans-serif;color:#1e293b;padding:36px;max-width:760px;margin:0 auto}' +
+    'h1{font-size:22px;color:#155e75;margin:0 0 4px}' +
+    '.sub{color:#64748b;font-size:12px;margin-bottom:22px}' +
+    'h2{font-size:14px;color:#0e7490;border-left:4px solid #0e7490;padding-left:8px;margin:26px 0 10px}' +
+    'table{width:100%;border-collapse:collapse;font-size:13px}' +
+    'th,td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left}' +
+    'th{background:#f1f5f9;font-size:12px}.c{text-align:center}' +
+    '.kv{font-size:13px;margin:2px 0}.kv b{display:inline-block;width:175px;color:#475569;font-weight:600}' +
+    '.total{background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:12px 14px;margin-top:14px;font-size:13px}' +
+    '.note{font-size:11px;color:#94a3b8;margin-top:24px;border-top:1px solid #e2e8f0;padding-top:10px}' +
+    'a{color:#0e7490}@media print{body{padding:0}a{text-decoration:none}}' +
+    '</style></head><body>' +
+    '<h1>Deck Stain Material List</h1>' +
+    '<div class="sub">Generated ' + today + ' · ' + window.location.host + '</div>' +
+
+    '<h2>Your deck</h2>' +
+    '<div class="kv"><b>Dimensions</b>' + r.L + ' × ' + r.W + ' ft</div>' +
+    '<div class="kv"><b>Floor area</b>' + r.floorArea.toFixed(0) + ' sq ft</div>' +
+    '<div class="kv"><b>Railing</b>' + (r.railOn && r.railLf > 0 ? r.railLf + ' lin ft = ' + r.railArea.toFixed(0) + ' sq ft' : 'not included') + '</div>' +
+    '<div class="kv"><b>Stainable surface</b>' + r.surface.toFixed(0) + ' sq ft per coat</div>' +
+    '<div class="kv"><b>Coats / waste</b>' + r.coats + ' coat(s) / +' + r.waste + '%</div>' +
+    '<div class="total"><b>' + r.gallons + ' gallons</b> of deck stain' +
+      (r.cost > 0 ? ' · estimated stain cost <b>$' + r.cost.toFixed(2) + '</b>' : '') + '</div>' +
+
+    '<h2>Material list</h2>' +
+    '<table><thead><tr><th>Item</th><th class="c">Quantity</th><th class="c">Where to buy</th></tr></thead>' +
+    '<tbody>' + rowsHtml + '</tbody></table>' +
+
+    '<h2>Staining checklist</h2>' +
+    '<div class="kv">1. Clean and brighten the wood, then let it dry 24-48 hours.</div>' +
+    '<div class="kv">2. Stain the railings first — drips land on the floor and blend in later.</div>' +
+    '<div class="kv">3. Work 2-3 boards at a time and keep a wet edge; back-brush puddles.</div>' +
+    '<div class="kv">4. Avoid direct sun and temperatures below 50 °F (10 °C).</div>' +
+    '<div class="kv">5. Two thin coats beat one thick coat; respect the label recoat time.</div>' +
+
+    '<div class="note">Gallon count assumes ' + r.waste + '% waste and ' + r.coverage +
+    ' sq ft per gallon unless you changed the inputs. Railing estimated at 6 sq ft per linear foot.' +
+    '</body></html>';
+}
+
+function openPrintablePdf() {
+  const w = window.open("", "_blank");
+  if (!w) { alert("Please allow pop-ups for this site to generate the PDF."); return; }
+  w.document.open();
+  w.document.write(buildPdfHtml());
+  w.document.close();
+  w.onload = function () { w.focus(); w.print(); };
+  setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 400);
+}
+
+/* ---------- Event binding ---------- */
+[inputLen, inputWid, inputRailLen, inputPrice].forEach(el => el.addEventListener("input", calc));
+[inputCond, inputCoats, inputWaste, inputRail].forEach(el => el.addEventListener("change", calc));
+
+calc();
+</script>
+</body>
+</html>
