@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============================================================
+     SEO：围绕「保温棉用量计算器 / 隔热棉计算器 / 需要买几卷保温棉」
+     ============================================================ -->
+<title>保温棉用量计算器 – 墙体保温棉需要买几卷？</title>
+<meta name="description" content="免费保温棉计算器：输入房间长宽和层高，实时算出墙面与顶面面积、含损耗的保温棉卷数，以及防潮膜用量和材料费用。">
+<meta name="keywords" content="保温棉计算器, 隔热棉计算器, 保温棉用量, 需要多少保温棉, 玻璃棉卷毡, 防潮膜用量">
+<link rel="canonical" href="https://zihuai2026.github.io/paint-calculator/insulation/zh/">
+
+<!-- hreflang：中英文保温棉计算器互为替代页面 -->
+<link rel="alternate" hreflang="en" href="https://zihuai2026.github.io/paint-calculator/insulation/">
+<link rel="alternate" hreflang="zh-CN" href="https://zihuai2026.github.io/paint-calculator/insulation/zh/">
+<link rel="alternate" hreflang="x-default" href="https://zihuai2026.github.io/paint-calculator/insulation/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="免费保温棉计算器 – 卷数、防潮膜、费用一次算清">
+<meta property="og:description" content="输入房间尺寸，算出保温棉卷数与防潮膜用量，含损耗。">
+<meta property="og:url" content="https://zihuai2026.github.io/paint-calculator/insulation/zh/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e7490">
+
+<!-- FAQ 结构化数据（与页面可见 FAQ 完全一致） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "一间房间需要多少保温棉？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "5 × 4 米、层高 2.8 米的房间：墙面 2 × (5+4) × 2.8 = 50.4 平方米，顶面 20 平方米，合计 70.4 平方米。扣掉门窗约 6 平方米后是 64.4 平方米，加 10% 损耗为 70.84 平方米，再除以每卷 6 平方米的玻璃棉卷毡，需要 12 卷。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "玻璃棉、岩棉还是挤塑板？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "玻璃棉卷毡轻、好裁、便宜，适合吊顶和轻钢龙骨隔墙；岩棉密度高，防火和隔音更好，适合外墙和设备间；挤塑板（XPS）抗压防水，适合屋面、地暖和地下室外墙。先看使用部位，再比导热系数和防火等级。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "门窗面积要扣掉吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "要扣，门窗位置不铺棉。但裁切、搭接和异形部位都会产生边角料，所以保留 10% 损耗是必要的。标准门约 1.9 平方米、窗约 1.2~1.5 平方米，一门一窗合计约 3.1 平方米。"
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   与油漆 / 地板 / 瓷砖计算器一致的视觉体系
+   ============================================================ */
+:root {
+  --primary: #0e7490;
+  --primary-dark: #155e75;
+  --primary-light: #e0f2fe;
+  --text: #1e293b;
+  --text-sub: #64748b;
+  --bg: #f4f7fa;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --ok: #059669;
+  --radius: 12px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.7;
+}
+.container { max-width: 1080px; margin: 0 auto; padding: 24px 16px 60px; }
+
+/* ---------- Header ---------- */
+header { text-align: center; margin-bottom: 28px; position: relative; }
+header h1 { font-size: 26px; color: var(--primary-dark); letter-spacing: .5px; }
+header p  { color: var(--text-sub); font-size: 14px; margin-top: 6px; }
+.header-actions {
+  display: flex; gap: 8px; align-items: center;
+  justify-content: flex-end; flex-wrap: wrap; margin-bottom: 12px;
+}
+@media (max-width: 620px) { .header-actions { justify-content: center; } }
+.nav-link, .lang-switch {
+  font-size: 13px; color: var(--primary); text-decoration: none;
+  border: 1px solid var(--primary); border-radius: 999px; padding: 3px 14px;
+  white-space: nowrap;
+}
+.nav-link:hover, .lang-switch:hover { background: var(--primary-light); }
+.nav-link.is-current { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ---------- Layout ---------- */
+.main-grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 860px) { .main-grid { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.05);
+}
+.card h2 {
+  font-size: 16px; color: var(--primary); border-left: 4px solid var(--primary);
+  padding-left: 10px; margin-bottom: 16px;
+}
+
+/* ---------- Inputs ---------- */
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+.field .hint { font-size: 12px; color: var(--text-sub); font-weight: 400; }
+.field input, .field select {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 15px; outline: none; background: #fff;
+  transition: border .2s, box-shadow .2s;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light);
+}
+.field-row { display: flex; gap: 12px; }
+.field-row .field { flex: 1; }
+.field-check {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600; margin-bottom: 14px;
+}
+.field-check input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+/* ---------- Result ---------- */
+.result-box {
+  background: linear-gradient(135deg, #f0fdfa, var(--primary-light));
+  border: 1px solid #bae6fd; border-radius: var(--radius);
+  padding: 20px; text-align: center;
+}
+.result-num { font-size: 46px; font-weight: 800; color: var(--primary-dark); line-height: 1.1; }
+.result-num small { font-size: 16px; font-weight: 600; color: var(--text-sub); }
+.result-detail { font-size: 13px; color: var(--text-sub); margin: 8px 0 14px; }
+.result-extra {
+  font-size: 12.5px; color: #334155; text-align: left;
+  background: #fff; border: 1px dashed #bae6fd; border-radius: 8px;
+  padding: 10px 12px; margin-bottom: 14px; line-height: 1.9;
+}
+.result-extra b { color: var(--primary-dark); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; padding: 11px 16px; border: none; border-radius: 8px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: background .2s, transform .1s;
+}
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-outline:hover { background: var(--primary-light); }
+.btn + .btn { margin-top: 10px; }
+.btn-outline.pdf { color: #b45309; border-color: #f59e0b; }
+.btn-outline.pdf:hover { background: #fef3c7; }
+
+/* ---------- SVG plan ---------- */
+#plan-wrap { min-height: 300px; display: flex; align-items: center; justify-content: center; }
+#plan { width: 100%; height: auto; }
+
+/* ---------- Modal ---------- */
+.modal-mask {
+  display: none; position: fixed; inset: 0;
+  background: rgba(15,23,42,.55); z-index: 100;
+  align-items: center; justify-content: center;
+}
+.modal-mask.show { display: flex; }
+.modal {
+  background: #fff; border-radius: 14px; width: 92%; max-width: 420px;
+  padding: 28px; text-align: center; position: relative; animation: pop .25s ease;
+}
+@keyframes pop { from { transform: scale(.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal h3 { color: var(--primary-dark); margin-bottom: 8px; }
+.modal .price { font-size: 34px; font-weight: 800; color: #b45309; margin: 10px 0; }
+.modal .desc { font-size: 13px; color: var(--text-sub); margin-bottom: 18px; }
+.modal-close {
+  position: absolute; top: 10px; right: 14px; border: none; background: none;
+  font-size: 22px; color: var(--text-sub); cursor: pointer;
+}
+.modal-note { font-size: 11px; color: #94a3b8; margin-top: 12px; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 48px;
+  transform: translateX(-50%) translateY(24px);
+  background: var(--card); border: 1px solid var(--border);
+  border-left: 5px solid var(--ok);
+  border-radius: 10px; padding: 12px 22px;
+  font-size: 14px; font-weight: 600; color: var(--text);
+  box-shadow: 0 8px 24px rgba(15,23,42,.15);
+  opacity: 0; pointer-events: none; z-index: 200;
+  display: flex; align-items: center; gap: 8px;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast .t-icon { font-size: 18px; }
+
+/* ---------- Affiliate ---------- */
+.affiliate { margin-top: 36px; }
+.affiliate h2 {
+  font-size: 16px; color: var(--text-sub); text-align: center; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.affiliate h2::before, .affiliate h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.goods-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 680px) { .goods-grid { grid-template-columns: 1fr; } }
+.goods-card {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; text-align: center; transition: box-shadow .2s, transform .2s;
+}
+.goods-card:hover { box-shadow: 0 6px 18px rgba(14,116,144,.12); transform: translateY(-2px); }
+.goods-img {
+  height: 120px; background: #f1f5f9; display: flex;
+  align-items: center; justify-content: center; font-size: 40px;
+}
+.goods-body { padding: 14px; }
+.goods-body .g-name { font-size: 14px; font-weight: 600; }
+.goods-body .g-price { color: #b45309; font-weight: 700; margin: 4px 0 10px; }
+.goods-body a {
+  display: block; padding: 8px; border-radius: 8px; background: #f59e0b;
+  color: #fff; font-size: 13px; font-weight: 600; text-decoration: none;
+}
+.goods-body a:hover { background: #d97706; }
+
+/* ---------- Guide content ---------- */
+.guide { margin-top: 44px; }
+.guide > h2 {
+  font-size: 22px; color: var(--primary-dark); margin-bottom: 10px;
+  padding-bottom: 10px; border-bottom: 2px solid var(--primary-light);
+}
+.guide > h3 { font-size: 17px; color: var(--primary); margin: 28px 0 12px; }
+.guide p { font-size: 14px; color: #334155; margin-bottom: 12px; }
+.guide .lead { font-size: 15px; color: var(--text-sub); margin-bottom: 20px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+.step {
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px 14px;
+}
+.step .num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--primary); color: #fff; font-size: 13px; font-weight: 700;
+  margin-bottom: 8px;
+}
+.step h4 { font-size: 14px; margin-bottom: 6px; }
+.step p { font-size: 13px; color: var(--text-sub); margin: 0; }
+.faq-item {
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; margin-bottom: 10px; background: #fff;
+}
+.faq-item h4 { font-size: 14px; color: var(--primary-dark); margin-bottom: 4px; }
+.faq-item p { font-size: 13.5px; color: #475569; margin: 0; }
+
+/* 常见尺寸对照表 */
+.tbl-wrap { overflow-x: auto; margin-bottom: 8px; }
+table.ref {
+  width: 100%; border-collapse: collapse; font-size: 13px; background: #fff;
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+}
+table.ref th, table.ref td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+table.ref th { background: #f1f5f9; font-size: 12px; color: #475569; font-weight: 600; }
+table.ref tr:last-child td { border-bottom: none; }
+table.ref td.c { text-align: center; }
+
+footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <!-- 顶部导航：各工具互链（利于收录）+ 语言切换 -->
+    <div class="header-actions">
+      <a class="nav-link" href="../../">🏠 油漆计算器</a>
+      <a class="nav-link" href="../../flooring/zh/">🪵 地板计算器</a>
+      <a class="nav-link" href="../../tile/zh/">🧱 瓷砖计算器</a>
+      <a class="nav-link" href="../../drywall/zh/">🧰 石膏板计算器</a>
+      <a class="nav-link" href="../../concrete/zh/">🧮 混凝土计算器</a>
+      <a class="nav-link" href="../../wallpaper/zh/">📜 墙纸计算器</a>
+      <a class="nav-link" href="../../deck-stain/zh/">🪚 木平台计算器</a>
+      <a class="nav-link is-current" href="./">🌡️ 保温棉计算器</a>
+      <a class="lang-switch" href="../">English</a>
+    </div>
+    <h1>🌡️ 保温棉用量计算器</h1>
+    <p>输入房间尺寸和层高，算出保温棉卷数，以及防潮膜用量和材料费用</p>
+  </header>
+
+  <div class="main-grid">
+
+    <!-- ===== 输入 + 结果 ===== -->
+    <div class="card">
+      <h2>📐 房间尺寸（单位：米）</h2>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="len">房间长 <span class="hint">(米)</span></label>
+          <input type="number" id="len" min="0" step="0.1" placeholder="例如 5" value="5">
+        </div>
+        <div class="field">
+          <label for="wid">房间宽 <span class="hint">(米)</span></label>
+          <input type="number" id="wid" min="0" step="0.1" placeholder="例如 4" value="4">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="hgt">层高 <span class="hint">(米)</span></label>
+        <input type="number" id="hgt" min="0" step="0.1" placeholder="例如 2.8" value="2.8">
+      </div>
+
+      <div class="field-check">
+        <input type="checkbox" id="attic" checked>
+        <label for="attic" style="margin:0">含顶面（吊顶 / 阁楼面）</label>
+      </div>
+
+      <div class="field">
+        <label for="open">门窗面积 <span class="hint">(㎡，需扣除)</span></label>
+        <input type="number" id="open" min="0" step="0.1" placeholder="例如 6" value="6">
+      </div>
+
+      <div class="field">
+        <label for="cover">每卷覆盖面积 <span class="hint">(㎡，以商品页标注为准)</span></label>
+        <input type="number" id="cover" min="0" step="0.1" placeholder="例如 6" value="6">
+        <p style="font-size:12px;color:var(--text-sub);margin-top:4px">
+          常见玻璃棉卷毡约 1.2 × 5 米 ≈ 6 ㎡/卷；袋装棉填料商品页会直接标注每袋覆盖多少平方米，填那个数即可。
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="waste">损耗率 <span class="hint">(常规 10%)</span></label>
+        <select id="waste">
+          <option value="5">5% — 方正无遮挡的墙</option>
+          <option value="10" selected>10% — 常规房间（推荐）</option>
+          <option value="15">15% — 门窗、线盒较多</option>
+          <option value="20">20% — 异形结构、裁切多</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="price">每卷单价 <span class="hint">(元，可不填)</span></label>
+        <input type="number" id="price" min="0" step="0.01" placeholder="例如 60" value="60">
+      </div>
+
+      <div class="result-box" style="margin-top:18px">
+        <div>需要保温棉</div>
+        <div class="result-num"><span id="rolls">0</span><small> 卷</small></div>
+        <div class="result-detail" id="detail">待计算</div>
+        <div class="result-extra" id="extra"></div>
+        <button class="btn btn-primary" id="btnCopy">📋 复制结果</button>
+        <button class="btn btn-outline pdf" id="btnPdf">⬇️ 下载材料清单 PDF</button>
+      </div>
+    </div>
+
+    <!-- ===== 实时展开图 ===== -->
+    <div class="card">
+      <h2>🖼️ 四面墙展开图</h2>
+      <div id="plan-wrap">
+        <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <p style="font-size:12px;color:var(--text-sub);text-align:center">
+        四面墙依次摊平，每 40 厘米一条龙骨分割线 · 尺寸变化即时重绘
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== 联盟商品位 ===== -->
+  <section class="affiliate">
+    <h2>🛒 相关工具（Amazon 联盟）</h2>
+    <div class="goods-grid">
+      <div class="goods-card">
+        <div class="goods-img">🛡️</div>
+        <div class="goods-body">
+          <div class="g-name">铝箔反射隔热膜卷材（Radiant Barrier）</div>
+          <div class="g-price">价格以 Amazon 为准</div>
+          <a href="https://www.amazon.com/s?k=reflectix+reflective+foil+insulation+roll&tag=paintcalc20-20" target="_blank" rel="nofollow sponsored">去 Amazon 查看</a>
+        </div>
+      </div>
+      <div class="goods-card">
+        <div class="goods-img">🧴</div>
+        <div class="goods-body">
+          <div class="g-name">发泡填缝剂（缝隙密封，铺棉前先做）</div>
+          <div class="g-price">价格以 Amazon 为准</div>
+          <a href="https://www.amazon.com/s?k=spray+foam+gap+filler+sealant&tag=paintcalc20-20" target="_blank" rel="nofollow sponsored">去 Amazon 查看</a>
+        </div>
+      </div>
+      <div class="goods-card">
+        <div class="goods-img">🔪</div>
+        <div class="goods-body">
+          <div class="g-name">保温棉切割刀 / 美工刀套装</div>
+          <div class="g-price">价格以 Amazon 为准</div>
+          <a href="https://www.amazon.com/s?k=insulation+cutting+knife&tag=paintcalc20-20" target="_blank" rel="noopener nofollow sponsored">去 Amazon 查看</a>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub);margin-top:14px">
+      整包玻璃棉建议在本地建材市场购买更划算——Amazon 主要卖反射隔热膜、填缝剂和切割工具类商品。
+    </p>
+  </section>
+
+  <!-- ===== 内容区 ===== -->
+  <section class="guide">
+    <h2>保温棉卷数怎么算</h2>
+    <p class="lead">
+      保温棉按卷（或按袋）出售、覆盖面积固定，所以思路和算石膏板一样：先算出墙面加顶面的净面积，加上损耗，
+      再除以商品页标注的每卷覆盖面积，最后向上取整。凭感觉「买几卷试试」，最容易在周日建材市场关门时差一卷。
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h4>量房间</h4>
+        <p>量长、宽、层高。墙面面积 = 周长 × 层高 = 2 × (长 + 宽) × 高。</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h4>算不算顶面</h4>
+        <p>吊顶或阁楼面要加 长 × 宽；这个季节只做墙面就不加。</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h4>扣门窗</h4>
+        <p>标准门约 1.9 ㎡，标准窗约 1.2~1.5 ㎡，一门一窗合计约 3.1 ㎡。</p>
+      </div>
+      <div class="step">
+        <span class="num">4</span>
+        <h4>加损耗再进位</h4>
+        <p>裁切、搭接都有边角料，常规加 10%。保温棉只能整卷买，最后一律向上取整。</p>
+      </div>
+    </div>
+
+    <h3>常见房型速查表（层高 2.8 米 · 扣门窗 6 ㎡ · 损耗 10%）</h3>
+    <div class="tbl-wrap">
+      <table class="ref">
+        <thead>
+          <tr>
+            <th>房间尺寸（米）</th>
+            <th class="c">墙面 + 顶面</th>
+            <th class="c">净面积</th>
+            <th class="c">每卷 6 ㎡ 卷数</th>
+            <th class="c">每卷 12 ㎡ 卷数</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>3 × 3</td><td class="c">42.6 ㎡</td><td class="c">36.6</td><td class="c">7</td><td class="c">4</td></tr>
+          <tr><td>4 × 3.3</td><td class="c">54.1</td><td class="c">48.1</td><td class="c">9</td><td class="c">5</td></tr>
+          <tr><td>5 × 4</td><td class="c">70.4</td><td class="c">64.4</td><td class="c">12</td><td class="c">6</td></tr>
+          <tr><td>6 × 4.5</td><td class="c">85.8</td><td class="c">79.8</td><td class="c">15</td><td class="c">8</td></tr>
+          <tr><td>6 × 5</td><td class="c">91.6</td><td class="c">85.6</td><td class="c">16</td><td class="c">8</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub)">
+      墙面 = 2 × (长 + 宽) × 2.8 米，再加顶面 长 × 宽；净面积已扣门窗，卷数为加 10% 损耗后向上取整的结果。
+      每卷覆盖面积以你买的商品标注为准：常见玻璃棉卷毡 1.2 × 5 米 ≈ 6 ㎡。
+    </p>
+
+    <h3>还要准备哪些辅料</h3>
+    <table class="ref">
+      <thead>
+        <tr><th>材料</th><th class="c">经验用量</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>防潮膜（PE 膜）</td><td class="c">每卷 100 ㎡（常见 4 × 25 米）</td><td>寒冷地区铺在保温棉内侧防结露</td></tr>
+        <tr><td>发泡填缝剂</td><td class="c">每间房 1~2 管</td><td>先封线盒、管线孔洞和龙骨边缘的漏风点</td></tr>
+        <tr><td>岩棉钉 / 保温钉</td><td class="c">每 ㎡ 4~6 颗</td><td>固定卷毡，吊顶内配钢丝网更稳</td></tr>
+        <tr><td>保温棉切割刀</td><td class="c">1 把</td><td>长齿刃切棉不压实，保温效果不打折</td></tr>
+      </tbody>
+    </table>
+
+    <h3>常见问题</h3>
+
+    <div class="faq-item">
+      <h4>一间房间需要多少保温棉？</h4>
+      <p>5 × 4 米、层高 2.8 米的房间：墙面 2 × (5+4) × 2.8 = 50.4 平方米，顶面 20 平方米，合计 70.4 平方米。扣掉门窗约 6 平方米后是 64.4 平方米，加 10% 损耗为 70.84 平方米，再除以每卷 6 平方米的玻璃棉卷毡，需要 12 卷。</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>玻璃棉、岩棉还是挤塑板？</h4>
+      <p>玻璃棉卷毡轻、好裁、便宜，适合吊顶和轻钢龙骨隔墙；岩棉密度高，防火和隔音更好，适合外墙和设备间；挤塑板（XPS）抗压防水，适合屋面、地暖和地下室外墙。先看使用部位，再比导热系数和防火等级。</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>门窗面积要扣掉吗？</h4>
+      <p>要扣，门窗位置不铺棉。但裁切、搭接和异形部位都会产生边角料，所以保留 10% 损耗是必要的。标准门约 1.9 平方米、窗约 1.2~1.5 平方米，一门一窗合计约 3.1 平方米。</p>
+    </div>
+
+    <h3>相关工具</h3>
+    <p>
+      保温做完再封墙。用
+      <a href="../../drywall/zh/" style="color:var(--primary);font-weight:600">石膏板计算器</a>算封墙要几张板，
+      再用<a href="../../" style="color:var(--primary);font-weight:600">油漆计算器</a>把最后一步的面漆也一起算完。
+    </p>
+  </section>
+
+  <footer>
+    保温棉计算器 · 卷数按商品标注的每卷覆盖面积估算 · 结果仅供参考<br>
+    作为 Amazon 联盟成员，我会从符合条件的购买中获得佣金。
+  </footer>
+</div>
+
+<!-- ===================== Toast ===================== -->
+<div class="toast" id="toast">
+  <span class="t-icon">✅</span>
+  <span>已复制，结果已保存到剪贴板</span>
+</div>
+
+<!-- ===================== 付费弹窗（面包多 · 微信/支付宝 · 自动发货） ===================== -->
+<div class="modal-mask" id="payModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">×</button>
+    <h3>📄 可打印《家装项目规划表》</h3>
+    <div class="price">¥9.9</div>
+    <p class="desc">
+      7 页 A4 可打印工作表：房间用量工作表、带预算栏的采购清单、12 步施工顺序清单、光泽度与配色指南、房间草图页。<br>
+      支持微信 / 支付宝付款，付款后立即解锁 PDF 下载链接，全自动发货，无需等待。
+    </p>
+    <a class="btn btn-primary" id="btnPay" href="https://mbd.pub/o/bread/YZaWlJhtbA==" target="_blank" rel="noopener" style="text-decoration:none">🛒 微信 / 支付宝购买 — ¥9.9</a>
+    <p style="font-size:12.5px;margin:8px 0 0;text-align:center">
+      <a href="#" id="btnSample" style="color:var(--primary);font-weight:600">先看免费样张</a>（根据你填的尺寸实时生成）
+    </p>
+    <p style="font-size:12.5px;margin:6px 0 0;text-align:center">
+      <a href="https://mbd.pub/o/bread/YZaWlJptZw==" target="_blank" rel="noopener" style="color:#b45309;font-weight:600">整屋装修？看《全屋装修预算总表》→</a>
+    </p>
+    <p class="modal-note">安全支付由面包多（mbd.pub）提供 · 购买后可随时在订单页重新下载</p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   计算逻辑：
+   1) 墙面面积 = 2 × (长 + 宽) × 层高
+   2) 顶面面积 = 长 × 宽（勾选「含顶面」时计入）
+   3) 净面积 = 墙面 + 顶面 − 门窗面积
+   4) 卷数 = 向上取整(净面积 × (1 + 损耗%) ÷ 每卷覆盖面积)
+      - 先 round6() 抹掉浮点尾差（如 11.000000000000002 会多算一卷）
+   5) 防潮膜 = 向上取整(净面积 ÷ 100) 卷（常见 4 × 25 米 = 100 ㎡/卷）
+   6) 同步绘制「四面墙展开图」，每 0.4 米画一条龙骨分割线
+   ============================================================ */
+
+const $ = (id) => document.getElementById(id);
+const inputLen    = $("len");
+const inputWid    = $("wid");
+const inputHgt    = $("hgt");
+const inputAttic  = $("attic");
+const inputOpen   = $("open");
+const inputCover  = $("cover");
+const inputWaste  = $("waste");
+const inputPrice  = $("price");
+
+const elRolls = $("rolls");
+const elDetail = $("detail");
+const elExtra  = $("extra");
+const svg      = $("plan");
+
+// 抹平浮点尾差后再取整（混凝土页教训：52.8/0.6=88.00000000000001 会多算）
+function round6(n) { return Math.round(n * 1e6) / 1e6; }
+
+// 统一计算，供界面与 PDF 共用
+function compute() {
+  const L = Math.max(0, parseFloat(inputLen.value) || 0);
+  const W = Math.max(0, parseFloat(inputWid.value) || 0);
+  const H = Math.max(0, parseFloat(inputHgt.value) || 0);
+  const openings = Math.max(0, parseFloat(inputOpen.value) || 0);
+  const cover = Math.max(0, parseFloat(inputCover.value) || 0);
+  const waste = parseFloat(inputWaste.value) || 0;
+  const price = Math.max(0, parseFloat(inputPrice.value) || 0);
+
+  const wallArea = 2 * (L + W) * H;
+  const atticArea = inputAttic.checked ? L * W : 0;
+  const gross = wallArea + atticArea;
+  const net = Math.max(0, gross - openings);
+  const netWithWaste = net * (1 + waste / 100);
+  const rolls = (net > 0 && cover > 0) ? Math.ceil(round6(netWithWaste / cover)) : 0;
+
+  // 辅料经验值（国内口径）
+  const vaporRolls = net > 0 ? Math.ceil(round6(net / 100)) : 0;   // 防潮膜 4 × 25 米 ≈ 100 ㎡/卷
+  const cost = rolls * price;
+
+  return { L, W, H, openings, cover, waste, price, wallArea, atticArea, gross, net,
+           netWithWaste, rolls, vaporRolls, cost };
+}
+
+function calc() {
+  const r = compute();
+
+  elRolls.textContent = r.rolls;
+  if (r.net > 0 && r.cover > 0) {
+    elDetail.innerHTML =
+      "墙面 " + r.wallArea.toFixed(1) + " + 顶面 " + r.atticArea.toFixed(1) +
+      " − 门窗 " + r.openings.toFixed(1) + " = " + r.net.toFixed(1) + " ㎡<br>" +
+      "加 " + r.waste + "% 损耗 = " + r.netWithWaste.toFixed(2) + " ㎡ ÷ 每卷 " +
+      r.cover + " ㎡";
+    elExtra.innerHTML =
+      "<b>防潮膜</b> 约 " + r.vaporRolls + " 卷（4 × 25 米，100 ㎡/卷）<br>" +
+      (r.cost > 0 ? "<b>保温棉费用</b> 约 ¥" + r.cost.toFixed(0) + "（" + r.rolls + " 卷 × ¥" + r.price.toFixed(0) + "）" : "");
+  } else {
+    elDetail.textContent =
+      r.cover > 0 ? "请填写有效的房间尺寸" : "请填写每卷覆盖面积";
+    elExtra.innerHTML = "";
+  }
+
+  drawPlan(r);
+}
+
+/* ============================================================
+   四面墙展开图：L、W、L、W 四面墙依次摊平
+   高度 = 层高；每 0.4 米（40 厘米龙骨间距）画一条分割线
+   ============================================================ */
+function drawPlan(r) {
+  const L = r.L, W = r.W, H = r.H;
+  if (L <= 0 || W <= 0 || H <= 0) {
+    svg.setAttribute("viewBox", "0 0 400 140");
+    svg.innerHTML = '<text x="200" y="70" text-anchor="middle" fill="#94a3b8" font-size="15">' +
+                    '填入长、宽和层高后显示展开图</text>';
+    return;
+  }
+
+  const vbW = 680, pad = 46, maxH = 200;
+  const stripW = 2 * (L + W);
+  const scale = Math.min((vbW - pad * 2) / stripW, maxH / H);
+  const w = stripW * scale, h = H * scale;
+  const x0 = (vbW - w) / 2, y0 = 52;
+
+  let html = "";
+  html += '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h +
+          '" fill="#f0f9ff" stroke="#0e7490" stroke-width="2.5" rx="2"/>';
+
+  // 每 0.4 米一条龙骨分割线
+  let g = '<g stroke="#7dd3fc" stroke-width="0.9">';
+  for (let d = 0.4; d < stripW; d += 0.4) {
+    const gx = x0 + d * scale;
+    g += '<line x1="' + gx.toFixed(1) + '" y1="' + y0 + '" x2="' + gx.toFixed(1) +
+         '" y2="' + (y0 + h) + '"/>';
+  }
+  g += '</g>';
+  html += g;
+
+  // 墙面分界（长 | 宽 | 长 | 宽）用虚线区分
+  const segs = [L, W, L, W];
+  const names = ["墙 1", "墙 2", "墙 3", "墙 4"];
+  let acc = 0;
+  for (let i = 0; i < segs.length; i++) {
+    const sx = x0 + acc * scale;
+    const sw = segs[i] * scale;
+    if (i > 0) {
+      html += '<line x1="' + sx.toFixed(1) + '" y1="' + y0 + '" x2="' + sx.toFixed(1) +
+              '" y2="' + (y0 + h) + '" stroke="#0e7490" stroke-width="1.6" stroke-dasharray="4 3"/>';
+    }
+    html += '<text x="' + (sx + sw / 2).toFixed(1) + '" y="' + (y0 + h + 18) +
+            '" text-anchor="middle" font-size="11" fill="#475569">' +
+            names[i] + ' · ' + segs[i] + ' 米</text>';
+    acc += segs[i];
+  }
+
+  // 层高标注（左侧）
+  html += '<line x1="' + (x0 - 18) + '" y1="' + y0 + '" x2="' + (x0 - 18) + '" y2="' + (y0 + h) +
+          '" stroke="#94a3b8" stroke-width="1.2"/>';
+  html += '<text x="' + (x0 - 24) + '" y="' + (y0 + h / 2) +
+          '" text-anchor="end" font-size="11" fill="#475569">' + H + ' 米</text>';
+
+  // 顶部标题：总卷数
+  html += '<text x="' + (vbW / 2) + '" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#155e75">' +
+          r.rolls + ' 卷保温棉 · 净面积 ' + r.net.toFixed(1) + ' ㎡' +
+          (inputAttic.checked ? '（含顶面）' : '（仅墙面）') + '</text>';
+
+  svg.setAttribute("viewBox", "0 0 " + vbW + " " + (y0 + h + 44));
+  svg.innerHTML = html;
+}
+
+/* ---------- 复制成功 Toast ---------- */
+let toastTimer = null;
+function showToast() {
+  const toast = $("toast");
+  toast.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+}
+
+/* ---------- 通用复制函数（带降级方案） ---------- */
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy") ? resolve() : reject(new Error("copy failed"));
+    } catch (e) { reject(e); }
+    document.body.removeChild(ta);
+  });
+}
+
+$("btnCopy").addEventListener("click", () => {
+  const r = compute();
+  const text =
+    "【保温棉计算结果】\n" +
+    "房间：" + r.L + " × " + r.W + " 米，层高 " + r.H + " 米\n" +
+    (inputAttic.checked ? "含顶面\n" : "仅墙面\n") +
+    "净面积：" + r.net.toFixed(1) + " ㎡（含 " + r.waste + "% 损耗）\n" +
+    "保温棉：" + r.rolls + " 卷（每卷覆盖 " + r.cover + " ㎡）\n" +
+    "防潮膜：" + r.vaporRolls + " 卷（100 ㎡/卷）" +
+    (r.cost > 0 ? "\n保温棉费用：约 ¥" + r.cost.toFixed(0) : "");
+  copyText(text).then(() => {
+    $("btnCopy").textContent = "✅ 已复制";
+    setTimeout(() => { $("btnCopy").textContent = "📋 复制结果"; }, 1500);
+    showToast();
+  }).catch(() => alert("当前浏览器不支持自动复制，请手动复制：\n\n" + text));
+});
+
+/* ---------- 付费弹窗 ---------- */
+$("btnPdf").addEventListener("click", () => $("payModal").classList.add("show"));
+$("modalClose").addEventListener("click", () => $("payModal").classList.remove("show"));
+$("payModal").addEventListener("click", function (e) {
+  if (e.target === this) this.classList.remove("show");
+});
+// 购买按钮：新标签页打开面包多商品页（自动发货），同时收起弹窗
+$("btnPay").addEventListener("click", () => $("payModal").classList.remove("show"));
+// 免费样张：根据访客自己填的尺寸实时生成材料清单
+$("btnSample").addEventListener("click", () => {
+  $("payModal").classList.remove("show");
+  openPrintablePdf();
+});
+
+/* ============================================================
+   PDF 生成（零依赖）：新建打印优化页面 → 用户选「另存为 PDF」
+   ============================================================ */
+function buildPdfHtml() {
+  const r = compute();
+  const today = new Date().toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric" });
+
+  const rows = [
+    ["保温棉卷毡（每卷覆盖 " + r.cover + " ㎡）", r.rolls + " 卷",
+     "建材市场"],
+    ["防潮膜（4 × 25 米，100 ㎡/卷）", r.vaporRolls + " 卷",
+     "建材市场"],
+    ["发泡填缝剂", "1~2 管",
+     "建材市场"],
+    ["岩棉钉 / 保温钉", "按每 ㎡ 4~6 颗备货",
+     "建材市场"],
+    ["保温棉切割刀", "1 把",
+     "建材市场"]
+  ];
+  const rowsHtml = rows.map(x =>
+    '<tr><td>' + x[0] + '</td><td class="c">' + x[1] +
+    '</td><td class="c">' + x[2] + '</td></tr>'
+  ).join("");
+
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>保温棉材料清单</title><style>' +
+    'body{font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;color:#1e293b;padding:36px;max-width:760px;margin:0 auto}' +
+    'h1{font-size:22px;color:#155e75;margin:0 0 4px}' +
+    '.sub{color:#64748b;font-size:12px;margin-bottom:22px}' +
+    'h2{font-size:14px;color:#0e7490;border-left:4px solid #0e7490;padding-left:8px;margin:26px 0 10px}' +
+    'table{width:100%;border-collapse:collapse;font-size:13px}' +
+    'th,td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left}' +
+    'th{background:#f1f5f9;font-size:12px}.c{text-align:center}' +
+    '.kv{font-size:13px;margin:2px 0}.kv b{display:inline-block;width:175px;color:#475569;font-weight:600}' +
+    '.total{background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:12px 14px;margin-top:14px;font-size:13px}' +
+    '.note{font-size:11px;color:#94a3b8;margin-top:24px;border-top:1px solid #e2e8f0;padding-top:10px}' +
+    'a{color:#0e7490}@media print{body{padding:0}a{text-decoration:none}}' +
+    '</style></head><body>' +
+    '<h1>保温棉材料清单</h1>' +
+    '<div class="sub">生成于 ' + today + ' · ' + window.location.host + '</div>' +
+
+    '<h2>房间信息</h2>' +
+    '<div class="kv"><b>尺寸</b>' + r.L + ' × ' + r.W + ' 米，层高 ' + r.H + ' 米</div>' +
+    '<div class="kv"><b>墙面面积</b>' + r.wallArea.toFixed(1) + ' 平方米</div>' +
+    '<div class="kv"><b>顶面面积</b>' + (inputAttic.checked ? r.atticArea.toFixed(1) + ' 平方米' : '未计入') + '</div>' +
+    '<div class="kv"><b>扣除门窗</b>' + r.openings.toFixed(1) + ' 平方米</div>' +
+    '<div class="kv"><b>净面积</b>' + r.net.toFixed(1) + ' 平方米（加 ' + r.waste + '% 损耗 = ' + r.netWithWaste.toFixed(2) + '）</div>' +
+    '<div class="total"><b>' + r.rolls + ' 卷</b>保温棉（每卷覆盖 ' + r.cover + ' 平方米）' +
+      (r.cost > 0 ? ' · 保温棉费用约 <b>¥' + r.cost.toFixed(0) + '</b>' : '') + '</div>' +
+
+    '<h2>材料清单</h2>' +
+    '<table><thead><tr><th>材料</th><th class="c">数量</th><th class="c">购买渠道</th></tr></thead>' +
+    '<tbody>' + rowsHtml + '</tbody></table>' +
+
+    '<h2>施工顺序</h2>' +
+    '<div class="kv">1. 先堵漏：线盒、管线穿墙孔、龙骨边缘用发泡剂密封。</div>' +
+    '<div class="kv">2. 卷毡略裁大一点，让棉体自然填满龙骨空腔，不要压实。</div>' +
+    '<div class="kv">3. 遇到线管和电线，把棉分成上下两半包住障碍物，不要硬塞。</div>' +
+    '<div class="kv">4. 寒冷地区在保温棉内侧铺防潮膜，搭接处用胶带密封。</div>' +
+    '<div class="kv">5. 完成后即可封石膏板，再刮腻子刷漆。</div>' +
+
+    '<div class="note">卷数按设定的损耗率计算（默认 10%），每卷覆盖面积以商品页标注为准。' +
+    '</body></html>';
+}
+
+function openPrintablePdf() {
+  const w = window.open("", "_blank");
+  if (!w) { alert("请允许本站弹出窗口，才能生成 PDF。"); return; }
+  w.document.open();
+  w.document.write(buildPdfHtml());
+  w.document.close();
+  w.onload = function () { w.focus(); w.print(); };
+  setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 400);
+}
+
+/* ---------- 事件绑定 ---------- */
+[inputLen, inputWid, inputHgt, inputOpen, inputCover, inputPrice].forEach(el => el.addEventListener("input", calc));
+[inputWaste, inputAttic].forEach(el => el.addEventListener("change", calc));
+
+calc();
+</script>
+</body>
+</html>
